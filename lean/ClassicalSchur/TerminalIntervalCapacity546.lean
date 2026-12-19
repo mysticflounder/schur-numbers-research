@@ -273,4 +273,141 @@ theorem interval_capacity {c : Word} (hs : Saturated c) (D : Finset Nat)
         ⟨hz,mem_image.mpr ⟨2*z,mem_filter.mpr ⟨hm,by omega⟩,by omega⟩⟩)))
   exact (card_le_card hsub).trans (cover_card D bs)
 
+/-- Source buckets for the nested 4-, 8-, and 16-interval census. -/
+def intervalBucket (A : Finset Nat) (l u : Nat) : Bucket :=
+  ⟨l,u,A.filter (fun x => l ≤ x ∧ x ≤ u),fun x hx => (mem_filter.mp hx).2⟩
+
+def intervalBuckets (A : Finset Nat) (m : Nat) : List Bucket :=
+  ((List.range m).map fun i =>
+    intervalBucket A (1+545*i/m) (545*(i+1)/m)) ++ [intervalBucket A 546 546]
+
+/-- Every terminal site occurs in one of the concrete census buckets. -/
+theorem intervalBuckets_cover (c : Word) {m : Nat}
+    (hm : m = 4 ∨ m = 8 ∨ m = 16) :
+    ∀ x ∈ sites c (c 546),
+      ∃ b ∈ intervalBuckets (sites c (c 546)) m, x ∈ b.members := by
+  intro x hx
+  obtain ⟨h1,h2,_⟩ := mem_sites.mp hx
+  by_cases he : x = 546
+  · subst x
+    refine ⟨intervalBucket (sites c (c 546)) 546 546,?_,?_⟩
+    · simp [intervalBuckets]
+    · exact mem_filter.mpr ⟨hx,by decide⟩
+  let i := (m*x-1)/545
+  have hi : i < m := by
+    rcases hm with rfl | rfl | rfl <;> dsimp [i] <;> omega
+  have hl : 1+545*i/m ≤ x := by
+    rcases hm with rfl | rfl | rfl <;> dsimp [i] <;> omega
+  have hu : x ≤ 545*(i+1)/m := by
+    rcases hm with rfl | rfl | rfl <;> dsimp [i] <;> omega
+  refine ⟨intervalBucket (sites c (c 546)) (1+545*i/m) (545*(i+1)/m),?_,?_⟩
+  · apply List.mem_append.mpr
+    exact Or.inl (List.mem_map.mpr ⟨i,List.mem_range.mpr hi,rfl⟩)
+  · exact mem_filter.mpr ⟨hx,hl,hu⟩
+
+/-- Every actual terminal histogram at a census granularity satisfies every
+target-set capacity inequality. No numerical enumeration is used here. -/
+theorem concrete_interval_capacity {c : Word} (hs : Saturated c)
+    (D : Finset Nat) (hD : D ⊆ Icc 1 546) {m : Nat}
+    (hm : m = 4 ∨ m = 8 ∨ m = 16) :
+    D.card ≤ capacity D (intervalBuckets (sites c (c 546)) m) :=
+  interval_capacity hs D hD _ (intervalBuckets_cover c hm)
+
+/-- The population of a single source interval. -/
+def binCount (A : Finset Nat) (m i : Nat) : Nat :=
+  (intervalBucket A (1+545*i/m) (545*(i+1)/m)).members.card
+
+def counts (A : Finset Nat) (m : Nat) : List Nat :=
+  (List.range m).map (binCount A m)
+
+@[simp] theorem counts_length (A : Finset Nat) (m : Nat) :
+    (counts A m).length = m := by simp [counts]
+
+/-- Cardinal additivity for adjacent intervals, including empty intervals. -/
+private theorem adjacent_card (A : Finset Nat) (l t u : Nat)
+    (ht : l ≤ t+1) (hu : t ≤ u) :
+    (A.filter (fun x => l ≤ x ∧ x ≤ t)).card +
+      (A.filter (fun x => t+1 ≤ x ∧ x ≤ u)).card =
+      (A.filter (fun x => l ≤ x ∧ x ≤ u)).card := by
+  let P := A.filter (fun x => l ≤ x ∧ x ≤ t)
+  let Q := A.filter (fun x => t+1 ≤ x ∧ x ≤ u)
+  have hd : Disjoint P Q := by
+    apply disjoint_left.mpr
+    intro x hx hy
+    have := (mem_filter.mp hx).2
+    have := (mem_filter.mp hy).2
+    omega
+  have he : P ∪ Q = A.filter (fun x => l ≤ x ∧ x ≤ u) := by
+    ext x
+    simp only [P,Q,mem_union,mem_filter]
+    constructor
+    · rintro (h | h) <;> exact ⟨h.1,by omega⟩
+    · intro h
+      by_cases hx : x ≤ t
+      · exact Or.inl ⟨h.1,by omega⟩
+      · exact Or.inr ⟨h.1,by omega⟩
+  change P.card + Q.card = _
+  rw [← card_union_of_disjoint hd,he]
+
+private theorem prefix_count (A : Finset Nat) {m : Nat}
+    (hm : m = 4 ∨ m = 8 ∨ m = 16) (k : Nat) :
+    ((List.range k).map (binCount A m)).sum =
+      (A.filter (fun x => 1 ≤ x ∧ x ≤ 545*k/m)).card := by
+  induction k with
+  | zero =>
+    simp only [List.range_zero,List.map_nil,List.sum_nil,Nat.mul_zero,Nat.zero_div]
+    have he : A.filter (fun x => 1 ≤ x ∧ x ≤ 0) = ∅ := by
+      ext x
+      simp only [mem_filter,mem_empty]
+      omega
+    simp [he]
+  | succ k ih =>
+    rw [List.range_succ,List.map_append,List.sum_append,ih]
+    simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero]
+    unfold binCount intervalBucket
+    have hm' : 545*k/m ≤ 545*(k+1)/m := by
+      rcases hm with rfl | rfl | rfl <;> omega
+    exact adjacent_card A 1 (545*k/m) (545*(k+1)/m) (by omega) hm'
+
+/-- The profile below 546 has total one less than the terminal population. -/
+theorem counts_sum (c : Word) {m : Nat} (hm : m = 4 ∨ m = 8 ∨ m = 16) :
+    (counts (sites c (c 546)) m).sum = (sites c (c 546)).card - 1 := by
+  let A := sites c (c 546)
+  have ht : 546 ∈ A := mem_sites.mpr ⟨by decide,by decide,rfl⟩
+  unfold counts
+  rw [prefix_count _ hm]
+  have he : 545*m/m = 545 := by
+    rcases hm with rfl | rfl | rfl <;> decide
+  rw [he]
+  have hf : A.filter (fun x => 1 ≤ x ∧ x ≤ 545) = A.erase 546 := by
+    ext x
+    simp only [mem_filter,mem_erase]
+    constructor
+    · intro h
+      exact ⟨by omega,h.1⟩
+    · intro h
+      have := (mem_sites.mp h.2).1
+      have := (mem_sites.mp h.2).2.1
+      exact ⟨h.2,by omega⟩
+  change (A.filter (fun x => 1 ≤ x ∧ x ≤ 545)).card = A.card - 1
+  rw [hf,card_erase_of_mem ht]
+
+/-- Refinement preserves coverage: a coarse count is the sum of its two
+child counts at twice the granularity. -/
+theorem binCount_refine (A : Finset Nat) {m : Nat} (hm : m = 4 ∨ m = 8)
+    (i : Nat) :
+    binCount A m i = binCount A (2*m) (2*i) + binCount A (2*m) (2*i+1) := by
+  have hl : 545*(2*i)/(2*m) = 545*i/m := by
+    rcases hm with rfl | rfl <;> omega
+  have hu : 545*(2*i+1+1)/(2*m) = 545*(i+1)/m := by
+    rcases hm with rfl | rfl <;> omega
+  have hlt : 545*i/m ≤ 545*(2*i+1)/(2*m) := by
+    rcases hm with rfl | rfl <;> omega
+  have htu : 545*(2*i+1)/(2*m) ≤ 545*(i+1)/m := by
+    rcases hm with rfl | rfl <;> omega
+  unfold binCount intervalBucket
+  rw [hl,hu]
+  exact (adjacent_card A (1+545*i/m) (545*(2*i+1)/(2*m))
+    (545*(i+1)/m) (by omega) htu).symm
+
 end ClassicalSchur.TerminalSaturation546
