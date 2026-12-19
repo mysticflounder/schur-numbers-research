@@ -175,6 +175,26 @@ The count makes no assertion of realizability. The listed groups still open are 
 | Exactly 5 | **EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307 and the internal finite reductions.** A later bounded-grid check retains **1,019 representative terminal vectors on 866 supports**, without external R₄. All 1,019 [map to excluded graph cases](../five-split-bridge/README.md); the separate all-placement route above uses the weaker S(5) ≤ 161 input. | Open in the internal Lean development; certify the graph exclusions and their coverage. |
 | 6–272 splits | Open | The [projection bounds](../universal-obstruction/projection-182.md) constrain both choices of the special colours. Neither branch has a complete exclusion. |
 
+## Terminal-saturation reduction (proposed; Lean validation pending)
+
+The [saturation development](../../lean/ClassicalSchur/TerminalSaturation546.lean)
+constructs a proper representative by moving sites into the terminal colour
+when no sum, difference or doubling blocker exists. Every original split is
+preserved. The [global capacity proof](../../lean/ClassicalSchur/TerminalCapacity546.lean)
+shows that the saturated representative has at least 23 terminal sites and
+22 splits, with no Schur or Ramsey premise. Excluding these representatives
+would exclude every proper word through 546. Ordered saturation of the other
+colours preserves terminal sites, but can remove nonterminal splits.
+
+The [interval capacity inequality](../../lean/ClassicalSchur/TerminalIntervalCapacity546.lean)
+counts coverage of a target set by terminal sites, sums, positive gaps and
+halves, partitioned by source intervals. A separate [Python replay](check_terminal_capacity.py)
+excludes histogram sizes 23 and 24, giving an empirical stronger minimum of
+25 terminal sites and 24 splits in a saturated representative. The finite
+histogram enumeration and its instantiation in Lean remain to be certified.
+Neither result excludes the higher row yet. See [the reduction note](terminal-saturation.md)
+for the 180-anchor branch partition and replay details.
+
 ## Restrictions across rows
 
 **PROVEN, conditional on S(5) ≤ 160.** In each of the five listed
