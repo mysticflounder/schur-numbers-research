@@ -21,8 +21,7 @@ a theorem in Lean yet.
   supplies a smaller terminal anchor a in [1,181] excluding 91, with
   at least one of 364-a and 364+a in the terminal class.
 - `terminal_capacity`: if the terminal class has k sites, then
-  546 ≤ k(k+1). The sum contribution uses only the k−1 nonterminal-endpoint
-  positions of that class (sites other than 546); gaps and halves use its
+  546 ≤ k(k+1). The sum contribution uses only the k−1 sites of the terminal class other than 546; gaps and halves use its
   entire population. Thus k≥23.
 - `exists_saturated_ge_22`: there is a saturated representative with at
   least 22 splits. This is a representative bound, not a restriction on
@@ -59,9 +58,9 @@ The necessary inequality overcounts possible blockers, never undercounts them.
 | 24 | 16 | 80292 | 0 |
 
 Together with the global bound, the replay yields k≥25, hence at least
-24 split pairs in a representative. The generic interval inequality is proposed
-in Lean; the extraction of concrete bucket counts and the finite enumeration
-still need a kernel-checked bridge. The script does not supply an axiom or
+24 split pairs in a representative. The generic interval inequality, concrete 4/8/16 bucket coverage, population totals,
+and parent/child count identities are proposed in Lean. The remaining step is to
+connect those profiles to the finite numeric enumeration and certify its output in the kernel. The script does not supply an axiom or
 close the S(6) upper-bound goal.
 
 ## SAT grouping
@@ -82,5 +81,5 @@ blocker constraints in the remaining colours.
 - Build the smallest affected targets under Lean v4.37.0:
   `cd lean && lake build ClassicalSchur.TerminalSaturation546 ClassicalSchur.TerminalCapacity546 ClassicalSchur.TerminalIntervalCapacity546`.
 - Inspect warnings and run the whole-library axiom audit.
-- Prove the concrete histogram instantiation and certify its finite checks.
+- Connect the concrete histogram counts to the finite enumeration and certify its checks.
 - Benchmark incremental SAT; no SAT exclusion or CPU speedup is claimed here.
