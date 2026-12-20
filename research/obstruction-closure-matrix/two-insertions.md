@@ -99,6 +99,21 @@ sites. This remains true under arbitrary proper recolourings of the
 complement keeping the terminal class fixed. The two alternatives
 still need to be excluded.
 
+## A high terminal site
+
+**PROVEN in Lean.** In any proper word through 546 whose terminal colour
+is saturated, the colour of 546 occurs at some site in [274,545]. This
+applies to `Normal` words, since `Normal` includes terminal saturation.
+No split-count hypothesis is needed. More generally, an inclusion-maximal
+sum-free subset of [1,546] containing 546 has a member in [274,545].
+
+**PROVEN in Lean, conditional on `Large`.** Every proper word through 546,
+without an ordering hypothesis, has a terminal-colour site in [274,545].
+Here `Large` is the still-open exclusion of proper `Normal` words with at least
+26 terminal sites and at least 25 splits. Neither this conclusion nor the
+saturated result closes `Large`, `Small`, or the upper bound on S(6).
+See [`TerminalHigh546`](../../lean/ClassicalSchur/TerminalHigh546.lean).
+
 ## Lean verification
 
 **PROVEN in Lean.** [`six_others`](../../lean/ClassicalSchur/TerminalGrowth546.lean)

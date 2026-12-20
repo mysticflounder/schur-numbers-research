@@ -16,6 +16,13 @@ sites of the colour of 546 and at least 24 split pairs. This bound
 concerns a recoloured representative. The [two-insertion refinement](two-insertions.md)
 leaves two open cases and needs no Ramsey or five-colour input.
 
+**PROVEN in Lean.** Every proper word through 546 with saturated terminal
+colour has a terminal site in [274,545], without a split-count hypothesis.
+This includes `Normal` words. The same conclusion
+for an arbitrary proper word is **PROVEN in Lean, conditional on `Large`**.
+The [two-insertion notes](two-insertions.md#a-high-terminal-site) state the
+hypotheses. `Small`, `Large`, and the S(6) upper bound remain open.
+
 **PROVEN (Lean), conditional on S(5) ≤ 160.** Every proper six-colouring
 through 546 has **at least five splits** without any external Ramsey bound:
 [`BlueprintS6.five_le_mixedLabels_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean)
