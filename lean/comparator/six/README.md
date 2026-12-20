@@ -16,13 +16,13 @@ gives the numerical upper bound by restriction. This identifies
 
 **PROVEN (Lean), conditional on the two bounds and two exclusions
 below.** [`schurNumber_six_of_obligations`](../../ClassicalSchur/SixClosure.lean)
-assembles the upper and lower bounds. The unconditional theorem applies
-this implication to the four open inputs and the five proved listed four-split rows.
+assembles the upper and lower bounds. The blueprint uses the four open
+inputs below to supply the two bounds and the six rows of this implication.
 
 | Input | Scope |
 |---|---|
 | `noFive` | No proper five-colouring through 161 |
-| `ramseyFour60` | R₄(3) ≤ 60, retained for compatibility with the two remaining open row signatures |
+| `ramseyFour60` | R₄(3) ≤ 60, used to derive R₄(3) ≤ 62 and R₅(3) ≤ 307 |
 | `no_exactlyFive`, `no_sixTo272` | The last two split-count rows, with 182 among the splits |
 
 The other seven rows are proved in Lean under `NoFive` alone. The [closure matrix](../../../research/obstruction-closure-matrix/README.md)
@@ -66,10 +66,11 @@ listed supports. This implication has no Ramsey hypothesis.
 
 **PROVEN (Lean), conditional on S(5) ≤ 160, R₄(3) ≤ 62 and the same
 six specialized exclusions.** [`schurNumber_six_of_rows`](../../ClassicalSchur/SixClosure.lean)
-uses the Ramsey bound at 62 to exclude `sevenPair`. The blueprint still
-retains R₄(3) ≤ 60 to derive R₅(3) ≤ 307 for the open `exactlyFive`
-and `sixTo272` row signatures. The `signature905` and `otherSignatures`
-exclusions are proved under `NoFive` alone.
+uses the Ramsey bound at 62 to exclude `sevenPair`. The blueprint derives
+R₄(3) ≤ 62 from R₄(3) ≤ 60 and then derives R₅(3) ≤ 307 for the open
+`exactlyFive` and `sixTo272` row signatures. The `signature905` and
+`otherSignatures` exclusions use `NoFive` alone. The two-row theorem
+needs no Ramsey bound.
 
 ## Running the checks
 
@@ -87,8 +88,9 @@ lake comparator --config comparator/six/config.json
   the unique row for every word through 546, the proper 545-colouring,
   the five-split lower bound under `NoFive`, 545 ≤ S(6), the five-colour
   premise in both directions, and seven conditional equalities. It checks
-  the two-, five-, six- and seven-row theorems without a Ramsey premise. At the Ramsey threshold 62 it checks
-  both `NoFive` and S(5) ≤ 160 as inputs. At 60 it checks the
+  the two-, five-, six- and seven-row theorems without a Ramsey premise.
+  At the Ramsey threshold 62 it checks both `NoFive` and S(5) ≤ 160 as
+  inputs. At 60 it checks the
   blueprint implication. The solution compares the independently
   declared rows with the rows in the public proof.
 * [`config.json`](config.json) requires the unconditional equality.

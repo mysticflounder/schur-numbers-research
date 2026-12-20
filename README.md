@@ -19,11 +19,16 @@ lists the cases a hypothetical proper colouring through 546 would have
 to satisfy and identifies the remaining proof obligations. The upper
 bound is open.
 
+**PROVEN in Lean.** The [terminal saturation argument](research/obstruction-closure-matrix/terminal-saturation.md)
+turns any proper six-colouring through 546 into one with at least 25
+sites of the colour of 546 and at least 24 split pairs. This bound
+concerns a recoloured representative. The [two-insertion refinement](research/obstruction-closure-matrix/two-insertions.md)
+leaves two open cases and needs no Ramsey or five-colour input.
+
 **CONJECTURED.** S(6) = 545 is the proof-blueprint target
 [`ClassicalSchur.schurNumber_six`](lean/ClassicalSchur/BlueprintS6.lean).
-All seven rows through four splits are excluded in Lean under `NoFive` alone;
-the blueprint retains four open inputs (`noFive`, `ramseyFour60`, and the two
-remaining split-count row exclusions `no_exactlyFive` and `no_sixTo272`).
+The blueprint has four open inputs, the bounds `noFive` and `ramseyFour60`
+and the row exclusions `no_exactlyFive` and `no_sixTo272`.
 
 **PROVEN (Lean), conditional on those inputs.**
 [`schurNumber_six_of_obligations`](lean/ClassicalSchur/SixClosure.lean)
@@ -41,10 +46,12 @@ and pull requests affecting Lean, [CI](.github/workflows/six-comparator.yml)
 requires twelve checks covering the lower bound, the unique row, the
 five-colour premise, the five-split lower bound and seven conditional equalities.
 
-**PROVEN in Lean, conditional on S(5) ≤ 160 and two row exclusions.**
+**PROVEN in Lean, conditional on S(5) ≤ 160.**
 [`BlueprintS6.five_le_mixedLabels_of_noFive`](lean/ClassicalSchur/FourSplitClosure.lean)
-proves that every proper six-colouring through 546 has at least five split
-pairs under `NoFive` alone, and
+rules out all seven rows through four splits. Every proper six-colouring
+through 546 must have at least five split pairs.
+
+**PROVEN in Lean, conditional on S(5) ≤ 160 and two row exclusions.**
 [`schurNumber_six_of_two_rows`](lean/ClassicalSchur/FourSplitClosure.lean)
 reduces S(6) = 545 to S(5) ≤ 160 together with the two remaining rows
 (`exactlyFive` and `sixTo272`), using no Ramsey premise. The earlier

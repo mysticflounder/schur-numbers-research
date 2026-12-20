@@ -10,6 +10,19 @@ in this repository.
 **CONJECTURED.** S(6) = 545 for ordinary Schur colourings, including
 doubled summands. The lower bound is checked. The upper bound is open.
 
+**PROVEN in Lean.** The [terminal saturation argument](terminal-saturation.md)
+turns any proper six-colouring through 546 into one with at least 25
+sites of the colour of 546 and at least 24 split pairs. This bound
+concerns a recoloured representative. The [two-insertion refinement](two-insertions.md)
+leaves two open cases and needs no Ramsey or five-colour input.
+
+**PROVEN in Lean.** Every proper word through 546 with saturated terminal
+colour has a terminal site in [274,545], without a split-count hypothesis.
+This includes `Normal` words. The same conclusion
+for an arbitrary proper word is **PROVEN in Lean, conditional on `Large`**.
+The [two-insertion notes](two-insertions.md#a-high-terminal-site) state the
+hypotheses. `Small`, `Large`, and the S(6) upper bound remain open.
+
 **PROVEN (Lean), conditional on S(5) ≤ 160.** Every proper six-colouring
 through 546 has **at least five splits** without any external Ramsey bound:
 [`BlueprintS6.five_le_mixedLabels_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean)
@@ -40,10 +53,8 @@ the two graph replays still have to supply.
 
 Some results below still rely on internal Lean files or computational
 records. The [public Lean blueprint](../../lean/ClassicalSchur/BlueprintS6.lean)
-now has four open obligations, consisting of the five-colour input,
-R₄(3) ≤ 60 (retained for compatibility with the two remaining open row
-signatures), and the two remaining split-count exclusions (`exactlyFive` and
-`sixTo272`).
+has four open obligations, the five-colour input, R₄(3) ≤ 60 and the
+two split-count exclusions `exactlyFive` and `sixTo272`.
 
 **PROVEN (Lean).** The [numerical bounds](../../lean/ClassicalSchur/SixClosure.lean)
 include `schurNumber_six_lower`, giving 545 ≤ S(6). The theorem
@@ -55,8 +66,9 @@ bound itself remains an input.
 [`schurNumber_six_of_obligations`](../../lean/ClassicalSchur/SixClosure.lean)
 combines the nine rows with the 545 construction. The [Comparator
 challenge](../../lean/comparator/six/SchurSixChallenge.lean) states both
-the implication and the unconditional equality. The implication,
-unique-row, lower-bound and five-split proofs are complete. The equality is open.
+the implication and the unconditional equality. The implication, unique-row
+theorem and lower bound are proved. The five-split minimum still allows
+exactly five splits. Excluding that row and proving the equality remain open.
 
 **PROVEN in Lean, conditional on S(5) ≤ 160 and two row exclusions.**
 [`schurNumber_six_of_two_rows`](../../lean/ClassicalSchur/FourSplitClosure.lean)
@@ -72,7 +84,7 @@ uses no Ramsey premise and closes all seven rows through four splits
 uses no Ramsey premise. It takes the five listed exclusions with the
 low endpoints forced, plus the exactly-five and six-to-272 exclusions
 with 182 among the splits. The five listed exclusions are now supplied by
-the proofs used in `schurNumber_six_of_two_rows`; the exactly-five and
+the proofs used in `schurNumber_six_of_two_rows`. The exactly-five and
 six-to-272 exclusions remain open.
 
 **PROVEN in Lean, conditional on S(5) ≤ 160 and six specialized row
@@ -184,6 +196,32 @@ every proper six-colouring through 546 has at least five split pairs.
 | Exactly 4, (26,182,195,208) | **PROVEN in Lean, conditional on S(5) ≤ 160.** [`OtherSignaturesExclusion.no_otherSignatures_of_noFive`](../../lean/ClassicalSchur/OtherSignaturesExclusion.lean) and [`BlueprintS6.no_otherSignatures_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean) exclude this support without a Ramsey bound. | Discharge S(5) ≤ 160. |
 | Exactly 5 | **EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307 and the internal finite reductions.** A later bounded-grid check retains **1,019 representative terminal vectors on 866 supports**, without external R₄. All 1,019 [map to excluded graph cases](../five-split-bridge/README.md); the separate all-placement route above uses the weaker S(5) ≤ 161 input. | Open in the internal Lean development; certify the graph exclusions and their coverage. |
 | 6–272 splits | Open | The [projection bounds](../universal-obstruction/projection-182.md) constrain both choices of the special colours. Neither branch has a complete exclusion. |
+
+## Terminal saturation and ordered representatives
+
+**PROVEN in Lean.** The [weighted reduction](terminal-saturation.md)
+produces a proper word with at least 25 sites of the colour of 546 and
+at least 24 splits from any proper six-colouring through 546. This uses
+neither a five-colour bound nor a Ramsey bound. Terminal saturation
+preserves every original split. Ordering the other colours retains all
+terminal sites and the splits they force. This reasoning changes the
+representative and does not exclude any original row by itself.
+
+**PROVEN in Lean, conditional on the following two exclusions.** The
+[two-insertion refinement](two-insertions.md) gives a separate route
+to S(6) = 545 via [`schurNumber_six_of_two`](../../lean/ClassicalSchur/TerminalTwo546.lean).
+
+Here an ordered representative satisfies `TerminalClosure546.Normal`. The
+terminal class is saturated and the other five colours are ordered by label.
+
+| Open obligation | Ordered representative to exclude | Additional hypothesis |
+|---|---|---|
+| `Large` | ≥26 terminal sites and ≥25 splits | None |
+| `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours |
+
+**PROVEN in Lean, conditional on `Large`.** The hypothesis in the
+second row then holds for every proper word, even without ordering.
+Both exclusions remain open.
 
 ## Restrictions across rows
 

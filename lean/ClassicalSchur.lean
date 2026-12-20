@@ -81,3 +81,7 @@ import ClassicalSchur.Multiplier162
 import ClassicalSchur.Threshold162Closure
 import ClassicalSchur.ThreeSplitResidual
 import ClassicalSchur.TwoExceptionBridge
+
+import ClassicalSchur.TerminalIntervalCapacity546
+import ClassicalSchur.TerminalTwo546
+import ClassicalSchur.TerminalHigh546
