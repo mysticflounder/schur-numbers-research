@@ -30,6 +30,12 @@ leaves two open cases and needs no Ramsey or five-colour input.
 The blueprint has four open inputs, the bounds `noFive` and `ramseyFour60`
 and the row exclusions `no_exactlyFive` and `no_sixTo272`.
 
+**PROVEN in Lean, conditional on two open exclusions.** The separate
+[`TerminalTwo546.schurNumber_six_of_two`](lean/ClassicalSchur/TerminalTwo546.lean)
+derives the equality from `Small` and `Large`, without the four blueprint
+inputs. The live snapshot tracks the configured equality spine and does not
+show this separate conditional route.
+
 **PROVEN (Lean), conditional on those inputs.**
 [`schurNumber_six_of_obligations`](lean/ClassicalSchur/SixClosure.lean)
 combines the nine-row coverage proof with the 545 construction.

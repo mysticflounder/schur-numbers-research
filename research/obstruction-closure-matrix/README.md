@@ -278,7 +278,8 @@ excludes all 48 eleven-site shapes. A translated pair with exactly four
 available labels therefore has at most ten sites in its intersection.
 
 **EMPIRICALLY VERIFIED, conditional on the same rules and the five-label
-census.** At nine noncentral deficiencies with at most three odd and
+census.** This is the public first-pass snapshot from 18 December 2026.
+At nine noncentral deficiencies with at most three odd and
 exactly five available labels, the
 [five-label ledger](../universal-obstruction/nine-deficiencies/README.md#five-available-labels)
 accounts for **1,236 of 1,317** eleven-site shapes. The diagonal and

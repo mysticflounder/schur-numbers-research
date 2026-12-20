@@ -8,8 +8,9 @@ Together with the [two earlier exclusions](../lean/ClassicalSchur/SevenIsolatedC
 this rules out all three listed supports on the multiples of seven.
 The [five-row theorem](../lean/ClassicalSchur/SevenLastExclusion.lean) also
 restricts the two remaining singleton rows to representatives with
-c(364) = c(546). The [blueprint](live-blueprint.md) still has seven
-open inputs. The Schur equality remains open.
+c(364) = c(546). At the time of this review, the blueprint had seven
+open inputs; see the [snapshot](live-blueprint.md) for a later count.
+The Schur equality remains open.
 
 ## Which words are covered
 
@@ -177,6 +178,6 @@ The library audit checked the new exclusions, centre census and
 five-row implication against the three permitted axioms
 `propext`, `Classical.choice` and `Quot.sound`. Neither the endpoint
 arguments nor the capacity proof uses the open Ramsey input.
-The [blueprint](../lean/ClassicalSchur/BlueprintS6.lean) still uses
-the cited proposition for proposed proofs of other rows. The final
+At the time of this audit, the [blueprint](../lean/ClassicalSchur/BlueprintS6.lean)
+used the cited proposition for proposed proofs of other rows. The final
 equality is **CONJECTURED**.

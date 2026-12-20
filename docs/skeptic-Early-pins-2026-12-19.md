@@ -22,7 +22,7 @@
 | Product 2517's 140 pins exclude a proper 546-word | **PROVEN in Lean** | [`no_agreeing_coloring`](../lean/ClassicalSchur/Product2517Certificate.lean) uses the six branches at 286, including the five-colour witness on branch 2. |
 | A single split at 286 with pattern 23's actual pins through 158 leaves a branch open under propagation | **EMPIRICALLY VERIFIED** | The [independent replay](../research/edit-bound-545/replay_prefix.py) checks the full product pin list and finds positions 81 and 138 free in pattern 23. Colour 2 at 286 survives. |
 | The 100-site trees and sparse supports reproduce | **EMPIRICALLY VERIFIED** | [Generation](../research/edit-bound-545/early_pins.py) is byte-exact. The separate queue replay covers all 23 trees and 493 supports. |
-| No new assumption enters the top-level theorem | **EMPIRICALLY VERIFIED** | A fresh kernel dependency scan finds the same eight named inputs, and the 13 new axiom reports contain only standard axioms. |
+| No new assumption entered the top-level theorem in this review | **EMPIRICALLY VERIFIED** | The kernel dependency scan at the time found the same eight named inputs, and the 13 new axiom reports contained only standard axioms. |
 
 ## Adversarial checks
 
@@ -75,7 +75,8 @@ cutoff or that the 23 patterns cover all possible prefixes.
 covered 12,143 declaration entries, including 8,843 theorems, across 258
 project modules. The [edit-bound axiom reports](../lean/ClassicalSchur/EditBound545AxiomAudit.lean)
 for the new declarations use only `propext`, `Classical.choice` and
-`Quot.sound`. The top-level [blueprint](live-blueprint.md) still reaches
-the five-colour bound, the cited Ramsey input and six row exclusions.
-The new results are registered separately because no proof currently
-reduces those inputs to the 23 patterns.
+`Quot.sound`. At the time of this audit, the top-level blueprint reached
+the five-colour bound, the cited Ramsey input and six row exclusions;
+see the [snapshot](live-blueprint.md) for a later count. The new results
+were registered separately because no proof then reduced those inputs
+to the 23 patterns.
