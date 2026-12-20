@@ -67,8 +67,10 @@ listed supports. This implication has no Ramsey hypothesis.
 **PROVEN (Lean), conditional on S(5) ≤ 160, R₄(3) ≤ 62 and the same
 six specialized exclusions.** [`schurNumber_six_of_rows`](../../ClassicalSchur/SixClosure.lean)
 uses the Ramsey bound at 62 to exclude `sevenPair`. The blueprint derives
-that bound from R₄(3) ≤ 60 and then derives R₅(3) ≤ 307 for `no_exactlyFive`
-and `no_sixTo272`. The two-row theorem needs no Ramsey bound.
+R₄(3) ≤ 62 from R₄(3) ≤ 60 and then derives R₅(3) ≤ 307 for the open
+`exactlyFive` and `sixTo272` row signatures. The `signature905` and
+`otherSignatures` exclusions use `NoFive` alone. The two-row theorem
+needs no Ramsey bound.
 
 ## Running the checks
 
