@@ -67,6 +67,30 @@ R = {0} and j = 0. Sites are numbered from 1.
   The maximal transfers {1,7} and {4} each leave a forbidden sum.
   There is no repair.
 
+### Fixed-label edit bounds
+
+**EMPIRICALLY VERIFIED.** The maximal-transfer reduction above does not
+preserve a bound on the number of changed old sites. Take the proper
+six-site word `012210`, release the original colours R = {0,1}, freeze
+sites 3 and 4 in colour 2, and fix the new site 7 to colour 0. Released
+sites may take any of the three colours. Count an edit whenever an old
+site changes its original, fixed colour label.
+
+The unique inclusion-maximal transfer is {5}, sending site 5 to colour 2.
+There are six repairs among the 3⁴ assignments to the released sites,
+including `0122110`, which changes only site 6. Every repair with the
+maximal transfer forced changes at least two old sites; `0122210` does
+so with two. Thus the original fixed-endpoint radius-1 problem has a
+solution while the forced-transfer radius-1 problem does not. The
+example does not contradict the unbounded repair test, and it does not
+give an edit bound for a 545-word.
+
+The independent enumeration checks ordinary sums including doubles:
+
+```sh
+uv run --offline --no-project --no-cache python -I -B research/edit-bound-545/release_radius_example.py
+```
+
 ### Forcing one crossing
 
 **PROVEN in Lean.** Suppose x is the only old site with a legal crossing
