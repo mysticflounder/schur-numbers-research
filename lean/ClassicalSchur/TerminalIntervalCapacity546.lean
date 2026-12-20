@@ -107,7 +107,7 @@ private theorem local_card (D : Finset Nat) (b : Bucket) :
   have h2 := card_union_le ((D ∩ b.members) ∪ (D ∩ halves b.members)) (D ∩ sums b.members)
   have h3 := card_union_le (((D ∩ b.members) ∪ (D ∩ halves b.members)) ∪
     (D ∩ sums b.members)) (D ∩ gaps b.members)
-  unfold localCover localCap
+  simp only [localCover, localCap]
   omega
 
 private theorem cross_card (D : Finset Nat) (a b : Bucket) :
@@ -139,7 +139,7 @@ private theorem cross_card (D : Finset Nat) (a b : Bucket) :
       omega)
   have h := card_union_le (D ∩ crossSums a.members b.members)
     (D ∩ crossGaps a.members b.members)
-  unfold crossCover crossCap
+  simp only [crossCover, crossCap]
   omega
 
 def crossAll (D : Finset Nat) (a : Bucket) : List Bucket → Finset Nat
@@ -222,12 +222,15 @@ private theorem cover_cross {D : Finset Nat} {a b : Bucket} {bs : List Bucket}
   induction bs with
   | nil => simp at ha
   | cons q qs ih =>
-    rcases List.mem_cons.mp ha with rfl | ha
-    · have hb' : b ∈ qs := (List.mem_cons.mp hb).resolve_left (Ne.symm hn)
+    rcases List.mem_cons.mp ha with he | ha
+    · subst q
+      have hb' : b ∈ qs := (List.mem_cons.mp hb).resolve_left (Ne.symm hn)
       exact mem_union_left _ (mem_union_right _ (crossAll_has hb' hz))
-    · rcases List.mem_cons.mp hb with rfl | hb
-      · rw [crossCover_comm] at hz
-        exact mem_union_left _ (mem_union_right _ (crossAll_has ha hz))
+    · rcases List.mem_cons.mp hb with he | hb
+      · subst q
+        rw [crossCover_comm] at hz
+        have ha' : a ∈ qs := (List.mem_cons.mp ha).resolve_left hn
+        exact mem_union_left _ (mem_union_right _ (crossAll_has ha' hz))
       · exact mem_union_right _ (ih ha hb)
 
 /-- The interval capacity applies to every bucket cover of the terminal
@@ -355,19 +358,20 @@ private theorem prefix_count (A : Finset Nat) {m : Nat}
       (A.filter (fun x => 1 ≤ x ∧ x ≤ 545*k/m)).card := by
   induction k with
   | zero =>
-    simp only [List.range_zero,List.map_nil,List.sum_nil,Nat.mul_zero,Nat.zero_div]
-    have he : A.filter (fun x => 1 ≤ x ∧ x ≤ 0) = ∅ := by
-      ext x
-      simp only [mem_filter,mem_empty]
-      omega
-    simp [he]
+    simp
+    symm
+    apply card_eq_zero.mpr
+    apply filter_eq_empty_iff.mpr
+    intro x _ hx
+    omega
   | succ k ih =>
     rw [List.range_succ,List.map_append,List.sum_append,ih]
     simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero]
     unfold binCount intervalBucket
-    have hm' : 545*k/m ≤ 545*(k+1)/m := by
-      rcases hm with rfl | rfl | rfl <;> omega
-    exact adjacent_card A 1 (545*k/m) (545*(k+1)/m) (by omega) hm'
+    have hm' : 545*k/m ≤ 545*(k+1)/m :=
+      Nat.div_le_div_right (by omega)
+    simpa only [Nat.add_comm 1] using adjacent_card A 1 (545*k/m) (545*(k+1)/m)
+      (Nat.succ_le_succ (Nat.zero_le _)) hm'
 
 /-- The profile below 546 has total one less than the terminal population. -/
 theorem counts_sum (c : Word) {m : Nat} (hm : m = 4 ∨ m = 8 ∨ m = 16) :
@@ -407,7 +411,7 @@ theorem binCount_refine (A : Finset Nat) {m : Nat} (hm : m = 4 ∨ m = 8)
     rcases hm with rfl | rfl <;> omega
   unfold binCount intervalBucket
   rw [hl,hu]
-  exact (adjacent_card A (1+545*i/m) (545*(2*i+1)/(2*m))
+  simpa only [Nat.add_comm 1] using (adjacent_card A (1+545*i/m) (545*(2*i+1)/(2*m))
     (545*(i+1)/m) (by omega) htu).symm
 
 end ClassicalSchur.TerminalSaturation546

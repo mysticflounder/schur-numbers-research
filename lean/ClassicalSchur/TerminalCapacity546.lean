@@ -31,10 +31,14 @@ theorem sums_card (A : Finset Nat) :
       intro z hz
       obtain ⟨⟨x,y⟩,hm,rfl⟩ := mem_image.mp hz
       obtain ⟨hx,hy⟩ := mem_product.mp hm
-      rcases mem_insert.mp hx with rfl | hx
-      · exact mem_union_right _ (mem_image_of_mem _ hy)
-      · rcases mem_insert.mp hy with rfl | hy
-        · rw [add_comm]
+      change x ∈ insert a A at hx
+      change y ∈ insert a A at hy
+      rcases mem_insert.mp hx with hx | hx
+      · subst x
+        exact mem_union_right _ (mem_image_of_mem _ hy)
+      · rcases mem_insert.mp hy with hy | hy
+        · subst y
+          rw [add_comm]
           exact mem_union_right _ (mem_image_of_mem _ (mem_insert_of_mem hx))
         · exact mem_union_left _ (mem_image_of_mem _ (mem_product.mpr ⟨hx,hy⟩))
     have hh := (card_le_card hsub).trans (card_union_le _ _)
@@ -56,12 +60,17 @@ theorem gaps_card (A : Finset Nat) :
       obtain ⟨hn,hm⟩ := mem_erase.mp hz
       obtain ⟨⟨x,y⟩,hxy,rfl⟩ := mem_image.mp hm
       obtain ⟨hx,hy⟩ := mem_product.mp hxy
-      rcases mem_insert.mp hx with rfl | hx
-      · rcases mem_insert.mp hy with rfl | hy
-        · exact False.elim (hn (by simp [gap]))
+      change x ∈ insert a A at hx
+      change y ∈ insert a A at hy
+      rcases mem_insert.mp hx with hx | hx
+      · subst x
+        rcases mem_insert.mp hy with hy | hy
+        · subst y
+          exact False.elim (hn (by simp [gap]))
         · exact mem_union_right _ (mem_image_of_mem _ hy)
-      · rcases mem_insert.mp hy with rfl | hy
-        · rw [gap_comm]
+      · rcases mem_insert.mp hy with hy | hy
+        · subst y
+          rw [gap_comm]
           exact mem_union_right _ (mem_image_of_mem _ hx)
         · exact mem_union_left _ (mem_erase.mpr
             ⟨hn,mem_image_of_mem _ (mem_product.mpr ⟨hx,hy⟩)⟩)
@@ -69,11 +78,14 @@ theorem gaps_card (A : Finset Nat) :
     have hi : (A.image (gap a)).card ≤ A.card := card_image_le
     rw [card_insert_of_notMem ha]
     by_cases h : A.card = 0
-    · simp [h] at ih hh hi ⊢
+    · have hi' : 2 * (gaps A).card ≤ 0 := by simpa [h] using ih
+      have hz : (gaps A).card = 0 := by omega
+      have him : (A.image (gap a)).card = 0 := by omega
+      simp [h, hz, him] at hh ⊢
       omega
     · have he : A.card - 1 + 1 = A.card := by omega
       have hm : A.card * (A.card - 1) + A.card = A.card * A.card := by
-        rw [← Nat.mul_succ, he]
+        rw [← Nat.mul_succ, Nat.succ_eq_add_one, he]
       rw [show A.card + 1 - 1 = A.card by omega]
       nlinarith
 
@@ -115,13 +127,13 @@ theorem terminal_capacity {c : Word} (hs : Saturated c) :
   have hpred : A.card - 1 + 1 = A.card := by omega
   rw [hpred] at hsums
   have hmul : (A.card - 1) * A.card + A.card = A.card * A.card := by
-    rw [← Nat.succ_mul, hpred]
+    rw [← Nat.succ_mul, Nat.succ_eq_add_one, hpred]
   have hcomm : A.card * (A.card - 1) = (A.card - 1) * A.card := Nat.mul_comm _ _
   rw [hcomm] at hgaps
   have hcover := card_le_card (terminal_cover hs)
   change (Icc (1 : Nat) 546).card ≤
     (((A ∪ sums (A.erase 546)) ∪ gaps A) ∪ A.image (· / 2)).card at hcover
-  have hcard : (Icc (1 : Nat) 546).card = 546 := by decide
+  have hcard : (Icc (1 : Nat) 546).card = 546 := by simp
   rw [hcard] at hcover
   have h1 := card_union_le ((A ∪ sums (A.erase 546)) ∪ gaps A) (A.image (· / 2))
   have h2 := card_union_le (A ∪ sums (A.erase 546)) (gaps A)
