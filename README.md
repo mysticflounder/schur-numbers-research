@@ -37,8 +37,8 @@ The R₄(3) ≤ 60 input is stated as
 `BlueprintS6.RamseyFour60` and cites
 [Tatarević's repository](https://github.com/milostatarevic/r3333-upper-bound).
 Its computational evidence has not been checked in this development. The
-blueprint derives R₄(3) ≤ 62 for the six-row implication and R₅(3) ≤ 307
-for `no_exactlyFive` and `no_sixTo272`.
+blueprint derives the weaker Ramsey inputs from it only for compatibility
+with the open signatures of `no_exactlyFive` and `no_sixTo272`.
 
 The [S(6) Comparator checks](lean/comparator/six/README.md) separate the
 conditional proof from the unconditional equality. On pushes to main
@@ -76,9 +76,8 @@ proof-blueprint spine --full
 
 The blueprint database is local and can be rebuilt from the configuration
 and compiled Lean files. The generated
-[live blueprint snapshot](docs/live-blueprint.md) predates the merged
-four-split proofs and lists seven open inputs. The current blueprint has four.
-Run `proof-blueprint spine` for the current graph.
+[live blueprint snapshot](docs/live-blueprint.md) records the last rendered
+spine, with four open inputs. Run `proof-blueprint spine` for the current graph.
 
 **PROVEN in Lean.** For any completion of one of the 23 patterns in the
 [edit bound](research/edit-bound-545/README.md), reaching 546 requires
