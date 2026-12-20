@@ -10,6 +10,12 @@ in this repository.
 **CONJECTURED.** S(6) = 545 for ordinary Schur colourings, including
 doubled summands. The lower bound is checked. The upper bound is open.
 
+**PROVEN in Lean.** The [terminal saturation argument](terminal-saturation.md)
+turns any proper six-colouring through 546 into one with at least 25
+sites of the colour of 546 and at least 24 split pairs. This bound
+concerns a recoloured representative. The [two-insertion refinement](two-insertions.md)
+leaves two open cases and needs no Ramsey or five-colour input.
+
 **PROVEN (Lean), conditional on S(5) ≤ 160.** Every proper six-colouring
 through 546 has **at least five splits** without any external Ramsey bound:
 [`BlueprintS6.five_le_mixedLabels_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean)
@@ -40,10 +46,8 @@ the two graph replays still have to supply.
 
 Some results below still rely on internal Lean files or computational
 records. The [public Lean blueprint](../../lean/ClassicalSchur/BlueprintS6.lean)
-now has four open obligations, consisting of the five-colour input,
-R₄(3) ≤ 60 (retained for compatibility with the two remaining open row
-signatures), and the two remaining split-count exclusions (`exactlyFive` and
-`sixTo272`).
+has four open obligations, the five-colour input, R₄(3) ≤ 60 and the
+two split-count exclusions `exactlyFive` and `sixTo272`.
 
 **PROVEN (Lean).** The [numerical bounds](../../lean/ClassicalSchur/SixClosure.lean)
 include `schurNumber_six_lower`, giving 545 ≤ S(6). The theorem
@@ -55,8 +59,9 @@ bound itself remains an input.
 [`schurNumber_six_of_obligations`](../../lean/ClassicalSchur/SixClosure.lean)
 combines the nine rows with the 545 construction. The [Comparator
 challenge](../../lean/comparator/six/SchurSixChallenge.lean) states both
-the implication and the unconditional equality. The implication,
-unique-row, lower-bound and five-split proofs are complete. The equality is open.
+the implication and the unconditional equality. The implication, unique-row
+theorem and lower bound are proved. The five-split minimum still allows
+exactly five splits. Excluding that row and proving the equality remain open.
 
 **PROVEN in Lean, conditional on S(5) ≤ 160 and two row exclusions.**
 [`schurNumber_six_of_two_rows`](../../lean/ClassicalSchur/FourSplitClosure.lean)
@@ -71,8 +76,8 @@ uses no Ramsey premise and closes all seven rows through four splits
 [`schurNumber_six_of_seven_rows`](../../lean/ClassicalSchur/SixClosure.lean)
 uses no Ramsey premise. It takes the five listed exclusions with the
 low endpoints forced, plus the exactly-five and six-to-272 exclusions
-with 182 among the splits. The two extra exclusions relative to the open rows are
-`sevenPair` and `sevenLast`.
+with 182 among the splits. The two-row theorem supplies all five listed
+exclusions from the five-colour bound.
 
 **PROVEN in Lean, conditional on S(5) ≤ 160 and six specialized row
 exclusions.** [`schurNumber_six_of_rows_noFive`](../../lean/ClassicalSchur/SevenIsolatedColumns.lean)
@@ -85,7 +90,7 @@ checks the two supports and the passage to S(6).
 also supplies `sevenLast`. Its two singleton rows `signature905` and
 `otherSignatures` need only exclude representatives with w(364) = w(546).
 The other inputs are `initial13`, `exactlyFive` and `sixTo272`.
-This implication has no Ramsey premise. It is one of ten
+This implication has no Ramsey premise. It is one of the twelve
 [Comparator targets](../../lean/comparator/six/closure.json).
 
 **PROVEN (Lean), conditional on S(5) ≤ 160, R₄(3) ≤ 62 and the six
@@ -94,8 +99,8 @@ specialized row exclusions.** Once those exclusions are supplied,
 uses 62 only to handle the `sevenPair` group via
 [`no_sevenPair_of_bounds`](../../lean/ClassicalSchur/SixClosure.lean).
 Its only bound inputs are `NoFive` and `TriangleRamsey 4 62`.
-The blueprint derives R₅(3) ≤ 307 for the open rows and still invokes
-60 in the two open rows `signature905` and `otherSignatures`. [Comparator](../../lean/comparator/six/README.md)
+The blueprint derives R₄(3) ≤ 62 from R₄(3) ≤ 60, then derives R₅(3) ≤ 307
+for `no_exactlyFive` and `no_sixTo272`. [Comparator](../../lean/comparator/six/README.md)
 also checks `schurNumber_six_of_bounds` with S(5) ≤ 160 directly.
 
 ## What would settle the question
@@ -469,8 +474,9 @@ checks the 23 prefix trees, 493 supports and the scope of the split at 286.
 
 The [19 December audit](../../docs/skeptic-Releases-and-periodic-marks-2026-12-19.md)
 checks the two release reductions, transfer counts and periodic bound.
-The [live blueprint](../../docs/live-blueprint.md) tracks the seven open inputs
-after the `sevenLast` exclusion.
+The [generated blueprint](../../docs/live-blueprint.md) records the inputs
+open at its last build. See the [Lean source](../../lean/ClassicalSchur/BlueprintS6.lean)
+for the current obligations.
 
 The [18 December survey](../../docs/proof-strengthening-survey-2026-12-18.md)
 describes an earlier checkout. For the current status of its D3 and D4

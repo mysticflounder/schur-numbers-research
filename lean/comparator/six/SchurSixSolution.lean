@@ -10,7 +10,7 @@ import ClassicalSchur.SevenIsolatedColumns
 /-!
 # S(6) Comparator solution
 
-The equality uses the project's top-level theorem directly. The nine
+The equality uses the project's top-level theorem directly. The twelve
 closure proofs are independent of all open blueprint inputs.
 -/
 
