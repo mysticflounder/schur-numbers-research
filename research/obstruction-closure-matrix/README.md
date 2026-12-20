@@ -291,6 +291,14 @@ comprise five pilot cases and 76 first-pass cases. The seven-label
 test removes 50 assignments on 40 of these keys. All 81 retain
 assignments. [Replay instructions](../universal-obstruction/nine-deficiencies/README.md#ledger-replay)
 
+**EMPIRICALLY VERIFIED, conditional on the same rules, the census and
+earlier finite checks.** A [20 December resumed replay](../universal-obstruction/nine-deficiencies/resume-20261220/README.md)
+checked 44 additional exclusions, covering 1,572 census words. Combined
+with the earlier 1,236, this gives 1,280 of 1,317 shapes; 37 shapes with
+17,264 words remain unknown. The new proof archive is not publicly
+distributed here, so the included receipts alone do not permit independent
+replay. The full row and the S(6) upper bound remain open.
+
 **PROVEN (Lean), conditional on a proper word through 546 in the
 four-majority branch and nonspecial colours A,B.** The
 [marker theorem](../../lean/ClassicalSchur/ProjectionMarkers182.lean)
