@@ -100,7 +100,7 @@ theorem saturate_list (xs : List Nat) (p : Fin 6) (c : Word)
       refine ⟨d,hd,hkeep,hedit,fun x hx => hout x (fun hm => hx (by simp [hm])),?_⟩
       intro x hx
       rcases List.mem_cons.mp hx with rfl | hx
-      · exact h.elim (fun h => Or.inl (hkeep z h))
+      · exact h.elim (fun h => Or.inl (hkeep x h))
           (fun h => Or.inr (blocked_mono hkeep h))
       · exact hsat x hx
     · have hn : ¬ Blocked c p z := fun hb => h (Or.inr hb)
@@ -121,7 +121,7 @@ theorem saturate_list (xs : List Nat) (p : Fin 6) (c : Word)
         simpa [e,put,hne] using hout x hnt
       · intro x hx
         rcases List.mem_cons.mp hx with rfl | hx
-        · exact Or.inl (hkeep z (by simp [e,put]))
+        · exact Or.inl (hkeep x (by simp [e,put]))
         · exact hsat x hx
 
 def Saturated (c : Word) : Prop :=
