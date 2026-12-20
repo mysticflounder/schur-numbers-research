@@ -69,9 +69,8 @@ proof-blueprint spine --full
 
 The blueprint database is local and can be rebuilt from the configuration
 and compiled Lean files. The generated
-[live blueprint snapshot](docs/live-blueprint.md) predates the merged
-four-split proofs and lists seven open inputs; the current blueprint has four.
-Run `proof-blueprint spine` for the current graph.
+[live blueprint snapshot](docs/live-blueprint.md) records the last rendered
+spine, with four open inputs. Run `proof-blueprint spine` for the current graph.
 
 **PROVEN in Lean.** For any completion of one of the 23 patterns in the
 [edit bound](research/edit-bound-545/README.md), reaching 546 requires

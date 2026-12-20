@@ -446,10 +446,9 @@ checks the 23 prefix trees, 493 supports and the scope of the split at 286.
 
 The [19 December audit](../../docs/skeptic-Releases-and-periodic-marks-2026-12-19.md)
 checks the two release reductions, transfer counts and periodic bound.
-The [generated blueprint snapshot](../../docs/live-blueprint.md) predates the
-merged four-split proofs and lists seven open inputs. The current
-[Lean blueprint](../../lean/ClassicalSchur/BlueprintS6.lean) has four open
-inputs, as listed above.
+The [generated blueprint snapshot](../../docs/live-blueprint.md) records the
+proof spine at its capture time. The current [Lean blueprint](../../lean/ClassicalSchur/BlueprintS6.lean)
+has four open inputs, as listed above.
 
 The [18 December survey](../../docs/proof-strengthening-survey-2026-12-18.md)
 describes an earlier checkout. For the current status of its D3 and D4
