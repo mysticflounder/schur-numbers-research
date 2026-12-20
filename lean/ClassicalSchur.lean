@@ -82,3 +82,4 @@ import ClassicalSchur.ThreeSplitResidual
 import ClassicalSchur.TwoExceptionBridge
 
 import ClassicalSchur.TerminalIntervalCapacity546
+import ClassicalSchur.TerminalTwo546

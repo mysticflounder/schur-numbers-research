@@ -222,16 +222,15 @@ private theorem cover_cross {D : Finset Nat} {a b : Bucket} {bs : List Bucket}
   induction bs with
   | nil => simp at ha
   | cons q qs ih =>
-    rcases List.mem_cons.mp ha with he | ha
+    rcases List.mem_cons.mp ha with he | haTail
     · subst q
       have hb' : b ∈ qs := (List.mem_cons.mp hb).resolve_left (Ne.symm hn)
       exact mem_union_left _ (mem_union_right _ (crossAll_has hb' hz))
     · rcases List.mem_cons.mp hb with he | hb
       · subst q
         rw [crossCover_comm] at hz
-        have ha' : a ∈ qs := (List.mem_cons.mp ha).resolve_left hn
-        exact mem_union_left _ (mem_union_right _ (crossAll_has ha' hz))
-      · exact mem_union_right _ (ih ha hb)
+        exact mem_union_left _ (mem_union_right _ (crossAll_has haTail hz))
+      · exact mem_union_right _ (ih haTail hb)
 
 /-- The interval capacity applies to every bucket cover of the terminal
 class, even if some terminal sites are placed in more than one bucket.

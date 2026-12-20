@@ -175,25 +175,31 @@ The count makes no assertion of realizability. The listed groups still open are 
 | Exactly 5 | **EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307 and the internal finite reductions.** A later bounded-grid check retains **1,019 representative terminal vectors on 866 supports**, without external R₄. All 1,019 [map to excluded graph cases](../five-split-bridge/README.md); the separate all-placement route above uses the weaker S(5) ≤ 161 input. | Open in the internal Lean development; certify the graph exclusions and their coverage. |
 | 6–272 splits | Open | The [projection bounds](../universal-obstruction/projection-182.md) constrain both choices of the special colours. Neither branch has a complete exclusion. |
 
-## Terminal-saturation reduction (proposed; Lean validation pending)
+## Terminal saturation and ordered representatives
 
-The [saturation development](../../lean/ClassicalSchur/TerminalSaturation546.lean)
-constructs a proper representative by moving sites into the terminal colour
-when no sum, difference or doubling blocker exists. Every original split is
-preserved. The [global capacity proof](../../lean/ClassicalSchur/TerminalCapacity546.lean)
-shows that the saturated representative has at least 23 terminal sites and
-22 splits, with no Schur or Ramsey premise. Excluding these representatives
-would exclude every proper word through 546. Ordered saturation of the other
-colours preserves terminal sites, but can remove nonterminal splits.
+**PROVEN in Lean.** The [weighted reduction](terminal-saturation.md)
+produces a proper word with at least 25 sites of the colour of 546 and
+at least 24 splits from any proper six-colouring through 546. This uses
+neither a five-colour bound nor a Ramsey bound. Terminal saturation
+preserves every original split. Ordering the other colours retains all
+terminal sites and the splits they force. This reasoning changes the
+representative and does not exclude any original row by itself.
 
-The [interval capacity inequality](../../lean/ClassicalSchur/TerminalIntervalCapacity546.lean)
-counts coverage of a target set by terminal sites, sums, positive gaps and
-halves, partitioned by source intervals. A separate [Python replay](check_terminal_capacity.py)
-excludes histogram sizes 23 and 24, giving an empirical stronger minimum of
-25 terminal sites and 24 splits in a saturated representative. The finite
-histogram enumeration and its instantiation in Lean remain to be certified.
-Neither result excludes the higher row yet. See [the reduction note](terminal-saturation.md)
-for the 180-anchor branch partition and replay details.
+**PROVEN in Lean, conditional on the following two exclusions.** The
+[two-insertion refinement](two-insertions.md) gives a separate route
+to S(6) = 545 via [`schurNumber_six_of_two`](../../lean/ClassicalSchur/TerminalTwo546.lean).
+
+Here an ordered representative satisfies `TerminalClosure546.Normal`. The
+terminal class is saturated and the other five colours are ordered by label.
+
+| Open obligation | Ordered representative to exclude | Additional hypothesis |
+|---|---|---|
+| `Large` | ≥26 terminal sites and ≥25 splits | None |
+| `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours |
+
+**PROVEN in Lean, conditional on `Large`.** The hypothesis in the
+second row then holds for every proper word, even without ordering.
+Both exclusions remain open.
 
 ## Restrictions across rows
 
