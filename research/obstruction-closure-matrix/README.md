@@ -233,6 +233,34 @@ restrictions leave `Large` open; their proofs and a terminal-only
 counterexample are in the
 [large-branch notes](large-branch.md).
 
+**PROVEN in Lean.** Every proper colouring through 546 uses at least five
+colours in each scaled prefix {d, 2d, …, 65d} for positive integer d with
+65d ≤ 546. If the terminal
+colour is absent, all five other colours occur there. This is unconditional
+and leaves `Large` open; the [large-branch notes](large-branch.md#a-constraint-using-the-other-five-colours)
+give an application.
+
+**PROVEN in Lean.** For a saturated terminal class of size 26 in a proper
+word whose only member in [274,545] is 544, at most 10 members lie in [1,136]. The
+[coverage count](one-high-544.md) excludes the other subcases; it does not
+exclude all such sets or close `Large`.
+
+**EMPIRICALLY VERIFIED, conditional on the finite certificate and its
+encoding.** If 544 is the sole terminal site in [274,545], the saturated
+terminal set is the [138-site example](high-site-sharpness.md). The checked
+certificate excludes all sizes through 137, and an elementary argument
+forces that unique set at the only remaining size. With the additional
+open input `NoFive`, this excludes the 544 case for proper six-colourings;
+see the [details and certificate](one-high-544.md#complete-terminal-set-classification-at-high-site-544).
+The other `Large` cases remain open.
+
+**EMPIRICALLY VERIFIED, conditional on the finite certificates and their
+encoding.** A saturated sum-free terminal set of size at most 26 cannot
+have 540, 542, or 543 as its sole member in [274,545]. These are three
+specific cases from a bounded pilot; sites whose searches timed out remain
+unknown. Reproducible evidence is in the
+[certificate record](high544-certificate/README.md).
+
 **PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
 through 546 has an even terminal site at most 322. More generally each of
 the prefixes d, 2d, …, 161d for d = 1, 2, 3 contains a terminal site; see

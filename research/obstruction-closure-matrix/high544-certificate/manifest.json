@@ -1,0 +1,24 @@
+{
+  "max_size": 137,
+  "cnf_file": "bound-137.cnf.gz",
+  "cnf_sha256": "85d10843206a95e464bbb75f350e02cb0fb6084b4975707964f04381afcf8948",
+  "proof_file": "bound-137.lrat.gz",
+  "proof_sha256": "2ab63571844cc199574ed86686aaef72fcaa0490f97f2219f0cf5f2bf074282b",
+  "pilots": {
+    "540": {
+      "cnf_sha256": "cf048826856d4bd87962e0ed6b62e3ad560850edc1d976d0aabe6ad2133c10d8",
+      "proof_file": "pilot-540.lrat.gz",
+      "proof_sha256": "01a1f17d5ce58a222e54b03cd725b8ca4949f30a6ecd184122417802040659f9"
+    },
+    "542": {
+      "cnf_sha256": "1dde53a073601bc234c09c5c2c6eef2acbbd53c42b517c66eb2778713f469b97",
+      "proof_file": "pilot-542.lrat.gz",
+      "proof_sha256": "e100611d50ffdd89b69943912d0a8bec54d182907ff4866aea927bf18884f006"
+    },
+    "543": {
+      "cnf_sha256": "5487823e2042d38afcfcb6ce2330236a0f8cbb41a000a125fd49d1ca772d5e22",
+      "proof_file": "pilot-543.lrat.gz",
+      "proof_sha256": "cfc88a0290b3c9b706e8822fe209fdc456142158efd1bc00b0f9d4c49ef3ac98"
+    }
+  }
+}

@@ -69,6 +69,16 @@ witness does not supply a colouring of its complement.
 
 ## A constraint using the other five colours
 
+**PROVEN in Lean.** Every proper six-colouring through 546 uses at least five
+distinct colours in each scaled prefix {d, 2d, …, 65d} for a positive
+integer d with 65d ≤ 546. This follows from the proved four-colour Ramsey bound, without
+`NoFive`. In particular, if the terminal colour is absent from such a prefix,
+all five other colours occur there. For the one-high-site example the prefix
+2, 4, …, 130 avoids the terminal class, so every nonterminal colour must
+occur in it. This restricts possible complements; it does not exclude the
+terminal example. See
+[`TerminalFourPalette546`](../../lean/ClassicalSchur/TerminalFourPalette546.lean).
+
 **PROVEN in Lean, conditional on `NoFive`.** In a proper six-colouring through 546,
 for each d ∈ {1, 2, 3}, some multiple jd with 1 ≤ j ≤ 161 has the colour of
 546. Otherwise restricting to those multiples and relabelling the other five

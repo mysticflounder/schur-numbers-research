@@ -88,3 +88,6 @@ import ClassicalSchur.TerminalHigh546
 import ClassicalSchur.TerminalCenter546
 import ClassicalSchur.TerminalParity546
 import ClassicalSchur.TerminalMultiples546
+import ClassicalSchur.TerminalFourPalette546
+import ClassicalSchur.TerminalOneHigh546
+import ClassicalSchur.Terminal544Classification
