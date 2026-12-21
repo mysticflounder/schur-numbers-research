@@ -26,27 +26,45 @@ current kernel spine of `schurNumber_six`.
 
 ## Small maximal sum-free sets containing 546
 
-**EMPIRICALLY VERIFIED.** For each size 38–67, 77–84, 86, 87, 89, 91, 93,
+**EMPIRICALLY VERIFIED.** For each size 33–67, 77–84, 86, 87, 89, 91, 93,
 95–113, 116 and 205 there is an inclusion-maximal sum-free subset of [1,546]
-containing 546, with doubled summands included. The 64 sets are in
+containing 546, with doubled summands included. The 69 sets are in
 [`large-branch-witnesses546.json`](large-branch-witnesses546.json). Run
 [`check-large-branch-witnesses.py`](check-large-branch-witnesses.py) to check
-them; a second, separately written brute-force checker also accepted all 64.
+them; a second, separately written brute-force checker also accepted all 69.
 The smallest previously recorded size was 51
 ([`check_large_terminal_witness.py`](check_large_terminal_witness.py)). The
-38-site set is
+smallest set found here has 33 sites:
+
+    [16,31] ∪ {63} ∪ {66 + 32j : 0 ≤ j ≤ 15},
+
+so its largest member is 66 + 32·15 = 546. It avoids 182 and 364 and has eight
+sites in [274,545]. A 38-site set found earlier in this pass contains 182:
 
     {25..44} ∪ {89, 111, 135, 159, 181, 182, 249, 272, 296, 320, 386, 388, 410, 433, 434, 500, 524, 546}.
 
-It contains 182 and has nine sites in [274,545]. Every listed set also meets
-the three terminal hits implied by `NoFive`: a member at most 161, an even
-member at most 322 and a multiple of 3 at most 483.
+Every listed set also meets the three terminal hits implied by `NoFive`: a
+member at most 161, an even member at most 322 and a multiple of 3 at most 483.
 
 **CONJECTURED.** No argument that uses only sum-freeness, saturation, size and
-those three hits can exclude any of these sizes from `Large`. Among sizes 26–37
+those three hits can exclude any of these sizes from `Large`. Among sizes 26–32
 no witness is known, and these sizes are the remaining low window for
-terminal-only reasoning. Unseeded greedy search reached 41 sites, and a
-Kissat run with |A| ≤ 38 returned UNKNOWN after 60 s.
+terminal-only reasoning. Two sweeps of about 48,000 interval-and-progression
+seeds bottomed out at 33 sites. With the sites in [100,546] pinned to the
+33-site set, Kissat found no maximal set of at most 32 sites, while the
+control with at most 33 sites was SAT.
+
+**EMPIRICALLY VERIFIED** (exhaustive search for n ≤ 44 and n = 46, 47;
+solver-only lower bounds for n = 45 and 48 ≤ n ≤ 67). Let m(n) be the least size of an inclusion-maximal
+sum-free subset of [1,n] containing n. For n = 3–67:
+
+    n : 3-5 6-9 10-15 16-22 23-28 29-36 37-45 46 47 48-57 58 59 60-67
+    m :  2   3    4     5     6     7     8    9  8   9   10  9   10
+
+m is not monotone: m(46) = 9 > m(47) = 8 by exhaustive enumeration. A checked
+17-site set gives m(161) ≤ 17. **HEURISTIC.** A fit m(n) ≈ 1.25√n predicts
+m(546) of about 27–31, while the seed family above has its minimum near 33.
+Neither reading settles whether sizes 26–32 occur at 546.
 
 ## The known 545-words, read against the terminal structure
 
@@ -59,13 +77,20 @@ Kissat run with |A| ≤ 38 returned UNKNOWN after 60 s.
   the number of splits about 546. The minimum over colours of P_j lies between
   27 and 35 on every word. The mode is 29, and 343 words reach 27. Appending
   546 needs a colour with P_j = 0.
-- s ranges over 2–46. The mode is at 6–9, with a second peak at 31–36; 2,319
-  words have s ≥ 25.
+- s ranges over 2–46. The mode is s = 2 (17,752 words), with local peaks at
+  s = 8 (15,144 words) and s = 34 (274 words); 2,319 words have s ≥ 25.
 - The largest colour class in the catalogue has 155 sites. The class of 545
   has 60–155 sites.
 - On every 30th word (4,901 words), 216 are `Rigid` with 545 in place of 546:
   every site of the colour of 545 other than 545 is blocked in each of the
-  other five colours. Their endpoint classes have 60–99 sites.
+  other five colours. Their endpoint classes have 60–96 sites.
+
+The scripts [`large-branch-catalogue545-terminal-stats.py`](large-branch-catalogue545-terminal-stats.py)
+and [`large-branch-catalogue545-rigid.py`](large-branch-catalogue545-rigid.py)
+recompute these figures with plain Python from the repository root. They were
+written separately from the scripts that first produced them; that check
+corrected the split mode and the range of the `Rigid` classes stated here
+earlier.
 
 **HEURISTIC.** Saturated endpoint classes of roughly 59–155 sites occur in real
 colourings of [1,545]. The complement tools in the [closure matrix](README.md)
@@ -124,6 +149,9 @@ conflicts with CaDiCaL and 436k–439k with Kissat. The plain formula took 385k
 and 390k–393k. The ordering clauses of `Normal` stopped both solvers from
 finishing within 45–120 CPU-s, against 5–18 CPU-s for the plain formula.
 
+[`large-branch-four-colour-analogues.py`](large-branch-four-colour-analogues.py)
+reproduces the table rows with a Kissat binary, from the repository root.
+
 A known-SAT gate, the first catalogue 545-word with its largest class (132
 sites) fixed and the remaining 413 sites to be five-coloured, was UNKNOWN after
 200 CPU-s with Kissat. No engine tested in this pass has solved a fixed-class
@@ -133,18 +161,71 @@ five-colour instance of that size.
 Core(109,218) would cost about 10² times the S(5) proof. Splitting by terminal
 size gave CDCL no leverage at the four-colour level.
 
-## Ranked next tests
+## Second pass: outcomes of the ranked tests
 
-The triage ranked these as the cheapest tests that could change the assessment
-above. None of them is a route to closing `Large`.
+A second workflow ran the four ranked tests and one more. A separate checker
+then re-verified the saved models and reported numbers with its own code.
+No proper colouring of [1,546] was found.
 
-1. A Kissat ladder on Core₅(p,218) = [1,p] ∪ [219,436] for p = 50, 60, …, 109
-   at 60 s per rung. The p = 50 rung restricts a recorded partial colouring and
-   is known SAT; it is the encoder gate. A model at p = 109 would be a proper
-   colouring of [1,546].
-2. Constructive search for maximal sum-free sets containing 546 with 26–37
-   sites. Each witness removes one size from the terminal-only window.
-3. Completion of the level-5 ladder, Core₄(24,64) and Core₄(28,64) at 300 s
-   each, to calibrate the cost near the SAT/UNSAT boundary.
-4. An exact mirror about 547, behind a control that must first find the
-   recorded 538 palindrome (mirror about 539) from a cold start.
+**Level-5 ladder, EMPIRICALLY VERIFIED (solver only for UNSAT).** Core₄(21,64)
+is SAT, with the model checked. Core₄(p,64) is UNSAT for p = 22, 23, 24, 28 and
+32 with Kissat, and with CaDiCaL also for p = 22, 24 and 28. The boundary lies
+between 21 and 22. In the same session p = 22 took 7.79M conflicts and p = 32
+took 5.79M. So no rung costs less than the full cap residual. The HEURISTIC
+estimate of about 10² times the S(5) proof for a certificate covering the dense
+classes stands.
+
+**Residual ladder, EMPIRICALLY VERIFIED.** The p = 50 gate passed. The
+restriction of the recorded colouring in
+[`variable-prefix-gap.md`](variable-prefix-gap.md) is proper on Core₅(50,218),
+and Kissat found the rung SAT in 5.7 s. Every rung p = 60, 70, …, 109 was
+UNKNOWN at 60 s, which carries no weight either way.
+
+**Mirror control, EMPIRICALLY VERIFIED.** The recorded 538 palindrome was not
+produced by a mirror search. It is the first 269 letters of a recorded 538-word
+followed by their reverse. The sibling project's stretch engine is the only
+engine with a recorded cold re-find of a mirror about 539. Eight runs of 300 s
+(144 restarts, 2,396.7 CPU-s) found none. At the engine's recorded rate over
+all its settings, about one hit per 1,700–1,850 restarts, a miss had
+probability about 0.92, so this result is not evidence about the engine. No
+search about 547 was started. None of I546, R546 and the 19 Bₐ is closed under
+x ↦ 547 − x. **CONJECTURED.** An exact mirror about 547 therefore cannot have a
+dense terminal class, so the residual ladder and a mirror search look at
+disjoint sets of words.
+
+**mod-182 deficiency bounds, CONJECTURED and HEURISTIC.** These were the only
+complement tool the first pass found that is specific to 546. Every recorded
+result of this kind bounds from below the number H of deficient labels in
+1…90, or related counts of rainbow labels, splits and class sizes. The
+hypotheses of `Large` also bound H only from below. For the labels d in 1…90,
+the sets {d, 182−d, d+182} partition [1,272] ∖ {91,182} (EMPIRICALLY
+VERIFIED). Each non-deficient label uses two of its own indices, so
+H ≥ ⌈(σ−90)/2⌉, where σ counts the splits in [1,272] ∖ {91,182}
+(CONJECTURED). Since σ ≥ k − 2 when neither 182 nor 364 is terminal, and
+σ ≥ k − 3 otherwise (CONJECTURED), this gives, for example, H ≥ 18 for k ≥ 127
+in the first case and H ≥ 9 for k ≥ 110 in the second. In those ranges the
+recorded floors carry no extra information. For smaller k no upper bound on H
+follows from `Large` or from the recorded results (HEURISTIC; based on the
+sources read). The only recorded upper bound,
+`RainbowColumns182.rainbow_of_deficient`, gives at most H ≤ 90. The branches
+in which every split label is divisible by 7, or every one by 13, are empty for
+every word with saturated terminal class (CONJECTURED). Every terminal site
+would then be a multiple of 7 or 13, so the site 1 would not be blocked in the
+terminal colour.
+
+## Assessment after both passes
+
+**HEURISTIC.** No known ingredient fails at every length up to 545. The bulk
+of `Large`, terminal classes of roughly 59–155 sites, therefore still has no
+route. The cheapest follow-ups recorded by the second pass are listed here; none
+of them would close `Large`.
+
+1. A search at 546 for maximal sum-free sets of 30–32 sites, using annealing
+   restarted from many 33–35-site sets and solver neighbourhoods. Basis: about
+   600 CPU-s for about 100 annealing tries. A witness of at most 25 sites would
+   bear on `Small`.
+2. A rerun of the mirror control with the stretch engine's best recorded
+   setting and a stop rule at 10,000 CPU-s. The recorded rate for that setting
+   predicts about 2.9 hits, against 0.36 at the rate over all settings.
+3. Any longer search campaign, for example an exact mirror about 547, waits for
+   a passing control.
