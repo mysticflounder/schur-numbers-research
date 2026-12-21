@@ -18,9 +18,11 @@ proper word with exactly 26 terminal sites. `no_large` then applies.
 `terminal_card_le_splits` shows that the split hypothesis of `Large` follows
 from 26 ≤ |terminal d|.
 
-**CONJECTURED (direct reading of these statements).** Apart from the rigid
-25-site case handled by `Small`, `Large` therefore carries the whole upper-bound
-question for words through 546. Conversely, S(6) = 545 implies `Large`, since
+**CONJECTURED (direct reading of these statements).** From a proper word
+through 546 these theorems produce either a proper `Normal` word with at least
+26 terminal sites, which `Large` excludes, or the situation in which every
+proper word through 546 has exactly 25 terminal sites and is `Rigid`, which
+`Small` excludes. Conversely, S(6) = 545 implies `Large`, since
 `Large` concludes `False` from a proper word through 546. `Large` is not on the
 current kernel spine of `schurNumber_six`.
 
@@ -50,7 +52,7 @@ member at most 161, an even member at most 322 and a multiple of 3 at most 483.
 those three hits can exclude any of these sizes from `Large`. Among sizes 26–32
 no witness is known, and these sizes are the remaining low window for
 terminal-only reasoning. Two sweeps of about 48,000 interval-and-progression
-seeds bottomed out at 33 sites. With the sites in [100,546] pinned to the
+seeds reached a minimum of 33 sites. With the sites in [100,546] pinned to the
 33-site set, Kissat found no maximal set of at most 32 sites, while the
 control with at most 33 sites was SAT.
 
@@ -94,12 +96,13 @@ earlier.
 
 **HEURISTIC.** Saturated endpoint classes of roughly 59–155 sites occur in real
 colourings of [1,545]. The complement tools in the [closure matrix](README.md)
-also hold at lengths up to 545. So excluding the bulk of `Large` needs an
-ingredient that fails at every length up to 545. The mod-182 deficiency lower
-bounds of the sibling project are the only candidate the triage identified, and
-whether they bind in `Large` has not been tested. The `Rigid` statistic shows
-that "no proper `Rigid` word through 546 with at least 27 terminal sites" is
-not structurally easier than `Large`, because its 545 analogue fails.
+also hold at lengths up to 545. An exclusion of terminal classes of 59–155
+sites in `Large` must therefore use a property that fails at every length up
+to 545. The mod-182 deficiency lower bounds of the sibling project were the one
+such candidate identified; the second pass below tests them. The statement
+"no proper `Rigid` word through 546 has at least 27 terminal sites" has an
+analogue at 545 that the `Rigid` count above refutes, so a proof of it also
+needs such a property.
 
 ## The dense terminal classes form one instance family
 
@@ -215,10 +218,10 @@ terminal colour.
 
 ## Assessment after both passes
 
-**HEURISTIC.** No known ingredient fails at every length up to 545. The bulk
-of `Large`, terminal classes of roughly 59–155 sites, therefore still has no
-route. The cheapest follow-ups recorded by the second pass are listed here; none
-of them would close `Large`.
+**HEURISTIC.** No recorded property of proper words through 546 fails at
+every length up to 545. For terminal classes of roughly 59–155 sites, `Large`
+is an open problem with no recorded method. The second pass recorded the
+follow-ups below; none of them would close `Large`.
 
 1. A search at 546 for maximal sum-free sets of 30–32 sites, using annealing
    restarted from many 33–35-site sets and solver neighbourhoods. Basis: about
