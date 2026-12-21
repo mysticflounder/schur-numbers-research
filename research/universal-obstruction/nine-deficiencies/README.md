@@ -116,7 +116,15 @@ It retains the keys and reasons from the checkpoints at
 [1,126](nine-five-projection-1126.out).
 The table counts each shape key once.
 
-| Recorded exclusions | Distinct shapes |
+The [20 December resumed replay](resume-20261220/README.md) reports 44
+additional checked exclusions among those 81, leaving 37 unknown and bringing
+the combined count to 1,280 of 1,317 shapes. Its full proof archive is not
+publicly available here; the first-pass figures above remain historical.
+
+The following table breaks down the **1,236 first-pass exclusions**; it does
+not include the 44 exclusions from the later replay.
+
+| Recorded first-pass exclusions | Distinct shapes |
 |---|---:|
 | Diagonal test | 50 |
 | Coset capacity | 7 |

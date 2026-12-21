@@ -41,6 +41,13 @@ neither result closes `Large`.
 the 19 terminal sets in the [dense family](dense-terminal-family.md) when the
 first 50 sites carry the specified five-colour prefix, up to colour permutation.
 Other prefixes and `Large` remain open.
+A [partial five-colouring](variable-prefix-gap.md) shows that the same gap
+exclusion cannot follow for arbitrary prefixes from the induced Schur
+constraints alone; it is not a full colouring.
+
+**PROVEN in Lean.** [Common-difference restrictions](common-differences.md)
+bound progression-bearing nonterminal colours; the associated common-core
+search for the 19 dense terminal sets remains unresolved.
 
 **PROVEN in Lean, conditional on `NoFive`.** The
 [colour-class size cap](dense-terminal-cap.md) bounds each of the six colour

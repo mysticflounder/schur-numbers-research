@@ -100,11 +100,15 @@ after the anchor test and none after movement (task 155).
 | Available labels for the pair | Required size of X | Status |
 |---:|---:|---|
 | 4 | ≥ 11 | Excluded subject to the four-label checks below |
-| 5 | ≥ 11 | [1,236 of 1,317 shapes covered](nine-deficiencies/README.md#five-available-labels) |
+| 5 | ≥ 11 | [1,280 of 1,317 shapes covered; 37 unknown](nine-deficiencies/resume-20261220/README.md) |
 | 6 | ≥ 11 | [All seven displacement cases open](nine-deficiencies/README.md#six-available-labels) |
 | 7 | ≥ 12 | Open |
 | 8 | ≥ 14 | Open |
 | 9 | ≥ 15 | Open |
+
+The five-label total combines the 18 December first pass with 44 later
+exclusions. The resumed replay's full proof archive is not public, so those
+44 checks cannot be independently replayed from this repository alone.
 
 **PROVEN (Lean), conditional on w(182) = L or w(364) = L.**
 For any eleven distinct sites in X, [`eleven_projection`](../../lean/ClassicalSchur/ElevenProjection182.lean)
