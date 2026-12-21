@@ -111,6 +111,9 @@ jointly tests arbitrary maximal sum-free terminal sets of sizes 25 and 26.
 A SAT model would give a terminal set, not a six-colouring; an UNSAT claim
 requires a complete certificate and independent proof-checker replay. Neither
 size is closed by this formulation.
+An independently reviewed [strengthened instance](saturated-terminal-sat/strengthened/README.md)
+adds hand-proved arbitrary-set high caps and the Lean finite-set overlap bound;
+its status is also UNKNOWN, with no complement-colouring assumption.
 
 **PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
 through 546 has at most 181 high terminal sites. The [cap note](high181-cap.md)

@@ -12,6 +12,12 @@ size in the specified inclusive range. The target `n=546`, `minimum=25`,
 sites, split counts, or complementary colors is imposed. A SAT model would be
 a terminal-set witness, not a six-coloring of `[1,546]`.
 
+The independently reviewed [strengthened formulation](strengthened/README.md)
+adds necessary profile constraints: the high-site caps are hand-proved for
+arbitrary maximal sum-free sets, and the overlap bound is Lean-proved at
+finite-set scope. Its status is also UNKNOWN; it has no completed proof or
+witness and assumes no coloring of the complement.
+
 ## Encoding
 
 Variable `x_i` means `i` is in the set. The formula requires `x_n`, constrains
