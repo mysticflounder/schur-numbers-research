@@ -53,8 +53,7 @@ make the upper bound larger, giving the inequality.
 
 ## Geometric and low-pair deficits
 
-**PROVEN, independently audited hand proof.** The count can be sharpened
-using the actual low sites. Put
+**PROVEN in Lean.** The count can be sharpened using the actual low sites. Put
 
     D = ∑_{c∈C∩[1,135]} max(0, h−(272−2c))
       + ∑_{c∈C∩[136,272]} max(0, h−2(272−c)),
@@ -88,6 +87,31 @@ These refinements assume neither `NoFive` nor a colouring of the complement.
 The following profile-specific exclusions follow by comparing D+Z to the
 available budget in the displayed inequality; they do not rule out all sets
 of these sizes.
+
+**PROVEN in Lean for the component counts.**
+[`TerminalGeometric546`](../../lean/ClassicalSchur/TerminalGeometric546.lean)
+proves the indexed-pair deficit bounds separately for low sites at most 135
+and in [136,272].
+[`TerminalLowPairDeficit546`](../../lean/ClassicalSchur/TerminalLowPairDeficit546.lean)
+counts the additional unusable unordered pairs and bounds useful low sums;
+its exact count assumes L⊆C and every element of L at most 135. These finite-set
+ingredients passed independent source and axiom review and the integrated
+build.
+
+The general finite-set theorem
+[`TerminalGeometricCoverage546.coverage_bound`](../../lean/ClassicalSchur/TerminalGeometricCoverage546.lean)
+now proves the combined D+Z bound for C⊆[1,272] and H⊆[274,545], assuming
+every high site outside H is a sum or positive difference of elements of
+{546}∪C∪H. `badPairs_card` identifies the theorem's pair count with Z.
+This theorem passed a targeted single-file check, independent review with
+standard axioms, the integrated build, and the comparator axiom audit.
+
+[`TerminalGeometricSaturated546.set_bound`](../../lean/ClassicalSchur/TerminalGeometricSaturated546.lean)
+proves the combined bound for every maximal sum-free B⊆[1,546] containing
+546; `word_bound` specializes it to proper saturated six-colour words.
+Both passed a targeted check, independent source and standard-axiom review,
+the integrated library build, and the comparator axiom audit. The displayed
+lower bound on Z and the profile exclusions here remain hand-derived.
 
 | Size k | h | ℓ | Deficit budget | Forbidden low-site pattern |
 |---:|---:|---:|---:|---|

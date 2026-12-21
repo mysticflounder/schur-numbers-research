@@ -31,9 +31,15 @@ saturated words, without `NoFive`. The note gives hand proofs for the general
 finite-set statements and consequences for other class sizes, including
 necessary integer ranges for 26-site classes.
 
-**PROVEN.** Independently audited [geometric and low-pair deficits](high-low-obstruction.md#geometric-and-low-pair-deficits)
-strengthen the high–low count using the actual low-site positions. This hand
-proof needs no `NoFive` and does not close `Large`.
+**PROVEN in Lean.** [Geometric and low-pair deficits](high-low-obstruction.md#geometric-and-low-pair-deficits)
+strengthen the high–low count using the actual low-site positions. Lean
+formalizes the component counts and the combined finite-set bound under an
+explicit high-site coverage hypothesis. The latter passed a single-file check,
+independent review with standard axioms, the integrated build, and the
+comparator axiom audit. A set-level saturation theorem also passed targeted
+checking, independent source and standard-axiom review, the integrated
+build, and the comparator audit. The profile exclusions remain hand proofs.
+The argument needs no `NoFive` and does not close `Large`.
 
 **PROVEN in Lean for proper saturated words.** A separately audited
 [saturated-set coverage count](saturated-size-coverage.md) bounds the number

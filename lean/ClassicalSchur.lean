@@ -93,6 +93,10 @@ import ClassicalSchur.TerminalFourPalette546
 import ClassicalSchur.TerminalOneHigh546
 import ClassicalSchur.Terminal544Classification
 import ClassicalSchur.TerminalHighLow546
+import ClassicalSchur.TerminalGeometric546
+import ClassicalSchur.TerminalLowPairDeficit546
+import ClassicalSchur.TerminalGeometricCoverage546
+import ClassicalSchur.TerminalGeometricSaturated546
 import ClassicalSchur.TerminalCoverageRefined546
 import ClassicalSchur.TerminalHighLowQuadratic546
 import ClassicalSchur.TerminalHighCap546
