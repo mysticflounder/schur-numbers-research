@@ -46,13 +46,16 @@ coexistence exclusions for the listed profiles; independent source and
 standard-axiom review, the full library build, and the comparator axiom audit
 passed. The argument needs no `NoFive` and does not close `Large`.
 
-**PROVEN.** An independently audited [joint-deficit bound](joint-deficit-profiles.md)
+**PROVEN in Lean.** An independently audited [joint-deficit bound](joint-deficit-profiles.md)
 restricts the number of small low sites across multiple size-25 and size-26
-profiles of maximal sum-free terminal sets. Lean also excludes 14 listed
-profiles via a simpler criterion; independent source review, standard-axiom
-checks, the integrated build, and the comparator axiom audit passed.
-The stronger bound is a hand proof; neither result assumes `NoFive` or closes
-`Large`.
+profiles of maximal sum-free terminal sets. A further hand-derived refinement
+strengthens it when a small–large pair sums to 272 or 273. Lean also excludes
+14 listed profiles via a simpler criterion; independent source review, standard-axiom
+checks, the integrated build, and the comparator axiom audit passed. The full
+min-bound passed a targeted check, independent audit, integrated build, and
+comparator axiom audit with standard axioms. The boundary-pair refinement
+remains a hand proof. None of these
+results assumes `NoFive` or closes `Large`.
 
 **PROVEN in Lean for proper saturated words.** A separately audited
 [saturated-set coverage count](saturated-size-coverage.md) bounds the number
