@@ -5,8 +5,10 @@
 subsets of \([1,546]\), with \(546\in A\) and \(|A|=25\). Then
 
 \[
-|A\cap[1,90]|\leq 13.
+|A\cap[1,90]|\leq 12.
 \]
+
+If equality holds, then \(|A\cap[274,545]|\leq6\).
 
 This is a restriction on a terminal set. It does not assume `NoFive`, does
 not assert that its complement is five-colourable, and does not exclude all
@@ -56,76 +58,104 @@ The standard cosine-sum identity gives
 \(\sin u\leq u\), \(\cos u\geq1-u^2/2\), and \(\pi<22/7\) imply
 
 \[
-W>\frac{1093}{2}+\frac{1274}{11}-\frac{11}{10192}>662. \tag{2}
+W>\frac{1093}{2}+\frac{1274}{11}-\frac{11}{10192}>662.3. \tag{2}
 \]
 
 ## Pointwise bounds
 
-The following bounds hold:
-
-* If \(b\leq90\), then \(\cos(Tb)>7/10\) and \(f(b)<3/10\).
-* If \(b\leq272\), then \(\cos(Tb)>-71/100\) and \(f(b)\leq11/8\).
-* If \(274\leq b\leq545\), then \(\cos(Tb)\geq-1\) and \(f(b)<39/100\).
-* At 546, \(\cos(Tb)=0\) and \(f(b)=\sqrt2/2<71/100\).
-
-For the first cosine bound, \(90<91\) gives \(Tb<\pi/4\); for the
-second, \(272<273\) gives \(Tb<3\pi/4\). Use
-\(7/10<\sqrt2/2<71/100\).
-
-For the first bound on \(f\), let \(v=79/100\) and
-\(q(u)=u-u^3/6+u^5/120\). Since \(\pi<22/7\), the selected sites have
-\(u=Tb<v\). On \([0,v]\), the alternating-series bounds give
-\(\sin u\leq q(u)\) and \(\cos(u/2)\geq1-u^2/8\), while
-\(q'(u)\geq1-v^2/2>0\). Direct rational arithmetic gives
+For every nonendpoint site \(b\leq545\), write \(u=Tb\) and
+\(c=\cos u\). Then
 
 \[
-q(v)=\frac{852469256399}{1200000000000}<\frac{711}{1000},\qquad
-1-\frac{v^2}{8}=\frac{73759}{80000}.
+f(b)-2c\leq\frac{55}{24}. \tag{3}
 \]
 
-Consequently \(f(b)<(711/1000)^2+711/1000-73759/80000
-=0.2945335<3/10\).
+For \(b\leq273\), use \(\sin u\leq1-c^2/2\) and
+\(\cos(u/2)\geq\cos(3\pi/8)>3/8\). These give
 
-For \(f(b)\leq11/8\) on \([1,272]\), put \(c=\cos(Tb)\). If \(c\geq0\),
-then \(f(b)\leq2-\sqrt2/2<11/8\). If \(-1/2\leq c\leq0\), squaring
-shows \(\cos(Tb/2)\geq(2+c)/3\), so
-\(f(b)\leq4/3-c/3-c^2\leq49/36<11/8\). If \(c\leq-1/2\), then
-\(\sin^2(Tb)\leq3/4\), \(\sin(Tb)\leq1\), and
-\(\cos(Tb/2)>\cos(3\pi/8)>3/8\), again giving \(f(b)<11/8\).
-For the last comparison, use
+\[
+f(b)-2c<\frac{13}{8}-\frac32c^2-2c\leq\frac{55}{24}.
+\]
+
+The half-angle comparison follows from
 \(\cos^2(3\pi/8)=(1-\sqrt2/2)/2>(1-71/100)/2>(3/8)^2\).
+For \(274\leq b\leq545\), the indicator term in \(f\) vanishes.
+If \(u\leq\pi\), put \(y=\cos(u/2)\geq0\); then
+\(f(b)=y(2\sin(u/2)-1)\leq y\) and
+\(-2\cos u=2-4y^2\), so \(f(b)-2c\leq2+y-4y^2\leq33/16\).
+If \(u\geq\pi\), then \(f(b)\leq0\) and \(-2c\leq2\). Both high-site
+bounds are below \(55/24\). The sign follows because
+\(\cos(u/2)\leq0\) and \(2\sin(u/2)-1>0\) on the relevant interval.
 
-For a high site, write \(u=Tb\), so \(3\pi/4<u<3\pi/2\). Its indicator
-term vanishes and
-\(f(b)=\cos(u/2)(2\sin(u/2)-1)\). When \(u\geq\pi\), the first factor
-is nonpositive and the second is positive, since
-\(\sin(u/2)\geq\sqrt2/2>1/2\). When \(u\leq\pi\), the first factor is nonnegative and the
-second is at most 1, so \(f(b)\leq\cos(3\pi/8)<39/100\). The last
-inequality follows from
-\(\cos^2(3\pi/8)=(1-\sqrt2/2)/2<3/20<(39/100)^2\).
+For the small sites \(b\leq90\), we have the sharper estimates
+
+\[
+f(b)<\frac7{25},\qquad \cos(Tb)>\frac{71}{100},\qquad
+f(b)-2\cos(Tb)<-\frac{57}{50}. \tag{4}
+\]
+
+To verify these with rational arithmetic, let \(v=39/50\) and
+\(q(u)=u-u^3/6+u^5/120\). The bound \(\pi<22/7\) gives \(u=Tb<v\).
+On \([0,v]\), alternating-series bounds give \(\sin u\leq q(u)\),
+\(\cos(u/2)\geq1-u^2/8\), and
+\(\cos u\geq1-u^2/2+u^4/24-u^6/720\). The polynomial \(q\) is
+increasing and the displayed lower polynomial for cosine is decreasing
+on this interval. Direct rational arithmetic gives
+
+\[
+q(v)=\frac{8791424733}{12500000000}<\frac{704}{1000},\qquad
+1-\frac{v^2}{8}=\frac{18479}{20000},
+\]
+\[
+1-\frac{v^2}{2}+\frac{v^4}{24}-\frac{v^6}{720}
+=\frac{888637703471}{1250000000000}>\frac{71}{100}.
+\]
+
+Consequently \(f(b)<(704/1000)^2+704/1000-18479/20000
+=0.275666<7/25\), proving (4).
 
 ## Exclusion
 
-Suppose there are at least 14 sites in \([1,90]\), and select any 14 of
-them. The site 273 is absent because \(273+273=546\). Let \(h\) count
-members of \(A\) in \([274,545]\), and put \(t=10-h\). The ten members
-other than the selected 14 and 546 include the \(h\) high sites and \(t\)
-other low sites, so \(t\geq0\). The pointwise bounds give
+Suppose there are at least 13 sites in \([1,90]\), and select any 13 of
+them. Completing the square gives
+\(-C^2-C\leq-2C+1/4\). Apply (4) to the selected sites, (3) to the
+other 11 nonendpoint sites, and \(f(546)=\sqrt2/2<71/100\) with
+\(\cos(T546)=0\) to the endpoint. Equation (1) then gives
 
 \[
-C\geq14(0.7)-0.71t-h=-0.2+0.29t
-\quad\text{and}\quad
-\sum_{a\in A}f(a)\leq14(0.3)+\frac{11}{8}t+0.39h+0.71
-=8.81+0.985t.
+W\leq650+\frac14+\frac{71}{100}
+       -13\cdot\frac{57}{50}+11\cdot\frac{55}{24}
+=\frac{396809}{600}<662,
 \]
 
-Because \(C\geq-0.2+0.29t\geq-0.2>-1/2\), the function
-\(-C^2-C\) is decreasing over the relevant range. Substitution in (1)
-and completion of the square therefore yield
+contradicting (2). Thus at most 12 sites of \(A\) lie in \([1,90]\).
+
+## The equality case
+
+Suppose \(A\) has 12 sites in \([1,90]\), and let
+\(h=|A\cap[274,545]|\). The site 273 is absent because
+\(273+273=546\), so the 12 nonendpoint sites not in the selected small
+set comprise \(12-h\) other low sites and \(h\) high sites. For the
+small sites, (4) gives \(f(b)-\cos(Tb)<-43/100\).
+
+For another low site, put \(c=\cos(Tb)\). If \(c\geq-1/2\), then
+\(\cos(Tb/2)\geq1/2\), so
+\(f(b)-c\leq3/2-3c^2/2-c\leq5/3<7/4\). If \(c\leq-1/2\), then
+\(\cos(Tb/2)>3/8\), so
+\(f(b)-c<13/8-3c^2/2-c\leq7/4\). The latter quadratic is increasing
+on \((-∞,-1/2]\).
+
+For a high site with \(u=Tb\leq\pi\), put \(y=\cos(u/2)\geq0\).
+The high-site argument above gives \(f(b)\leq y\), hence
+\(f(b)-\cos u\leq1+y-2y^2\leq9/8\). For \(u\geq\pi\), use
+\(f(b)\leq0\) and \(-\cos u\leq1\). At 546 the contribution is
+less than \(71/100\). Since \(-C^2-C\leq-C\), (1) therefore yields
 
 \[
-W\leq658.97+0.811t-0.0841t^2
-\leq658.97+\frac{0.811^2}{4(0.0841)}<661,
+W\leq650+\frac{71}{100}-12\cdot\frac{43}{100}
+ +(12-h)\frac74+h\frac98
+=666.55-\frac58h.
 \]
 
-contradicting (2). Thus at most 13 sites of \(A\) lie in \([1,90]\).
+If \(h\geq7\), the right side is at most \(662.175<662.3\),
+contradicting (2). Hence \(h\leq6\).

@@ -77,15 +77,22 @@ restricts the numbers of low and high terminal sites for any saturated
 sum-free terminal set. It is a hand proof and does not close `Large`.
 
 **PROVEN.** An independently audited [weighted small-site bound](weighted-small-site-25.md)
-shows that a maximal sum-free 25-site set containing 546 has at most 13 sites
-in [1,90]. This hand proof assumes neither `NoFive` nor a colouring of the
-complement; `Large` remains open.
+shows that a maximal sum-free 25-site set containing 546 has at most 12 sites
+in [1,90]; if it has 12, it has at most six sites in [274,545]. This hand
+proof assumes neither `NoFive` nor a colouring of the complement; `Large`
+remains open.
 
 For proper saturated six-colour words, new Lean declarations give a
 [parameterized high-site inequality and bounds for sizes 25–31](saturated-size-coverage.md).
 They passed a single-file check, independent source and standard-axiom review,
 the integrated library build, and the comparator axiom audit.
 The general finite-set bounds remain hand-derived.
+
+**UNKNOWN.** A reviewed [proof-producing SAT formulation](saturated-terminal-sat/README.md)
+jointly tests arbitrary maximal sum-free terminal sets of sizes 25 and 26.
+A SAT model would give a terminal set, not a six-colouring; an UNSAT claim
+requires a complete certificate and independent proof-checker replay. Neither
+size is closed by this formulation.
 
 **PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
 through 546 has at most 181 high terminal sites. The [cap note](high181-cap.md)
