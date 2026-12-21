@@ -9,7 +9,11 @@ upper region, and two upper sites sum to more than its maximum. Any proper
 six-coloring with terminal color class `B_a` would therefore restrict to a
 proper five-coloring of `[1,109] ∪ [220,438]`. An independently certified
 UNSAT result for this single five-color instance would exclude all 19 sets.
-A SAT result would provide only a partial coloring.
+For 111 ≤ a ≤ 128 a SAT result would provide only a partial coloring.
+For a = 110 the instance is exactly `[1,546] ∖ B_110`, since 2a = 220,
+2a+218 = 438 and 4a−1 = 439. A SAT model together with `B_110` as the
+sixth class would then be a proper six-coloring of `[1,546]`; see the
+[large-branch survey](../large-branch-survey-2026-12-21.md#the-dense-terminal-classes-form-one-instance-family).
 
 **The SAT status is UNKNOWN. No UNSAT certificate or SAT witness is provided.**
 Kissat returned UNKNOWN for both the base and symmetry variants below, each

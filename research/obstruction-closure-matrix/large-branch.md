@@ -71,7 +71,9 @@ the required colouring of the complement by five sum-free classes.
 steps of three. A five-way complement partition meets the same hit and size
 conditions, but is not asserted to be a colouring.
 
-**EMPIRICALLY VERIFIED.** A smaller saturated sum-free set containing 546 has
+**EMPIRICALLY VERIFIED.** The [21 December survey](large-branch-survey-2026-12-21.md#small-maximal-sum-free-sets-containing-546)
+lists maximal sum-free sets containing 546 at every size 38–67 and at many
+larger sizes. An earlier smaller saturated sum-free set containing 546 has
 51 sites, excludes both 182 and 364, and forces 50 mixed pairs if used as a
 terminal class. The explicit set and exhaustive single-insertion check are in
 [`check_large_terminal_witness.py`](check_large_terminal_witness.py). This
