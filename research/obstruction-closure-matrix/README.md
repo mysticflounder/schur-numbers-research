@@ -38,6 +38,16 @@ declarations passed single-file checks, the integrated library build, an
 independent standard-axiom check, and the comparator axiom audit. The
 general finite-set proof is a hand proof. This does not close `Large`.
 
+**PROVEN.** A [weighted size-25 profile bound](weighted-size25-profile.md)
+restricts the numbers of low and high terminal sites for any saturated
+sum-free terminal set. It is a hand proof and does not close `Large`.
+
+For proper saturated six-colour words, new Lean declarations give a
+[parameterized high-site inequality and bounds for sizes 25–31](saturated-size-coverage.md).
+They passed a single-file check, independent source and standard-axiom review,
+the integrated library build, and the comparator axiom audit.
+The general finite-set bounds remain hand-derived.
+
 **PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
 through 546 has at most 181 high terminal sites. The [cap note](high181-cap.md)
 also gives a separately reviewed hand classification of the equality case;

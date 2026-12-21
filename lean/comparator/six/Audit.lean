@@ -106,6 +106,8 @@ run_cmd do
       ``TerminalHighLow546.no_nineteen_high_of_card_26,
       ``TerminalHighLow546.eighteen_high_low_le_135,
       ``TerminalCoverageRefined546.high_low_capacity,
+      ``TerminalCoverageRefined546.high_card_quadratic,
+      ``TerminalCoverageRefined546.high_card_table,
       ``TerminalCoverageRefined546.highs_card_le_13_of_card_eq_25,
       ``TerminalCoverageRefined546.highs_card_le_16_of_card_eq_26,
       ``TerminalHighLowQuadratic546.terminal_quadratic,

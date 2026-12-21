@@ -20,6 +20,15 @@ checks, the integrated library build, an independent standard-axiom check,
 and the comparator axiom audit. The general finite-set statements
 above retain the hand proof below.
 
+The new `high_card_quadratic` theorem proves
+`h(h+1)+1098 ≤ 2k²+2k` for proper saturated six-colour words with k≤35.
+`high_card_table` proves the bounds in the table below for such words with
+25≤k≤31. Both new declarations passed a single-file Lean check, independent
+source and standard-axiom review, the integrated library build, and the
+comparator axiom audit. Their scope is the terminal class of a
+proper saturated word, while the hand proof above applies to any saturated
+sum-free set satisfying the stated hypotheses.
+
 ## Counting blockers
 
 The site 273 is absent, since 273+273=546. The remaining elements of A are
@@ -55,8 +64,9 @@ C(m+1,2)+mh≤195. The first inequality would give
 
 Enumerating the two inequalities over integer h≥0 and 1≤E≤k, with
 m=k−1−h≥0 and o=k−E, gives these upper bounds. The table records necessary
-conditions only; it does not assert that any listed value is attained. The
-table is a hand consequence of the inequalities, not a Lean table theorem.
+conditions only; it does not assert that any listed value is attained. This
+table is a hand consequence for the general finite-set setting; the separate
+Lean table theorem has the proper saturated-word hypotheses stated above.
 
 | k | Upper bound on h |
 |---:|---:|

@@ -177,3 +177,58 @@ theorem highs_card_le_16_of_card_eq_26 {c : Word} (hp : Proper 546 c) (hs : Satu
   interval_cases m <;> norm_num at * <;> omega
 
 end ClassicalSchur.TerminalCoverageRefined546
+
+namespace ClassicalSchur.TerminalCoverageRefined546
+open Finset MixedPairCore TerminalSaturation546 TerminalParity546
+
+/-- Uniform constraint on high sites from coverage and the three-odd-sites bound. -/
+theorem high_card_quadratic {c : Word} (hp : Proper 546 c) (hs : Saturated c)
+    (hk : (sites c (c 546)).card ≤ 35) :
+    let A := sites c (c 546)
+    (highs A).card * ((highs A).card + 1) + 1098 ≤
+      2 * A.card * A.card + 2 * A.card := by
+  let A := sites c (c 546)
+  let m := (lows A).card
+  let h := (highs A).card
+  let e := (evens A).card
+  have hpart := TerminalHighLow546.terminal_card_partition hp
+  change A.card = 1 + m + h at hpart
+  have hcap := high_low_capacity hp hs
+  change 2 * (546 - A.card) ≤ A.card * (A.card - 1) + m * (m + 1) +
+    2 * h * m + 2 * e at hcap
+  have hpar := (saturated_parity_of_card_le_35 c hs hk).1
+  have hpar' := parity_partition A
+  change 3 ≤ (odds A).card at hpar
+  change (odds A).card + e = A.card at hpar'
+  change A.card ≤ 35 at hk
+  have hpred : A.card - 1 + 1 = A.card := by omega
+  have hsub : 546 - A.card + A.card = 546 := by omega
+  change h * (h + 1) + 1098 ≤ 2 * A.card * A.card + 2 * A.card
+  nlinarith
+end ClassicalSchur.TerminalCoverageRefined546
+
+namespace ClassicalSchur.TerminalCoverageRefined546
+open Finset MixedPairCore TerminalSaturation546
+
+def highSiteLimit (k : ℕ) : ℕ :=
+  if k = 25 then 13 else if k = 26 then 16 else if k = 27 then 19
+  else if k = 28 then 22 else if k = 29 then 24
+  else if k = 30 then 27 else 29
+
+theorem high_card_table {c : Word} (hp : Proper 546 c) (hs : Saturated c)
+    (hklo : 25 ≤ (sites c (c 546)).card) (hkhi : (sites c (c 546)).card ≤ 31) :
+    (highs (sites c (c 546))).card ≤ highSiteLimit (sites c (c 546)).card := by
+  let A := sites c (c 546)
+  let k := A.card
+  let h := (highs A).card
+  have hk35 : (sites c (c 546)).card ≤ 35 := by omega
+  have hq := high_card_quadratic hp hs hk35
+  change h * (h + 1) + 1098 ≤ 2 * k * k + 2 * k at hq
+  have h26 : k = 26 → h ≤ 16 := by
+    intro heq
+    exact highs_card_le_16_of_card_eq_26 hp hs heq
+  change 25 ≤ k at hklo
+  change k ≤ 31 at hkhi
+  change h ≤ highSiteLimit k
+  interval_cases k <;> norm_num [highSiteLimit] at * <;> nlinarith
+end ClassicalSchur.TerminalCoverageRefined546
