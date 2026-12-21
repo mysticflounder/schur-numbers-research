@@ -72,6 +72,18 @@ declarations passed single-file checks, the integrated library build, an
 independent standard-axiom check, and the comparator axiom audit. The
 general finite-set proof is a hand proof. This does not close `Large`.
 
+**PROVEN, independently audited hand proof.** An [interval-cover bound](interval-collision-25.md)
+applies to a maximal sum-free set containing 546 when its nonempty high set
+has diameter w and its low sites lie in intervals of lengths a and b in
+[1,135] and [136,272], respectively. It gives 275≤k+4w+3a+5b, with the
+stronger 275≤k+2w+2a+4b in either stated high-endpoint strip. Lean
+formalization is pending; this does not close `Large`.
+
+**EMPIRICALLY VERIFIED.** A [nonsaturated 25-site example](aggregate-survivor-25.md)
+satisfies selected aggregate numerical bounds but has 354 insertable sites,
+including 180 uncovered high sites. It is not a maximal-set counterexample
+or a six-colouring.
+
 **PROVEN.** A [weighted size-25 profile bound](weighted-size25-profile.md)
 restricts the numbers of low and high terminal sites for any saturated
 sum-free terminal set. It is a hand proof and does not close `Large`.
