@@ -51,6 +51,56 @@ Differences within C and within H are below 274, and sums within H exceed
 546. All possible blockers have therefore been counted. Repeated values only
 make the upper bound larger, giving the inequality.
 
+## Geometric and low-pair deficits
+
+**PROVEN, independently audited hand proof.** The count can be sharpened
+using the actual low sites. Put
+
+    D = ∑_{c∈C∩[1,135]} max(0, h−(272−2c))
+      + ∑_{c∈C∩[136,272]} max(0, h−2(272−c)),
+    Z = #{unordered pairs from C, with repetition, whose sum is ≤273}
+        − ℓ(ℓ+1)/2.
+
+Then the same hypotheses give the stronger necessary condition
+
+    D + Z ≤ m + h(m+ℓ) + m(m+1)/2 − ℓ(ℓ+1)/2 − (272−h).
+
+For each c≤135, a high site a can give both high values a−c and a+c only
+when a∈[274+c,545−c]. This interval has exactly 272−2c integer sites, so
+at most min(h,272−2c) of the h indexed pairs for c can contribute two high
+values. The original count gave all h such pairs a second contribution;
+subtracting the resulting deficit is safe for each c separately. For
+c≥136, the high sites giving either high value lie in the disjoint intervals
+[274,545−c] and [274+c,545], with 2(272−c) sites altogether. The original
+count allows one contribution from each of h pairs, so the second sum in D
+subtracts their unavoidable deficit. Overlap among blocker values only makes
+the upper bound looser.
+
+The original low-pair count already removes the ℓ(ℓ+1)/2 pairs of small
+sites. Z removes the other low pairs whose sum is at most 273; these cannot
+cover a high site either. This subtraction concerns a separate blocker type.
+Writing r=m−ℓ, at most c−1 of the r low sites in [136,272] can exceed
+273−c, so
+
+    Z ≥ ∑_{c∈C∩[1,135]} max(0, r−c+1).
+
+These refinements assume neither `NoFive` nor a colouring of the complement.
+The following profile-specific exclusions follow by comparing D+Z to the
+available budget in the displayed inequality; they do not rule out all sets
+of these sizes.
+
+| Size k | h | ℓ | Deficit budget | Forbidden low-site pattern |
+|---:|---:|---:|---:|---|
+| 25 | 13 | 4 | 3 | Any c in [1,4], [132,135], or [268,272] |
+| 25 | 12 | 3 | 4 | Any c in [1,5], [133,135], or [269,272] |
+| 26 | 16 | 5 | 7 | Any c in [132,135] or [268,272] |
+| 26 | 15 | 4 | 8 | Any c in [133,135] or [269,272]; also 1 and 3 cannot both occur |
+
+For example, in the first row the original upper bound is 262 while 272−h
+is 259. A low site c∈[132,135] contributes at least 5 to D, exceeding the
+budget 3. In the last row, sites 1 and 3 contribute at least 6 and 4 to the
+lower bound on Z, exceeding the budget 8. `Large` remains open.
+
 ## Consequences for 26 sites
 
 If h ≥ m, then the right side is at most m(2h+1): the difference is
