@@ -65,3 +65,7 @@ A future UNSAT claim needs a complete proof trace checked by an independent
 proof checker, as well as review of the encoding-to-coloring argument. A
 future SAT claim needs independent checking of the decoded coloring against
 all contained triples.
+
+A [relaxed witness](../relaxed-common-core.md) satisfies all mixed triples and
+the low-only triples through 50, but violates 92 later low-only triples. It is
+not a satisfying assignment for this full instance.

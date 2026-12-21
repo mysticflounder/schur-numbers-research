@@ -48,6 +48,9 @@ constraints alone; it is not a full colouring.
 **PROVEN in Lean.** [Common-difference restrictions](common-differences.md)
 bound progression-bearing nonterminal colours; the associated common-core
 search for the 19 dense terminal sets remains unresolved.
+A [checked relaxation](relaxed-common-core.md) satisfies every low-to-high
+constraint through 109 but violates low-only triples, so it is not a proper
+common-core colouring.
 
 **PROVEN, conditional on small Schur bounds through S(4) ≤ 44.** A
 [ten-run restriction](ten-run-obstruction.md) applies to every 219-site
