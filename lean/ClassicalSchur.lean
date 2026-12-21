@@ -97,6 +97,8 @@ import ClassicalSchur.TerminalGeometric546
 import ClassicalSchur.TerminalLowPairDeficit546
 import ClassicalSchur.TerminalGeometricCoverage546
 import ClassicalSchur.TerminalGeometricSaturated546
+import ClassicalSchur.TerminalGeometricProfiles546
+import ClassicalSchur.TerminalLowPairBounds546
 import ClassicalSchur.TerminalCoverageRefined546
 import ClassicalSchur.TerminalHighLowQuadratic546
 import ClassicalSchur.TerminalHighCap546

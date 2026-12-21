@@ -110,8 +110,18 @@ standard axioms, the integrated build, and the comparator axiom audit.
 proves the combined bound for every maximal sum-free B⊆[1,546] containing
 546; `word_bound` specializes it to proper saturated six-colour words.
 Both passed a targeted check, independent source and standard-axiom review,
-the integrated library build, and the comparator axiom audit. The displayed
-lower bound on Z and the profile exclusions here remain hand-derived.
+the integrated library build, and the comparator axiom audit.
+
+[`TerminalLowPairDeficit546.summed_small_deficit`](../../lean/ClassicalSchur/TerminalLowPairBounds546.lean)
+formalizes the displayed lower bound on Z for finite C and L with L⊆C,
+every element of C at most 272, L⊆[1,135], and every element of C\L at
+least 136. The targeted declarations
+[`TerminalGeometricProfiles546.exclude_132_268` and `exclude_133_269`](../../lean/ClassicalSchur/TerminalGeometricProfiles546.lean)
+prove the [132,135]/[268,272] exclusions in the first and third rows, and the
+[133,135]/[269,272] exclusions in the second and fourth rows, for arbitrary
+maximal sum-free terminal sets under the listed profiles. Independent reviews,
+the full library build, and the comparator axiom audit passed. The tiny-site
+exclusions and the coexistence exclusion in the table remain hand-derived.
 
 | Size k | h | ℓ | Deficit budget | Forbidden low-site pattern |
 |---:|---:|---:|---:|---|
