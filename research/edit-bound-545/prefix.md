@@ -31,6 +31,23 @@ appended colours.
 No optimality is claimed for the cutoffs. A general proof that S(6) ≤ 545
 must also address prefixes outside these 23 patterns.
 
+## First 98 sites and a sparse obstruction
+
+**EMPIRICALLY VERIFIED.** A separate [computational replay](first98/README.md)
+excludes extension through 546 for 20 merged masks restricted to sites
+1–98. These masks bind all 23 patterns above, so each of those patterns
+requires a change at a fixed site by 98 under every global palette
+alignment. This is a checked computation, not the Lean proof of the
+100-site bound above. Its coverage of an archived census of 545-words is
+a finite-data statement; it does not show that all 545-words are covered.
+
+**PROVEN in Lean.** The [29 explicit pins](../../lean/ClassicalSchur/SparsePins29.lean)
+in `ClassicalSchur.SparsePins29.Pins` cannot occur in a proper six-colouring
+through 537. The theorem `no_coloring_aligned` extends this exclusion to
+every length N ≥ 537 and any single global palette permutation. All other
+sites are free; this is an obstruction for that particular pin set, not
+a closure of `Large` or a proof of S(6) ≤ 545.
+
 ## Refuting a prefix
 
 **PROVEN in Lean.** The [checker](../../lean/ClassicalSchur/EarlyPinsCheck545.lean)

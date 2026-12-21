@@ -177,6 +177,8 @@ run_cmd do
       ``TerminalDenseCap546.colour_in_scaled_prefix,
       ``TerminalDenseCap546.colour_card_le_219,
       ``TerminalDenseCap546.terminal_card_le_219,
+      ``SparsePins29.no_coloring_537,
+      ``SparsePins29.no_coloring_aligned,
       ``dfstTheorem11,
       ``DFSTPort.dense_structure_546,
       ``DFSTPort.terminal_card_le_219,
