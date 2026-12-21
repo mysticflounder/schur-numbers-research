@@ -45,4 +45,31 @@ assert 2 - F(7, 10) - F(3, 16) == F(89, 80)
 base = F(650) + F(1, 16) + F(71, 100) - 11 * F(3, 40)
 assert base + 4 * F(43, 30) + 9 * F(37, 54) == F(264739, 400) < F(6623, 10)
 assert base + F(89, 80) + 4 * F(43, 30) + 8 * F(37, 54) == F(894071, 1350) < F(6623, 10)
+
+maxima10 = [max(joint_difference(h, low) for low in range(10, 25 - h)) for h in range(8)]
+assert maxima10 == [-3, -4, -6, -9, -13, -13, -11, -4]
+assert [joint_difference(8, low) for low in (10, 11)] == [-7, -2]
+assert joint_difference(9, 10) == -3
+
+
+def location_bound(v):
+    sine = v - v**3 / 6 + v**5 / 120
+    cosine = 1 - v**2 / 2 + v**4 / 24 - v**6 / 720
+    return sine**2 + sine - 1 + v**2 / 8 - cosine / 2
+
+
+for site, angle, upper in [
+    (85, F(147, 200), -F(9, 50)),
+    (90, F(7771, 10000), -F(87, 1000)),
+    (135, F(583, 500), F(3, 4)),
+]:
+    assert F(site * 22, 364 * 7) < angle
+    assert 1 - angle**2 / 2 > 0
+    assert location_bound(angle) < upper
+
+base10 = F(650) + F(71, 100) + F(1, 16) - 5 * F(9, 50) - 5 * F(87, 1000)
+case8 = base10 + 2 * F(3, 4) + 4 * F(43, 30) + 8 * F(37, 54)
+case9 = base10 + F(3, 4) + 4 * F(43, 30) + 9 * F(37, 54)
+case10 = base10 + 4 * F(43, 30) + 10 * F(37, 54)
+assert all(value < F(6623, 10) for value in (case8, case9, case10))
 print("All rational comparisons pass.")

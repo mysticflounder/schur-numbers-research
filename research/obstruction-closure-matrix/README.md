@@ -79,7 +79,7 @@ sum-free terminal set. It is a hand proof and does not close `Large`.
 **PROVEN.** An independently audited combination of the
 [weighted small-site hand proof](weighted-small-site-25.md) and the Lean
 [overlap bound](joint-deficit-profiles.md) shows that a maximal sum-free
-25-site set containing 546 has at most 10 sites in [1,90]. It assumes neither
+25-site set containing 546 has at most 9 sites in [1,90]. It assumes neither
 `NoFive` nor a colouring of the complement; `Large` remains open.
 
 **PROVEN in Lean.**

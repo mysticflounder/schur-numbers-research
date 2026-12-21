@@ -5,7 +5,7 @@
 subsets of \([1,546]\), with \(546\in A\) and \(|A|=25\). Then
 
 \[
-|A\cap[1,90]|\leq 10.
+|A\cap[1,90]|\leq 9.
 \]
 
 The weighted part of the proof first shows that 12 such sites would force
@@ -269,7 +269,74 @@ W\leq650+\frac1{16}+\frac{71}{100}-11\frac3{40}
 =\frac{894071}{1350}<662.3.
 \]
 
-Both bounds contradict (2). Thus 11 small sites are also impossible,
-proving the stated bound of 10. The joint-deficit theorem is Lean proved;
+Both bounds contradict (2). Thus 11 small sites are also impossible.
+The joint-deficit theorem is Lean proved;
 the trigonometric estimates and the finite arithmetic comparison in this
 section are hand arguments with exact-arithmetic checks.
+
+## Excluding 10 small sites
+
+Suppose \(A\) has at least 10 sites in \([1,90]\), and select 10 of
+them. At least five selected sites are at most 85, since only five sites
+lie in \([86,90]\). The joint-deficit bound forces \(h\geq8\): an exact
+check over \(10\leq\ell\leq24-h\) gives these maxima of the surplus
+minus the joint-deficit requirement:
+
+| \(h\) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| Maximum | −3 | −4 | −6 | −9 | −13 | −13 | −11 | −4 |
+
+For \(h=8\), the same differences are \(-7\) and \(-2\) at
+\(\ell=10\) and 11, respectively; hence \(\ell\geq12\). For \(h=9\),
+the difference at \(\ell=10\) is \(-3\), so \(\ell\geq11\).
+
+Use \(g(b)=f(b)-\cos(Tb)/2\) and the weighted bound from the preceding
+section. The general low, high and endpoint bounds still apply. For the
+selected and intermediate sites, we use the sharper bounds
+
+\[
+g(b)<-\frac9{50}\quad(b\leq85),\qquad
+g(b)<-\frac{87}{1000}\quad(b\leq90),\qquad
+g(b)<\frac34\quad(b\leq135).
+\]
+
+To check them, define
+\(q(v)=v-v^3/6+v^5/120\),
+\(r(v)=1-v^2/2+v^4/24-v^6/720\), and
+\(G(v)=q(v)^2+q(v)-1+v^2/8-r(v)/2\). On
+\([0,583/500]\), the polynomial \(q\) is nonnegative and increasing,
+while \(r\) is decreasing. The alternating-series bounds used above then
+give \(g(b)\leq G(v)\) whenever \(Tb\leq v\). Using \(\pi<22/7\),
+take \(v=147/200\), \(7771/10000\), and \(583/500\) for the three
+site ranges, respectively. Exact rational comparison gives the three
+bounds; the checker reproduces the comparisons and angle estimates.
+
+If \(h=8\), the condition \(\ell\geq12\) supplies two more sites at
+most 135 among the other six low sites. Thus
+
+\[
+W\leq650+\frac{71}{100}+\frac1{16}
+ -5\frac9{50}-5\frac{87}{1000}+2\frac34
+ +4\frac{43}{30}+8\frac{37}{54}<662.3.
+\]
+
+For \(h=9\), at least one other low site is at most 135, yielding
+
+\[
+W\leq650+\frac{71}{100}+\frac1{16}
+ -5\frac9{50}-5\frac{87}{1000}+\frac34
+ +4\frac{43}{30}+9\frac{37}{54}<662.3.
+\]
+
+For \(h\geq10\), the general low and high estimates suffice:
+
+\[
+W\leq650+\frac{71}{100}+\frac1{16}
+ -5\frac9{50}-5\frac{87}{1000}
+ +4\frac{43}{30}+10\frac{37}{54}<662.3.
+\]
+
+The last bound uses that replacing a low site by a high site reduces the
+upper bound. Each case contradicts (2). Hence at most nine sites of \(A\)
+lie in \([1,90]\). These estimates and the finite profile checks are hand
+arguments with exact arithmetic; the joint-deficit theorem is Lean proved.
