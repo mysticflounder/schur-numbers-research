@@ -16,5 +16,6 @@ assert F(90 * 22, 364 * 7) < v
 assert F(1093, 2) + F(1274, 11) - F(11, 10192) > F(6623, 10)
 upper = F(65025, 100) + F(71, 100) - 13 * F(57, 50) + 11 * F(55, 24)
 assert upper == F(396809, 600) < 662
-assert F(66655, 100) - 7 * F(5, 8) == F(26487, 40) < F(6623, 10)
+assert F(122, 75) < F(5, 3)
+assert F(66555, 100) - 6 * F(13, 24) == F(6623, 10)
 print("All rational comparisons pass.")

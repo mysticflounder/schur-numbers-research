@@ -8,7 +8,7 @@ subsets of \([1,546]\), with \(546\in A\) and \(|A|=25\). Then
 |A\cap[1,90]|\leq 12.
 \]
 
-If equality holds, then \(|A\cap[274,545]|\leq6\).
+If equality holds, then \(|A\cap[274,545]|\leq5\).
 
 This is a restriction on a terminal set. It does not assume `NoFive`, does
 not assert that its complement is five-colourable, and does not exclude all
@@ -140,10 +140,16 @@ small sites, (4) gives \(f(b)-\cos(Tb)<-43/100\).
 
 For another low site, put \(c=\cos(Tb)\). If \(c\geq-1/2\), then
 \(\cos(Tb/2)\geq1/2\), so
-\(f(b)-c\leq3/2-3c^2/2-c\leq5/3<7/4\). If \(c\leq-1/2\), then
-\(\cos(Tb/2)>3/8\), so
-\(f(b)-c<13/8-3c^2/2-c\leq7/4\). The latter quadratic is increasing
-on \((-∞,-1/2]\).
+\(f(b)-c\leq3/2-3c^2/2-c\leq5/3\). If \(c\leq-1/2\), use
+\(c>-71/100\) and \(\cos(Tb/2)\geq3c/5+4/5\). The right side is
+positive, and squaring confirms the inequality because
+
+\[
+\frac{1+c}{2}-\left(\frac{3c}{5}+\frac45\right)^2
+=-\frac{(2c+1)(9c+7)}{50}\geq0.
+\]
+
+Consequently \(f(b)-c\leq6/5-3c^2/2-8c/5\leq122/75<5/3\).
 
 For a high site with \(u=Tb\leq\pi\), put \(y=\cos(u/2)\geq0\).
 The high-site argument above gives \(f(b)\leq y\), hence
@@ -153,9 +159,9 @@ less than \(71/100\). Since \(-C^2-C\leq-C\), (1) therefore yields
 
 \[
 W\leq650+\frac{71}{100}-12\cdot\frac{43}{100}
- +(12-h)\frac74+h\frac98
-=666.55-\frac58h.
+ +(12-h)\frac53+h\frac98
+=665.55-\frac{13}{24}h.
 \]
 
-If \(h\geq7\), the right side is at most \(662.175<662.3\),
-contradicting (2). Hence \(h\leq6\).
+If \(h\geq6\), the right side is at most \(662.3\), contradicting (2).
+Hence \(h\leq5\).
