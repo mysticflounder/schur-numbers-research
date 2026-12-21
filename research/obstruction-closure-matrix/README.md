@@ -49,6 +49,12 @@ constraints alone; it is not a full colouring.
 bound progression-bearing nonterminal colours; the associated common-core
 search for the 19 dense terminal sets remains unresolved.
 
+**PROVEN, conditional on small Schur bounds through S(4) ≤ 44.** A
+[ten-run restriction](ten-run-obstruction.md) applies to every 219-site
+terminal-free interval when the first 50 sites avoid the terminal colour.
+It does not exclude such an interval or close `Large`; S(4) ≤ 44 is not
+proved in this public Lean project.
+
 **PROVEN in Lean, conditional on `NoFive`.** The
 [colour-class size cap](dense-terminal-cap.md) bounds each of the six colour
 classes by 219. A replayed Lean structure proof supplies the bridge's former
