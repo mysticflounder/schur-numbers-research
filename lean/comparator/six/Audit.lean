@@ -164,6 +164,7 @@ run_cmd do
       ``TerminalLowEleven546.low_le_eleven,
       ``TerminalIntervalCollision546.IntervalMaximal.maximal_cover,
       ``TerminalIntervalCollision546.IntervalMaximal.maximal_cover_strip,
+      ``TerminalNearcriticalH8546.P9Accounting.maximal_profile,
       ``TerminalCoverageRefined546.high_low_capacity,
       ``TerminalCoverageRefined546.high_card_quadratic,
       ``TerminalCoverageRefined546.high_card_table,

@@ -105,6 +105,17 @@ bound with independently audited hand blocker and weighted estimates. An
 sites by a computer-assisted hand argument, leaving 8 or 9. Neither `NoFive`
 nor a colouring hypothesis is assumed, and `Large` remains open.
 
+**PROVEN in Lean.** The [near-critical structural restriction](nearcritical-h8-25.md)
+applies to every maximal sum-free 25-site set containing 546 with eight sites
+in [274,545] and twelve in [1,135]; it does not require nine sites in [1,90].
+The theorem passed independent review, the full library build, and the
+comparator axiom audit with standard axioms.
+
+**PROVEN.** An independently audited [exact rational certificate](nine-small-h8-l12-exclusion.md),
+using that restriction and the Lean overlap bound, excludes the narrower
+profile that additionally has exactly nine sites in [1,90]. It does not
+exclude all eight-high-site profiles or close `Large`.
+
 **PROVEN in Lean.**
 [`TerminalLowEleven546.low_le_eleven`](../../lean/ClassicalSchur/TerminalLowEleven546.lean)
 shows that a maximal sum-free 25-site set containing 546 with at most five
