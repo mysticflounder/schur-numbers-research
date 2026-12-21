@@ -59,6 +59,19 @@ assert that any profile is attainable or exclude the remaining profiles.
 For example, the whole profiles (k,h,ℓ)=(25,13,4) and (25,12,3) are
 excluded. Other sizes and profiles remain open.
 
+**PROVEN in Lean, targeted check.**
+[`TerminalJointGeometric546.exclude_fourteen_profiles`](../../lean/ClassicalSchur/TerminalJointGeometric546.lean)
+excludes the following 14 profiles for arbitrary maximal sum-free
+B⊆[1,546] containing 546, without `NoFive`. It uses a simpler two-branch
+joint-deficit criterion; the stronger min-bound above remains a hand proof.
+Independent source review, standard-axiom checks, the full integrated build,
+and the comparator axiom audit passed.
+
+| k | Lean-excluded pairs (h,ℓ) |
+|---:|---|
+| 25 | (4,13), (5,14), (6,15), (7,16), (10,1), (11,2), (12,3), (13,4), (13,5) |
+| 26 | (12,1), (13,2), (14,3), (15,4), (16,5) |
+
 As a numerical comparison, among profiles satisfying only the original
 S≥0 inequality and h=1,…,13 for k=25, this bound excludes 73 of 175; for
 k=26 and h=1,…,16, it excludes 25 of 224. These counts do not incorporate

@@ -48,8 +48,11 @@ passed. The argument needs no `NoFive` and does not close `Large`.
 
 **PROVEN.** An independently audited [joint-deficit bound](joint-deficit-profiles.md)
 restricts the number of small low sites across multiple size-25 and size-26
-profiles of maximal sum-free terminal sets. It is a hand proof, does not
-assume `NoFive`, and does not close `Large`.
+profiles of maximal sum-free terminal sets. Lean also excludes 14 listed
+profiles via a simpler criterion; independent source review, standard-axiom
+checks, the integrated build, and the comparator axiom audit passed.
+The stronger bound is a hand proof; neither result assumes `NoFive` or closes
+`Large`.
 
 **PROVEN in Lean for proper saturated words.** A separately audited
 [saturated-set coverage count](saturated-size-coverage.md) bounds the number
