@@ -16,6 +16,10 @@ would be the terminal colour. The interval [2a,4a−2] avoids Bₐ and has lengt
 2a−1 ≥ 219. This conclusion does not exclude the family under other prefixes,
 or prove `Large` or S(6).
 
+A [partial five-colouring with a different prefix](../variable-prefix-gap.md)
+shows that induced Schur constraints alone do not give the same gap exclusion
+for every prefix; it is not a full six-colouring.
+
 ## Encoding and trust
 
 The CNF assigns exactly one of five prefix colours to each of 219 abstract
