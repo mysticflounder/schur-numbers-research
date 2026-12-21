@@ -48,14 +48,22 @@ passed. The argument needs no `NoFive` and does not close `Large`.
 
 **PROVEN in Lean.** An independently audited [joint-deficit bound](joint-deficit-profiles.md)
 restricts the number of small low sites across multiple size-25 and size-26
-profiles of maximal sum-free terminal sets. A further hand-derived refinement
+profiles of maximal sum-free terminal sets. A further Lean refinement
 strengthens it when a small–large pair sums to 272 or 273. Lean also excludes
 14 listed profiles via a simpler criterion; independent source review, standard-axiom
 checks, the integrated build, and the comparator axiom audit passed. The full
 min-bound passed a targeted check, independent audit, integrated build, and
-comparator axiom audit with standard axioms. The boundary-pair refinement
-remains a hand proof. None of these
-results assumes `NoFive` or closes `Large`.
+comparator axiom audit with standard axioms. The boundary-pair refinement also
+passed targeted checking, independent standard-axiom review, the integrated
+build, and comparator axiom audit. None of these results assumes `NoFive` or
+closes `Large`.
+
+**PROVEN in Lean.** The linked note also checks the numerical
+profile comparison: the overlap bound excludes 73 of 175 baseline profiles at
+size 25 and 25 of 224 at size 26. The baseline uses 1≤h≤13 for size 25,
+1≤h≤16 for size 26, 0≤ℓ≤m=k−1−h, and the original coverage inequality;
+the counts do not assert that any remaining profile is realizable. Targeted
+review, the integrated build, and comparator axiom audit passed.
 
 **PROVEN in Lean for proper saturated words.** A separately audited
 [saturated-set coverage count](saturated-size-coverage.md) bounds the number
@@ -67,6 +75,11 @@ general finite-set proof is a hand proof. This does not close `Large`.
 **PROVEN.** A [weighted size-25 profile bound](weighted-size25-profile.md)
 restricts the numbers of low and high terminal sites for any saturated
 sum-free terminal set. It is a hand proof and does not close `Large`.
+
+**PROVEN.** An independently audited [weighted small-site bound](weighted-small-site-25.md)
+shows that a maximal sum-free 25-site set containing 546 has at most 13 sites
+in [1,90]. This hand proof assumes neither `NoFive` nor a colouring of the
+complement; `Large` remains open.
 
 For proper saturated six-colour words, new Lean declarations give a
 [parameterized high-site inequality and bounds for sizes 25–31](saturated-size-coverage.md).

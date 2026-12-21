@@ -20,7 +20,7 @@ containing 546. Its natural-number subtraction is the slack S because the
 original coverage inequality makes S nonnegative. The theorem passed a
 targeted Lean check, independent audit, full integrated build, and comparator
 axiom audit with standard axioms.
-The stronger boundary-pair inequality below remains a hand proof.
+The stronger boundary-pair inequality below is also formalized in Lean.
 
 ## Sharpness of the local loss count
 
@@ -70,11 +70,17 @@ These are precisely min(ℓ,r)·min(h,M) in the respective cases.
 
 ## Boundary-pair refinement
 
-**PROVEN, independently audited hand proof.** Suppose ℓ,r>0, put
+**PROVEN in Lean.** Put
 M=max(ℓ,r), p=min(ℓ,r), and let t count small–large pairs whose sums are
 272 or 273. Then the same hypotheses give the stronger conditional bound
 
     M·S ≥ M·p·min(h,M) + t·max(M,h).
+
+[`TerminalBoundaryOverlap546.set_boundary_bound`](../../lean/ClassicalSchur/TerminalBoundaryOverlap546.lean)
+proves this for arbitrary maximal sum-free B⊆[1,546] containing 546, including
+empty sides. The inequality is vacuous when M=0. Targeted checking,
+independent standard-axiom review, the integrated build, and comparator axiom
+audit passed.
 
 Indeed, let e count small–large pairs summing at least 274. Both those e
 pairs and the t boundary pairs have sums at least 272, so the same disjoint
@@ -130,3 +136,16 @@ As a numerical comparison, among profiles satisfying only the original
 S≥0 inequality and h=1,…,13 for k=25, this bound excludes 73 of 175; for
 k=26 and h=1,…,16, it excludes 25 of 224. These counts do not incorporate
 other known constraints or assert realizability of any profile.
+
+**PROVEN in Lean.**
+[`TerminalOverlapProfileCensus546`](../../lean/ClassicalSchur/TerminalOverlapProfileCensus546.lean)
+formalizes this comparison and proves that every profile in its rejected
+collection is impossible for a maximal sum-free B⊆[1,546] containing 546.
+For each size the baseline enumerates h in the stated range and every integer
+ℓ with 0≤ℓ≤m=k−1−h, retaining exactly those satisfying the original S≥0
+coverage bound. Its cardinality and the number rejected by the stronger
+min-bound are respectively 175 and 73 at size 25, and 224 and 25 at size
+26. These are counts of numerical profiles under that baseline, not counts
+of sets or witnesses for the remaining profiles. The declarations passed
+targeted Lean checking, independent standard-axiom review, the integrated
+build, and comparator axiom audit.
