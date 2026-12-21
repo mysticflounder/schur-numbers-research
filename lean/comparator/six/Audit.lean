@@ -160,6 +160,8 @@ run_cmd do
       ``TerminalOverlapProfileCensus546.rejected25_count,
       ``TerminalOverlapProfileCensus546.baseline26_count,
       ``TerminalOverlapProfileCensus546.rejected26_count,
+      ``TerminalLowEleven546.numeric_exclusion,
+      ``TerminalLowEleven546.low_le_eleven,
       ``TerminalCoverageRefined546.high_low_capacity,
       ``TerminalCoverageRefined546.high_card_quadratic,
       ``TerminalCoverageRefined546.high_card_table,

@@ -76,11 +76,17 @@ general finite-set proof is a hand proof. This does not close `Large`.
 restricts the numbers of low and high terminal sites for any saturated
 sum-free terminal set. It is a hand proof and does not close `Large`.
 
-**PROVEN.** An independently audited [weighted small-site bound](weighted-small-site-25.md)
-shows that a maximal sum-free 25-site set containing 546 has at most 12 sites
-in [1,90]; if it has 12, it has at most five sites in [274,545]. This hand
-proof assumes neither `NoFive` nor a colouring of the complement; `Large`
-remains open.
+**PROVEN.** An independently audited combination of the
+[weighted small-site hand proof](weighted-small-site-25.md) and the Lean
+[overlap bound](joint-deficit-profiles.md) shows that a maximal sum-free
+25-site set containing 546 has at most 10 sites in [1,90]. It assumes neither
+`NoFive` nor a colouring of the complement; `Large` remains open.
+
+**PROVEN in Lean.**
+[`TerminalLowEleven546.low_le_eleven`](../../lean/ClassicalSchur/TerminalLowEleven546.lean)
+shows that a maximal sum-free 25-site set containing 546 with at most five
+sites in [274,545] has at most 11 sites in [1,135], without `NoFive` or a
+colouring hypothesis. The full library build and comparator audit passed.
 
 For proper saturated six-colour words, new Lean declarations give a
 [parameterized high-site inequality and bounds for sizes 25–31](saturated-size-coverage.md).

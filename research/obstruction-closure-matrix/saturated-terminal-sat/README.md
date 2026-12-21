@@ -52,6 +52,24 @@ The checks compare the CNF against an independently written set predicate on
 known maximal sets of sizes 138 and 218 for `n=546`, without submitting those
 real-size sets to the SAT solver.
 
+## Bounded solver run
+
+On 20 December 2026, CaDiCaL 3.1.0 was run on the target CNF with these
+arguments from the repository root:
+
+```sh
+cadical --lrat -t 600 scratch/saturated-terminal-sat/k25-26.cnf scratch/saturated-terminal-sat/k25-26.lrat
+```
+
+The solver executable had SHA-256
+`6377a228e82d11effcc26a988d7db830f330fa310ec0aeb1f066abb583b0340e`.
+It reached the 600-second real-time limit, printed `c UNKNOWN`, and exited 0;
+there was no SAT or UNSAT verdict. A separate supervisor sampled resident
+memory every 0.5 seconds and would have killed the process above 4 GiB; the
+largest sample was 650,544 KiB. That sampled guard is not part of the command
+above and is not a hard memory limit. The run produced no completed proof;
+its incomplete trace is kept locally and is not included here.
+
 A future UNSAT claim requires independent review of the encoding, a complete
 proof for the exact CNF, and independent proof-checker replay. The replay
 should verify artifact hashes, and `cake_lpr` must return exit status zero

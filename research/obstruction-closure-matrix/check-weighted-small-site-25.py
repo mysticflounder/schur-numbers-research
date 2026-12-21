@@ -18,4 +18,31 @@ upper = F(65025, 100) + F(71, 100) - 13 * F(57, 50) + 11 * F(55, 24)
 assert upper == F(396809, 600) < 662
 assert F(122, 75) < F(5, 3)
 assert F(66555, 100) - 6 * F(13, 24) == F(6623, 10)
+values = []
+for h in range(6):
+    m, low = 24 - h, 12
+    surplus = m + h * (m + low) + m * (m + 1) // 2 - low * (low + 1) // 2 - (272 - h)
+    values.append(surplus - h * (m - low))
+    assert 2 * h - low - 1 <= -3
+assert values == [-26, -26, -25, -23, -20, -16]
+
+
+def joint_difference(h, low):
+    m = 24 - h
+    surplus = m + h * (m + low) + m * (m + 1) // 2 - low * (low + 1) // 2 - (272 - h)
+    pressure = min(low, m - low) * min(h, max(low, m - low))
+    return surplus - pressure
+
+
+maxima = [max(joint_difference(h, low) for low in range(11, 25 - h)) for h in range(8)]
+assert maxima == [-14, -15, -17, -17, -16, -14, -11, -4]
+assert joint_difference(8, 11) == -2
+assert F(7, 25) - F(71, 200) == -F(3, 40)
+assert F(259, 200) + F(91, 100) ** 2 / 6 < F(43, 30)
+assert F(11, 8) < F(43, 30)
+assert F(1, 2) + F(1, 3) - F(1, 9) - F(1, 27) == F(37, 54)
+assert 2 - F(7, 10) - F(3, 16) == F(89, 80)
+base = F(650) + F(1, 16) + F(71, 100) - 11 * F(3, 40)
+assert base + 4 * F(43, 30) + 9 * F(37, 54) == F(264739, 400) < F(6623, 10)
+assert base + F(89, 80) + 4 * F(43, 30) + 8 * F(37, 54) == F(894071, 1350) < F(6623, 10)
 print("All rational comparisons pass.")

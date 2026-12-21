@@ -5,10 +5,12 @@
 subsets of \([1,546]\), with \(546\in A\) and \(|A|=25\). Then
 
 \[
-|A\cap[1,90]|\leq 12.
+|A\cap[1,90]|\leq 10.
 \]
 
-If equality holds, then \(|A\cap[274,545]|\leq5\).
+The weighted part of the proof first shows that 12 such sites would force
+\(|A\cap[274,545]|\leq5\). The final exclusions combine weighted estimates
+with the independently Lean-proved joint-deficit bound.
 
 This is a restriction on a terminal set. It does not assume `NoFive`, does
 not assert that its complement is five-colourable, and does not exclude all
@@ -165,3 +167,109 @@ W\leq650+\frac{71}{100}-12\cdot\frac{43}{100}
 
 If \(h\geq6\), the right side is at most \(662.3\), contradicting (2).
 Hence \(h\leq5\).
+
+## Combining the bounds
+
+Suppose 12 sites lie in \([1,90]\). Write
+\(m=|A\cap[1,272]|=24-h\) and
+\(\ell=|A\cap[1,135]|\). The equality-case argument gives
+\(0\leq h\leq5\), and \(\ell\geq12\). The
+[joint-deficit bound](joint-deficit-profiles.md) proves in Lean that the
+high-cover surplus
+
+\[
+S=m+h(m+\ell)+\frac{m(m+1)}2-\frac{\ell(\ell+1)}2-(272-h)
+\]
+
+is an integer slack. The original high-cover inequality proves \(S\geq0\),
+so the natural-number subtraction in the Lean theorem agrees with this
+integer expression, including when \(h=0\). It satisfies
+
+\[
+S\geq\min(\ell,m-\ell)\min(h,\max(\ell,m-\ell)).
+\]
+
+Here \(m\leq24\), \(\ell\geq12\), and \(h\leq5\), so the right side
+is \(h(m-\ell)\). Put \(D=S-h(m-\ell)\). Increasing \(\ell\) by 1
+changes \(D\) by \(2h-\ell-1\leq-3\), so \(D\) is at most its value
+at \(\ell=12\). Those values are all negative:
+
+| \(h\) | 0 | 1 | 2 | 3 | 4 | 5 |
+|---:|---:|---:|---:|---:|---:|---:|
+| \(D\) at \(\ell=12\) | −26 | −26 | −25 | −23 | −20 | −16 |
+
+This contradicts the joint-deficit bound. Thus 12 sites in \([1,90]\)
+are impossible. The weighted inequality and the table are hand arguments;
+the cited joint-deficit theorem is Lean proved.
+
+## Excluding 11 small sites
+
+Suppose instead that \(A\) has at least 11 sites in \([1,90]\). The
+joint-deficit bound implies \(h\geq8\): with \(m=24-h\), the maximum of
+\(S-\min(\ell,m-\ell)\min(h,\max(\ell,m-\ell))\) over integers
+\(11\leq\ell\leq m\) is negative in each of the following cases:
+
+| \(h\) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| Maximum | −14 | −15 | −17 | −17 | −16 | −14 | −11 | −4 |
+
+At \(h=8\), the same difference is \(-2\) when \(\ell=11\), so
+\(\ell\geq12\). The finite integer checks are reproduced by the
+companion checker.
+
+We use (1) again, now with
+\(-C^2-C\leq-C/2+1/16\). Write
+\(g(b)=f(b)-\cos(Tb)/2\). The following bounds hold:
+
+* For \(b\leq90\), \(g(b)<-3/40\), by (4).
+* For \(b\leq272\), \(g(b)\leq43/30\).
+* For \(274\leq b\leq545\), \(g(b)\leq37/54\).
+* For \(b\leq135\), \(g(b)<89/80\).
+* At 546, \(g(546)<71/100\).
+
+To check the general low-site bound, put \(c=\cos(Tb)>-71/100\) and
+use \(\sin(Tb)\leq1-c^2/2\). If \(c\geq0\), then
+\(\cos(Tb/2)>7/10\), so \(g(b)<13/10\). If
+\(-1/2\leq c\leq0\), then
+\(\cos(Tb/2)\geq(82c+141)/200\): the right side is positive and
+
+\[
+\frac{1+c}{2}-\left(\frac{82c+141}{200}\right)^2
+=-\frac{(2c+1)(3362c-119)}{40000}\geq0.
+\]
+
+Hence \(g(b)\leq259/200-3c^2/2-91c/100\leq43/30\). For
+\(c\leq-1/2\), the linear half-angle bound established in the equality
+case gives \(g(b)\leq6/5-3c^2/2-11c/10\leq11/8<43/30\).
+
+For a high site with \(u=Tb\leq\pi\), put \(y=\cos(u/2)\geq0\).
+Since \(\sin(u/2)\leq1-y^2/2\),
+\(g(b)\leq1/2+y-y^2-y^3\leq37/54\); its derivative is
+\((1-3y)(1+y)\). For \(u\geq\pi\), use \(f(b)\leq0\) and
+\(-\cos u/2\leq1/2\). Finally, if \(b\leq135\), then
+\(\cos(Tb)>\cos(3\pi/8)>3/8\) and \(\cos(Tb/2)>7/10\); thus
+\(g(b)<2-7/10-3/16=89/80\).
+
+If \(h\geq9\), select 11 small sites, and bound the other nonendpoint
+sites using at most four more low sites and at least nine high sites. Since
+the high-site bound is smaller, (1) gives
+
+\[
+W\leq650+\frac1{16}+\frac{71}{100}-11\frac3{40}
+       +4\frac{43}{30}+9\frac{37}{54}
+=\frac{264739}{400}<662.3.
+\]
+
+If \(h=8\), then \(\ell\geq12\) supplies one additional site at most
+135 among the five other low sites. In that case
+
+\[
+W\leq650+\frac1{16}+\frac{71}{100}-11\frac3{40}
+       +\frac{89}{80}+4\frac{43}{30}+8\frac{37}{54}
+=\frac{894071}{1350}<662.3.
+\]
+
+Both bounds contradict (2). Thus 11 small sites are also impossible,
+proving the stated bound of 10. The joint-deficit theorem is Lean proved;
+the trigonometric estimates and the finite arithmetic comparison in this
+section are hand arguments with exact-arithmetic checks.
