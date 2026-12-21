@@ -11,6 +11,15 @@ put o=k−E. Then
 In particular, k=26 forces h≤16, and k=25 forces h≤13. These results use
 saturation and sum-freeness, without `NoFive`; they do not close `Large`.
 
+**PROVEN in Lean for proper saturated six-colour words.**
+[`TerminalCoverageRefined546.high_low_capacity`](../../lean/ClassicalSchur/TerminalCoverageRefined546.lean)
+formalizes the first inequality in doubled form for the terminal class.
+The same module proves `highs_card_le_13_of_card_eq_25` and
+`highs_card_le_16_of_card_eq_26`. These declarations passed single-file
+checks, the integrated library build, an independent standard-axiom check,
+and the comparator axiom audit. The general finite-set statements
+above retain the hand proof below.
+
 ## Counting blockers
 
 The site 273 is absent, since 273+273=546. The remaining elements of A are
@@ -46,7 +55,8 @@ C(m+1,2)+mh≤195. The first inequality would give
 
 Enumerating the two inequalities over integer h≥0 and 1≤E≤k, with
 m=k−1−h≥0 and o=k−E, gives these upper bounds. The table records necessary
-conditions only; it does not assert that any listed value is attained.
+conditions only; it does not assert that any listed value is attained. The
+table is a hand consequence of the inequalities, not a Lean table theorem.
 
 | k | Upper bound on h |
 |---:|---:|

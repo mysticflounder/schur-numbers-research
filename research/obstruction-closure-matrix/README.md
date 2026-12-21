@@ -31,9 +31,12 @@ saturated words, without `NoFive`. The note gives hand proofs for the general
 finite-set statements and consequences for other class sizes, including
 necessary integer ranges for 26-site classes.
 
-**PROVEN.** A separately audited [saturated-set coverage count](saturated-size-coverage.md)
-strengthens the number of high sites to at most 16 at size 26 and 13 at size
-25, without `NoFive`. It does not close `Large`.
+**PROVEN in Lean for proper saturated words.** A separately audited
+[saturated-set coverage count](saturated-size-coverage.md) bounds the number
+of high sites by 16 at size 26 and 13 at size 25, without `NoFive`. The Lean
+declarations passed single-file checks, the integrated library build, an
+independent standard-axiom check, and the comparator axiom audit. The
+general finite-set proof is a hand proof. This does not close `Large`.
 
 **PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
 through 546 has at most 181 high terminal sites. The [cap note](high181-cap.md)
