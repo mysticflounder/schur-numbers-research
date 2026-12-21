@@ -97,6 +97,12 @@ sum-free terminal set. It is a hand proof and does not close `Large`.
 25-site set containing 546 has at most 9 sites in [1,90]. It assumes neither
 `NoFive` nor a colouring of the complement; `Large` remains open.
 
+**PROVEN.** For a maximal sum-free 25-site set containing 546, the
+[nine-small-site restriction](nine-small-high-25.md) shows that exactly nine
+sites in [1,90] force 8, 9, or 10 sites in [274,545]. It combines a Lean
+overlap bound with independently audited hand blocker and weighted estimates,
+without `NoFive` or a colouring hypothesis. It does not close `Large`.
+
 **PROVEN in Lean.**
 [`TerminalLowEleven546.low_le_eleven`](../../lean/ClassicalSchur/TerminalLowEleven546.lean)
 shows that a maximal sum-free 25-site set containing 546 with at most five

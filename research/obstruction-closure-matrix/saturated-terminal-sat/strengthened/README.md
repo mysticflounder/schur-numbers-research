@@ -58,7 +58,27 @@ shasum -a 256 scratch/saturated-terminal-sat-strengthened/k25-26.cnf
 
 The generated instance has 271,920 variables, 661,488 clauses and SHA-256
 `217d001af15e8b1ac6c253dca702631cfc1bee4b39a2f8ddac7b5a2d43fc6d31`.
-No incomplete proof trace is included. A future UNSAT result requires both a
+
+## Bounded solver run
+
+On 20 December 2026, CaDiCaL 3.1.0 was run on that exact CNF with these
+arguments from the repository root:
+
+```sh
+mkdir scratch/saturated-terminal-sat-strengthened/k25-26-attempt2
+cadical --lrat -t 600 scratch/saturated-terminal-sat-strengthened/k25-26.cnf scratch/saturated-terminal-sat-strengthened/k25-26-attempt2/proof.lrat
+```
+
+The solver executable had SHA-256
+`6377a228e82d11effcc26a988d7db830f330fa310ec0aeb1f066abb583b0340e`.
+The run reached the 600-second time limit, printed `c UNKNOWN`, and exited 0;
+it returned neither a SAT nor an UNSAT verdict. A separate supervisor sampled
+resident memory every 0.5 seconds and would have stopped the solver above
+4 GiB. The largest sample was 664,240 KiB. This sampled guard is not part of
+the command above and is not a hard memory limit. The incomplete proof trace
+is retained locally and is not included here.
+
+A future UNSAT result requires both a
 complete certificate for that exact CNF and independent replay; `cake_lpr`
 must exit 0 with exact stdout `s VERIFIED UNSAT`. Any SAT result requires
 independent direct verification of the decoded set.
