@@ -233,6 +233,13 @@ restrictions leave `Large` open; their proofs and a terminal-only
 counterexample are in the
 [large-branch notes](large-branch.md).
 
+**PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
+through 546 has an even terminal site at most 322. More generally each of
+the prefixes d, 2d, …, 161d for d = 1, 2, 3 contains a terminal site; see
+the [large-branch notes](large-branch.md#a-constraint-using-the-other-five-colours).
+`NoFive` remains an open Lean input, and this restriction does not close
+`Large`.
+
 **PROVEN in Lean, conditional on `Large`.** The hypothesis in the
 second row then holds for every proper word, even without ordering.
 Both exclusions remain open.

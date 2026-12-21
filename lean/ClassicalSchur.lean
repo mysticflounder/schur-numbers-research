@@ -87,3 +87,4 @@ import ClassicalSchur.TerminalTwo546
 import ClassicalSchur.TerminalHigh546
 import ClassicalSchur.TerminalCenter546
 import ClassicalSchur.TerminalParity546
+import ClassicalSchur.TerminalMultiples546

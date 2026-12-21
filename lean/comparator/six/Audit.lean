@@ -86,6 +86,8 @@ run_cmd do
       ``TerminalParity546.saturated_card,
       ``TerminalParity546.saturated_parity_of_card_le_35,
       ``TerminalParity546.saturated_parity_of_card_le_26,
+      ``TerminalMultiples546.terminal_in_scaled_prefix,
+      ``TerminalMultiples546.terminal_even_le_322,
       ``BlueprintS6.exists_schurColoring545, ``schurNumber_six_lower,
       ``schurNumber_le_iff_noProper_succ, ``noFive_iff_schurNumber_le,
       ``schurNumber_six_of_bounds,

@@ -66,3 +66,17 @@ the required colouring of the complement by five sum-free classes.
 terminal class. The explicit set and exhaustive single-insertion check are in
 [`check_large_terminal_witness.py`](check_large_terminal_witness.py). This
 witness does not supply a colouring of its complement.
+
+## A constraint using the other five colours
+
+**PROVEN in Lean, conditional on `NoFive`.** In a proper six-colouring through 546,
+for each d ∈ {1, 2, 3}, some multiple jd with 1 ≤ j ≤ 161 has the colour of
+546. Otherwise restricting to those multiples and relabelling the other five
+colours would give a proper five-colouring of 1 through 161. In particular,
+some even terminal site is at most 322. This rules out the terminal-set
+example in [the high-site sharpness note](high-site-sharpness.md) as the
+terminal class of a proper colouring under `NoFive`: its only even members
+are 544 and 546. The `NoFive` input remains open in the public Lean blueprint;
+this observation does not prove `Large`. The argument was independently
+reviewed and formalized in
+[`TerminalMultiples546`](../../lean/ClassicalSchur/TerminalMultiples546.lean).
