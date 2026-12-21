@@ -51,6 +51,11 @@ reviewed and formalized in
 
 ## A limit of terminal-only reasoning
 
+**PROVEN.** A [high–low coverage count](high-low-obstruction.md) excludes
+26-site saturated terminal sets with at least 19 sites in [274,545]. With
+exactly 18 such sites, all seven remaining sites below 546 lie in [1,135].
+The other `Large` cases remain open.
+
 **PROVEN.** The set A = {274, …, 546} contains 546, is sum-free, is
 inclusion-maximal among sum-free subsets of {1, …, 546}, and has 273
 members. Any two members have sum greater than 546. For each missing
@@ -61,13 +66,36 @@ Consequently, the terminal class's sum-freeness, saturation and size alone
 cannot exclude `Large`; an exclusion must use further constraints, such as
 the required colouring of the complement by five sum-free classes.
 
+**PROVEN.** A [19-set family](dense-terminal-family.md) also meets the three
+`NoFive`-implied scaled-prefix hits, with terminal sizes 164 through 218 in
+steps of three. A five-way complement partition meets the same hit and size
+conditions, but is not asserted to be a colouring.
+
 **EMPIRICALLY VERIFIED.** A smaller saturated sum-free set containing 546 has
 51 sites, excludes both 182 and 364, and forces 50 mixed pairs if used as a
 terminal class. The explicit set and exhaustive single-insertion check are in
 [`check_large_terminal_witness.py`](check_large_terminal_witness.py). This
 witness does not supply a colouring of its complement.
 
+**EMPIRICALLY VERIFIED.** A [94-site maximal sum-free example](high545-witness.md)
+has 545 as its only site in [274,545]. Thus a terminal-set-only size bound
+of 138 cannot hold for every sole high site. No colouring of its complement
+is claimed.
+
 ## A constraint using the other five colours
+
+**PROVEN, conditional on `NoFive`.** A [path-count argument](high181-cap.md)
+limits the high terminal class to 181 sites. A separate checked terminal-set
+example shows the bound cannot be improved using saturation and the three
+scaled-prefix hit conditions alone; it does not provide a six-colouring.
+
+**PROVEN in Lean, conditional on `NoFive`.**
+[Each colour class has at most 219 sites](dense-terminal-cap.md), including
+the whole terminal class. A replayed structure proof supplies the Lean bridge's
+former structural hypothesis. A Lean theorem gives 218 for colours other than
+that of 546; its targeted build and standard-axiom audit passed. The integrated
+`ClassicalSchur SchurProofLibrary` build also passed. `NoFive` and `Large`
+remain open.
 
 **PROVEN in Lean.** Every proper six-colouring through 546 uses at least five
 distinct colours in each scaled prefix {d, 2d, …, 65d} for a positive

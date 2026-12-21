@@ -1,5 +1,7 @@
 name = "SchurSix538"
 defaultTargets = ["SchurSix538", "ClassicalSchur"]
+# This project uses traditional Lean files alongside module-system dependencies.
+allowNonModules = true
 
 [[lean_lib]]
 name = "SchurSix538"

@@ -23,6 +23,35 @@ for an arbitrary proper word is **PROVEN in Lean, conditional on `Large`**.
 The [two-insertion notes](two-insertions.md#a-high-terminal-site) state the
 hypotheses. `Small`, `Large`, and the S(6) upper bound remain open.
 
+**PROVEN in Lean.** A [high–low coverage count](high-low-obstruction.md)
+excludes a proper saturated terminal class with exactly 26 sites and at least
+19 sites in [274,545]. With exactly 18 high sites, every low terminal site is
+at most 135. An all-size square-form inequality is also formalized for proper
+saturated words, without `NoFive`. The note gives hand proofs for the general
+finite-set statements and consequences for other class sizes, including
+necessary integer ranges for 26-site classes.
+
+**PROVEN in Lean, conditional on `NoFive`.** Every proper six-colouring
+through 546 has at most 181 high terminal sites. The [cap note](high181-cap.md)
+also gives a separately reviewed hand classification of the equality case;
+neither result closes `Large`.
+
+**EMPIRICALLY VERIFIED, conditional on the finite encoding and checker.** A
+[prefix certificate](prefix50-gap-certificate/README.md) excludes every one of
+the 19 terminal sets in the [dense family](dense-terminal-family.md) when the
+first 50 sites carry the specified five-colour prefix, up to colour permutation.
+Other prefixes and `Large` remain open.
+
+**PROVEN in Lean, conditional on `NoFive`.** The
+[colour-class size cap](dense-terminal-cap.md) bounds each of the six colour
+classes by 219. A replayed Lean structure proof supplies the bridge's former
+structural hypothesis. A Lean theorem strengthens the cap to 218 for colours
+other than that of 546; its targeted build and standard-axiom audit passed.
+A size-versus-maximum theorem also restricts each class of size at least 162;
+it passed a single-file check, source review, the integrated
+`ClassicalSchur SchurProofLibrary` build, and the standard-axiom audit.
+`NoFive` and `Large` remain open.
+
 **PROVEN.** The one-high-site bound for maximal terminal sets is sharp:
 a [138-site example](high-site-sharpness.md) has exactly one terminal site
 in [274,545]. This does not assert a six-colouring of its complement.
