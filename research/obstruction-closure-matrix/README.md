@@ -23,6 +23,10 @@ for an arbitrary proper word is **PROVEN in Lean, conditional on `Large`**.
 The [two-insertion notes](two-insertions.md#a-high-terminal-site) state the
 hypotheses. `Small`, `Large`, and the S(6) upper bound remain open.
 
+**PROVEN.** The one-high-site bound for maximal terminal sets is sharp:
+a [138-site example](high-site-sharpness.md) has exactly one terminal site
+in [274,545]. This does not assert a six-colouring of its complement.
+
 **PROVEN (Lean), conditional on S(5) ≤ 160.** Every proper six-colouring
 through 546 has **at least five splits** without any external Ramsey bound:
 [`BlueprintS6.five_le_mixedLabels_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean)
