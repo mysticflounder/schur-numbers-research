@@ -72,12 +72,15 @@ declarations passed single-file checks, the integrated library build, an
 independent standard-axiom check, and the comparator axiom audit. The
 general finite-set proof is a hand proof. This does not close `Large`.
 
-**PROVEN, independently audited hand proof.** An [interval-cover bound](interval-collision-25.md)
+**PROVEN in Lean.** An [interval-cover bound](interval-collision-25.md)
 applies to a maximal sum-free set containing 546 when its nonempty high set
 has diameter w and its low sites lie in intervals of lengths a and b in
 [1,135] and [136,272], respectively. It gives 275≤k+4w+3a+5b, with the
-stronger 275≤k+2w+2a+4b in either stated high-endpoint strip. Lean
-formalization is pending; this does not close `Large`.
+stronger 275≤k+2w+2a+4b in either stated high-endpoint strip. The general
+Lean theorems permit any supplied high enclosure, with the stronger bound
+requiring that enclosure to lie in a stated endpoint strip. Both passed
+independent audit, targeted checking, the full integrated build, and the
+comparator axiom audit with standard axioms. Neither bound closes `Large`.
 
 **EMPIRICALLY VERIFIED.** A [nonsaturated 25-site example](aggregate-survivor-25.md)
 satisfies selected aggregate numerical bounds but has 354 insertable sites,

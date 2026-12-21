@@ -162,6 +162,8 @@ run_cmd do
       ``TerminalOverlapProfileCensus546.rejected26_count,
       ``TerminalLowEleven546.numeric_exclusion,
       ``TerminalLowEleven546.low_le_eleven,
+      ``TerminalIntervalCollision546.IntervalMaximal.maximal_cover,
+      ``TerminalIntervalCollision546.IntervalMaximal.maximal_cover_strip,
       ``TerminalCoverageRefined546.high_low_capacity,
       ``TerminalCoverageRefined546.high_card_quadratic,
       ``TerminalCoverageRefined546.high_card_table,

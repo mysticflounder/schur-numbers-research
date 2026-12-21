@@ -1,6 +1,6 @@
 # An interval-cover restriction for saturated terminal sets
 
-**PROVEN, independently audited hand proof.** Let
+Let
 \(A\subseteq[1,546]\) be sum-free and inclusion-maximal among sum-free
 subsets of \([1,546]\), with \(546\in A\). Write
 
@@ -21,11 +21,25 @@ may be empty. Then
 275\leq k+4w+3a+5b. \tag{1}
 \]
 
+**PROVEN in Lean.**
+[`ClassicalSchur.TerminalIntervalCollision546.IntervalMaximal.maximal_cover`](../../lean/ClassicalSchur/TerminalIntervalCollision546.lean)
+proves (1) for the same maximal-set and low-interval hypotheses, using the
+width of any supplied high enclosure [x,y]⊆[274,545]. Choosing x=min H and
+y=max H gives the stated form. The theorem was independently audited and
+passed targeted Lean checking, the full integrated build, and the comparator
+axiom audit with standard axioms.
+
 If either \(\max H\leq273+u_1\) or \(\min H\geq546-u_1\), then
 
 \[
 275\leq k+2w+2a+4b. \tag{2}
 \]
+
+**PROVEN in Lean.** `IntervalMaximal.maximal_cover_strip` in the same module
+proves the edge-strip strengthening for any supplied high enclosure [x,y]
+whose endpoints satisfy y≤273+u₁ or x+u₁≥546. It passed independent audit,
+targeted checking, the full integrated build, and the comparator axiom audit
+with standard axioms. Taking the endpoints of H gives (2).
 
 These are terminal-set restrictions. They do not assume `NoFive`, do not
 assert that the complement is five-colourable, and do not exclude all

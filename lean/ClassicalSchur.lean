@@ -106,6 +106,7 @@ import ClassicalSchur.TerminalActualDeficitCoverage546
 import ClassicalSchur.TerminalBoundaryOverlap546
 import ClassicalSchur.TerminalOverlapProfileCensus546
 import ClassicalSchur.TerminalLowEleven546
+import ClassicalSchur.TerminalIntervalCollision546
 import ClassicalSchur.TerminalCoverageRefined546
 import ClassicalSchur.TerminalHighLowQuadratic546
 import ClassicalSchur.TerminalHighCap546
