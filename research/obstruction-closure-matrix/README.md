@@ -41,9 +41,10 @@ checking, independent source and standard-axiom review, the integrated
 build, and the comparator audit. Targeted Lean declarations now prove the
 specified low-site range exclusions in four profiles and the generic summed
 low-pair deficit; independent reviews, the full library build, and the
-comparator axiom audit passed. The remaining tiny-site and coexistence
-exclusions are hand proofs. The
-argument needs no `NoFive` and does not close `Large`.
+comparator axiom audit passed. Lean also proves the remaining tiny-site and
+coexistence exclusions for the listed profiles; independent source and
+standard-axiom review, the full library build, and the comparator axiom audit
+passed. The argument needs no `NoFive` and does not close `Large`.
 
 **PROVEN in Lean for proper saturated words.** A separately audited
 [saturated-set coverage count](saturated-size-coverage.md) bounds the number

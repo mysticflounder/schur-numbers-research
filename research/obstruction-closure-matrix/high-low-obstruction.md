@@ -120,8 +120,13 @@ least 136. The targeted declarations
 prove the [132,135]/[268,272] exclusions in the first and third rows, and the
 [133,135]/[269,272] exclusions in the second and fourth rows, for arbitrary
 maximal sum-free terminal sets under the listed profiles. Independent reviews,
-the full library build, and the comparator axiom audit passed. The tiny-site
-exclusions and the coexistence exclusion in the table remain hand-derived.
+the full library build, and the comparator axiom audit passed.
+[`TerminalGeometricLowProfiles546.exclude_small_25` and `exclude_one_three_26`](../../lean/ClassicalSchur/TerminalGeometricLowProfiles546.lean)
+prove the remaining tiny-site and 1-and-3 coexistence exclusions for the
+listed profiles at the same arbitrary maximal sum-free set scope. Their
+independent source and standard-axiom review, full library build, and
+comparator axiom audit passed. Thus all restrictions listed in the table have
+Lean proofs.
 
 | Size k | h | ℓ | Deficit budget | Forbidden low-site pattern |
 |---:|---:|---:|---:|---|
