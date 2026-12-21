@@ -219,6 +219,16 @@ terminal class is saturated and the other five colours are ordered by label.
 | `Large` | ≥26 terminal sites and ≥25 splits | None |
 | `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours |
 
+**PROVEN in Lean.** When neither 182 nor 364 is terminal, the number of
+splits is at least the number of terminal sites; this strengthens the
+`Large` split bound to 26 in that subcase.
+
+**PROVEN in Lean.** A parity count gives at least four odd and four even
+terminal sites when the saturated terminal class has at most 26 sites. These
+restrictions leave `Large` open; their proofs and a terminal-only
+counterexample are in the
+[large-branch notes](large-branch.md).
+
 **PROVEN in Lean, conditional on `Large`.** The hypothesis in the
 second row then holds for every proper word, even without ordering.
 Both exclusions remain open.

@@ -1,0 +1,68 @@
+# Restrictions on the large terminal branch
+
+20 December 2026. These are intermediate restrictions on `Large` in
+[`TerminalTwo546`](../../lean/ClassicalSchur/TerminalTwo546.lean); they do not
+exclude the branch or prove S(6) = 545.
+
+## A forced split outside the terminal image
+
+**PROVEN.** In a proper six-colouring through 546, let A be the colour class
+of 546. If neither 182 nor 364 belongs to A, the number of mixed pairs
+{s, 546−s}, 1 ≤ s ≤ 272, is at least |A|.
+
+For each a in A other than 546, its pair with 546−a is mixed, since a,
+546−a and 546 cannot all have the same colour. These pairs are distinct:
+two distinct members of A cannot add to 546. In addition, 182 and 364 have
+different colours because 182+182=364, so 182 is a mixed label. Its pair
+cannot arise from a member of A when both 182 and 364 lie outside A. Hence
+the |A|−1 terminal-forced pairs and the pair labelled 182 are distinct.
+
+In particular, the indicated centre subcase of `Large` has at least 26
+splits. This is stronger there than the general |A|−1 bound, but it is
+still inside the unresolved six-to-272-split row. The argument was reviewed
+independently and formalized as `terminal_card_le_splits_of_center` in
+[`TerminalCenter546`](../../lean/ClassicalSchur/TerminalCenter546.lean).
+The theorem `large_of_center_cases` records the resulting two-case reduction;
+both case exclusions remain hypotheses.
+
+## Odd and even terminal sites
+
+**PROVEN in Lean.** Let A be the saturated terminal class of a colouring,
+and let r and e count its odd and even members, respectively. Then
+136 ≤ r(2e−1). In particular, if |A| ≤ 35, both r and e are at least 3;
+if |A| ≤ 26, both are at least 4. The inequality itself does not require
+the colouring to be proper.
+
+There are 136 odd sites in {275, 277, …, 545}; let h of them lie in A.
+Saturation covers every other such site by a sum or positive difference of
+two members of A: it cannot be half a member, since twice the site exceeds
+546. Each relevant pair has one odd and one even member. A pair involving
+546 gives an in-range high difference only when the odd member is below 273;
+there are at most r−h such members. Each of the r(e−1) pairs using another
+even member contributes at most one sum and one positive difference. Counting
+possible covers, allowing overlaps, gives
+136 ≤ h+(r−h)+2r(e−1) = r(2e−1).
+
+For |A| ≤ 26, e ≤ 26−r gives r(2e−1) ≤ r(51−2r). If r≤3, the left side is
+at most 135; if e≤3, it is at most 115. The restrictions include the exact-26
+case of `Large` and do not exclude it. The argument was independently
+reviewed and formalized in
+[`TerminalParity546`](../../lean/ClassicalSchur/TerminalParity546.lean).
+
+## A limit of terminal-only reasoning
+
+**PROVEN.** The set A = {274, …, 546} contains 546, is sum-free, is
+inclusion-maximal among sum-free subsets of {1, …, 546}, and has 273
+members. Any two members have sum greater than 546. For each missing
+z ≤ 272, the numbers 274 and 274+z belong to A; for z = 273, 2z = 546.
+Thus no missing site can be added while preserving sum-freeness.
+
+Consequently, the terminal class's sum-freeness, saturation and size alone
+cannot exclude `Large`; an exclusion must use further constraints, such as
+the required colouring of the complement by five sum-free classes.
+
+**EMPIRICALLY VERIFIED.** A smaller saturated sum-free set containing 546 has
+51 sites, excludes both 182 and 364, and forces 50 mixed pairs if used as a
+terminal class. The explicit set and exhaustive single-insertion check are in
+[`check_large_terminal_witness.py`](check_large_terminal_witness.py). This
+witness does not supply a colouring of its complement.
