@@ -12,6 +12,7 @@ import ClassicalSchur.ObstructionClosure546AxiomAudit
 import ClassicalSchur.Projection182AxiomAudit
 import ClassicalSchur.SourceChanges545AxiomAudit
 import ClassicalSchur.Stronger545AxiomAudit
+import ClassicalSchur.TerminalSmall546Audit
 import ClassicalSchur.TriadRestrictionAxiomAudit
 
 /-!

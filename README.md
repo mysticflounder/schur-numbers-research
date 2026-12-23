@@ -23,16 +23,18 @@ bound is open.
 turns any proper six-colouring through 546 into one with at least 25
 sites of the colour of 546 and at least 24 split pairs. This bound
 concerns a recoloured representative. The [two-insertion refinement](research/obstruction-closure-matrix/two-insertions.md)
-leaves two open cases and needs no Ramsey or five-colour input.
+leaves two cases, `Small` and `Large`, and needs no Ramsey or five-colour
+input. A [kernel-checked certificate](research/obstruction-closure-matrix/small-certificate/README.md)
+excludes `Small`; `Large` remains open.
 
 **CONJECTURED.** S(6) = 545 is the proof-blueprint target
 [`ClassicalSchur.schurNumber_six`](lean/ClassicalSchur/BlueprintS6.lean).
 The blueprint has four open inputs, the bounds `noFive` and `ramseyFour60`
 and the row exclusions `no_exactlyFive` and `no_sixTo272`.
 
-**PROVEN in Lean, conditional on two open exclusions.** The separate
-[`TerminalTwo546.schurNumber_six_of_two`](lean/ClassicalSchur/TerminalTwo546.lean)
-derives the equality from `Small` and `Large`, without the four blueprint
+**PROVEN in Lean, conditional on the open exclusion `Large`.** The separate
+[`TerminalNoSmall546.schurNumber_six_of_large`](lean/ClassicalSchur/TerminalNoSmall546.lean)
+derives the equality from `Large` alone, without the four blueprint
 inputs. The live snapshot tracks the configured equality spine and does not
 show this separate conditional route.
 

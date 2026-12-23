@@ -111,7 +111,7 @@ theorem rigid_all (hl : Large) (e : Word) (he : MixedPairCore.Proper 546 e) :
   obtain ⟨c,hc,h26⟩ := escape he hk hr
   exact no_large hl hc h26.ge
 
-/-- Both hypotheses remain open. -/
+/-- `Small` is proved in `TerminalNoSmall546`. `Large` remains open. -/
 theorem schurNumber_six_of_two (hs : Small) (hl : Large) : schurNumber 6 = 545 := by
   apply TerminalClosure546.schurNumber_six_of_exclusion
   intro d hd ho _ hn

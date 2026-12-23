@@ -5,6 +5,10 @@ The formula strengthens the [saturation-only instance](../README.md) using
 necessary high/low profile bounds. SAT would provide only a terminal set,
 not a six-coloring of `[1,546]`; a timeout or partial proof gives no exclusion.
 
+**PROVEN in Lean.** Size 25 is excluded separately by a
+[kernel-checked certificate](../../small-certificate/README.md). Only size 26
+remains open here.
+
 ## Necessary profile bounds
 
 For a maximal sum-free set `B⊆[1,546]` containing `546`, the midpoint `273`

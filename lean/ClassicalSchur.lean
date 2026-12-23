@@ -112,6 +112,7 @@ import ClassicalSchur.TerminalCoverageRefined546
 import ClassicalSchur.TerminalHighLowQuadratic546
 import ClassicalSchur.TerminalHighCap546
 import ClassicalSchur.TerminalDenseCap546
+import ClassicalSchur.TerminalNoSmall546
 import ClassicalSchur.SparsePins29
 import ClassicalSchur.DFSTPort.TerminalBridge
 

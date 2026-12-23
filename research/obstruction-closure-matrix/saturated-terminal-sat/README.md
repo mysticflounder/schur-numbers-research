@@ -5,6 +5,10 @@ small-instance controls; it does not contain an UNSAT certificate or a SAT
 witness for the 546-site instance. An inconclusive or interrupted solver run
 does not establish an exclusion.
 
+**PROVEN in Lean.** Size 25 is excluded separately by a
+[kernel-checked certificate](../small-certificate/README.md). Only size 26
+remains open here.
+
 For positive integers `n` and bounds `0 ≤ minimum ≤ maximum ≤ n`, the formula
 asks for a sum-free, inclusion-maximal subset of `[1,n]` containing `n`, with
 size in the specified inclusive range. The target `n=546`, `minimum=25`,

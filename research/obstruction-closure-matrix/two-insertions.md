@@ -96,8 +96,9 @@ has exactly 25 sites in its terminal class. In this alternative each
 of the 24 terminal sites below 546 must be blocked in every other
 colour. Moving even one of them would produce a word with 24 terminal
 sites. This remains true under arbitrary proper recolourings of the
-complement keeping the terminal class fixed. The two alternatives
-still need to be excluded.
+complement keeping the terminal class fixed. The size-25 alternative is
+[excluded in Lean](small-certificate/README.md). The alternative with at least 26 terminal
+sites still needs to be excluded.
 
 ## A high terminal site
 
@@ -111,7 +112,7 @@ sum-free subset of [1,546] containing 546 has a member in [274,545].
 without an ordering hypothesis, has a terminal-colour site in [274,545].
 Here `Large` is the still-open exclusion of proper `Normal` words with at least
 26 terminal sites and at least 25 splits. Neither this conclusion nor the
-saturated result closes `Large`, `Small`, or the upper bound on S(6).
+saturated result closes `Large` or the upper bound on S(6).
 See [`TerminalHigh546`](../../lean/ClassicalSchur/TerminalHigh546.lean).
 
 ## Lean verification
@@ -125,10 +126,14 @@ word with exactly 26 terminal sites from one with at most 24, and
 **PROVEN in Lean, conditional on `Large`.** If there is no ordered
 representative with at least 26 terminal sites and at least 25 splits,
 `rigid_all` gives size 25 and rigidity for every proper word through 546.
-The remaining obligation `Small` rules out an ordered size-25 word with
+The obligation `Small` rules out an ordered size-25 word with
 at least 24 splits under that universal rigidity hypothesis.
 
+**PROVEN in Lean.** `Small` holds, by a [kernel-checked certificate](small-certificate/README.md).
+
 **PROVEN in Lean, conditional on `Small` and `Large`.**
-`schurNumber_six_of_two` concludes S(6) = 545.
+`schurNumber_six_of_two` concludes S(6) = 545. With `Small` proved,
+[`schurNumber_six_of_large`](../../lean/ClassicalSchur/TerminalNoSmall546.lean)
+needs only `Large`.
 The [library audit](../../lean/comparator/six/Audit.lean) checks these results
 against `propext`, `Classical.choice` and `Quot.sound`.

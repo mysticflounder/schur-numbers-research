@@ -1,6 +1,6 @@
 # S(6) obstruction closure matrix
 
-Last reconciled 20 December 2026 Pacific. [Proof overview](../universal-obstruction/README.md)
+Last reconciled 23 December 2026 Pacific. [Proof overview](../universal-obstruction/README.md)
 
 This snapshot records the project’s proof status and computational counts.
 The numbered tasks and theorem names identify work in the full proof
@@ -14,14 +14,21 @@ doubled summands. The lower bound is checked. The upper bound is open.
 turns any proper six-colouring through 546 into one with at least 25
 sites of the colour of 546 and at least 24 split pairs. This bound
 concerns a recoloured representative. The [two-insertion refinement](two-insertions.md)
-leaves two open cases and needs no Ramsey or five-colour input.
+leaves two cases, `Large` and `Small`, and needs no Ramsey or five-colour
+input.
+
+**PROVEN in Lean.** `Small` is excluded. A [kernel-checked certificate](small-certificate/README.md)
+shows that no inclusion-maximal sum-free subset of [1,546] containing 546
+has exactly 25 members. S(6) = 545 now follows from the exclusion of `Large`
+alone, which remains open. The size-25 profile restrictions below predate
+this result. They remain correct but are no longer needed.
 
 **PROVEN in Lean.** Every proper word through 546 with saturated terminal
 colour has a terminal site in [274,545], without a split-count hypothesis.
 This includes `Normal` words. The same conclusion
 for an arbitrary proper word is **PROVEN in Lean, conditional on `Large`**.
 The [two-insertion notes](two-insertions.md#a-high-terminal-site) state the
-hypotheses. `Small`, `Large`, and the S(6) upper bound remain open.
+hypotheses. `Large` and the S(6) upper bound remain open.
 
 **PROVEN in Lean.** A [high–low coverage count](high-low-obstruction.md)
 excludes a proper saturated terminal class with exactly 26 sites and at least
@@ -132,7 +139,8 @@ The general finite-set bounds remain hand-derived.
 jointly tests arbitrary maximal sum-free terminal sets of sizes 25 and 26.
 A SAT model would give a terminal set, not a six-colouring; an UNSAT claim
 requires a complete certificate and independent proof-checker replay. Neither
-size is closed by this formulation.
+size is closed by this formulation. Size 25 is excluded separately by the
+[Lean certificate](small-certificate/README.md); size 26 remains open.
 An independently reviewed [strengthened instance](saturated-terminal-sat/strengthened/README.md)
 adds hand-proved arbitrary-set high caps and the Lean finite-set overlap bound;
 its status is also UNKNOWN, with no complement-colouring assumption.
@@ -362,17 +370,19 @@ preserves every original split. Ordering the other colours retains all
 terminal sites and the splits they force. This reasoning changes the
 representative and does not exclude any original row by itself.
 
-**PROVEN in Lean, conditional on the following two exclusions.** The
+**PROVEN in Lean, conditional on the exclusion of `Large`.** The
 [two-insertion refinement](two-insertions.md) gives a separate route
 to S(6) = 545 via [`schurNumber_six_of_two`](../../lean/ClassicalSchur/TerminalTwo546.lean).
+Its hypothesis `Small` is now proved, which gives
+[`schurNumber_six_of_large`](../../lean/ClassicalSchur/TerminalNoSmall546.lean).
 
 Here an ordered representative satisfies `TerminalClosure546.Normal`. The
 terminal class is saturated and the other five colours are ordered by label.
 
-| Open obligation | Ordered representative to exclude | Additional hypothesis |
-|---|---|---|
-| `Large` | ≥26 terminal sites and ≥25 splits | None |
-| `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours |
+| Obligation | Ordered representative to exclude | Additional hypothesis | Status |
+|---|---|---|---|
+| `Large` | ≥26 terminal sites and ≥25 splits | None | Open |
+| `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours | **PROVEN in Lean.** [Certificate](small-certificate/README.md), 23 December 2026 |
 
 **PROVEN in Lean.** When neither 182 nor 364 is terminal, the number of
 splits is at least the number of terminal sites; this strengthens the
@@ -421,7 +431,7 @@ the [large-branch notes](large-branch.md#a-constraint-using-the-other-five-colou
 
 **PROVEN in Lean, conditional on `Large`.** The hypothesis in the
 second row then holds for every proper word, even without ordering.
-Both exclusions remain open.
+Only the exclusion of `Large` remains open.
 
 ## Restrictions across rows
 
