@@ -44,8 +44,11 @@ completion also belongs to a tracked pattern up to renaming. The edit
 bound then counts fixed sites of the destination pattern. All five
 nine-pair tests carry over even when neither word is proper.
 
-**EMPIRICALLY VERIFIED.** The [modular sum formulas for all 23 patterns](modular-families.md)
-use 28 to 55 sites per family. Exactly [eleven patterns](modular-counterexamples.md)
+**PROVEN (Lean).** The [modular sum formulas for all 23 patterns](modular-families.md)
+use 28 to 55 sites per family, with an exact test for when those site
+assignments extend to proper completions.
+
+**EMPIRICALLY VERIFIED.** Exactly [eleven patterns](modular-counterexamples.md)
 admit proper completions exceeding 2s − 1 modular sums for s split pairs.
 
 ## Charging several forced recolourings

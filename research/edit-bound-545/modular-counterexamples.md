@@ -43,8 +43,10 @@ pattern 5 word and preserves properness and all fixed sites.
 
 ## Why a violation needs at least four splits
 
-**PROVEN (hand proof).** Every proper colouring of 1 through 545 satisfies
-s ≥ 1 and b ≤ s(s + 1)/2 − 1.
+**PROVEN (Lean).** Every proper six-colouring of 1 through 545 satisfies
+s ≥ 1 and b ≤ s(s + 1)/2 − 1. The
+[general bound](../../lean/ClassicalSchur/ModularSplitBound545.lean) also
+proves that a violation of b ≤ 2s − 1 requires at least four splits.
 
 Each modular sum must wrap by properness. Since (546 − x) + z = y,
 the colour of 546 − x differs from that of x. The same argument applies
@@ -64,10 +66,13 @@ all at most 2s − 1.
 
 ## What can vary with the same four splits?
 
-**PROVEN (hand proof).** In a proper completion of pattern 5 with exactly
+**PROVEN (Lean).** In a proper completion of pattern 5 with exactly
 the split representatives 18, 61, 182 and 191, five colour tests determine
-the entire set of modular sums. Use the TSV labels. Let a, d, u, v and t
-indicate colour 2 at sites 528, 485, 121, 294 and 467 respectively. Then
+the entire set of modular sums. The
+[universal formula](../../lean/ClassicalSchur/ModularPatternFive545Universal.lean)
+also proves that there are exactly 14 attainable sets. In the TSV labels,
+let a, d, u, v and t indicate colour 2 at sites 528, 485, 121, 294 and 467
+respectively. Then
 
 > b = 2 + 2a + d(1 + u + v) + adt.
 
@@ -96,12 +101,14 @@ and 528 can only agree in colour 2. Reading the fixed sites of the eight
 remaining triples gives the tests above. For (a,d) = (0,0), (1,0), (0,1)
 and (1,1), there are at most 1, 1, 4 and 8 sets respectively.
 
-**EMPIRICALLY VERIFIED.** All 14 sets occur. Starting from the pattern 5
+**PROVEN (Lean).** All 14 sets occur. Starting from the pattern 5
 word, independently keep or change each of the following groups. Every
 site starts in colour 2. Change 528 to 3, 485 to 5, and each of the pairs
 (121,425), (294,252), (467,79) together to 3. All 32 choices preserve
 properness, the pins and the four splits. Only keeping all five groups
 in colour 2 gives eight sums.
+
+The unit counts in the last column are **EMPIRICALLY VERIFIED**.
 
 | Modular sums | Distinct sets of sums | Numbers of units giving a proper image |
 |---:|---:|---|
@@ -113,7 +120,7 @@ in colour 2 gives eight sums.
 | 7 | 3 | 5, 8 |
 | 8 | 1 | 5 |
 
-For [unit images](unit-images.md), only two tests matter here. There
+**EMPIRICALLY VERIFIED.** For [unit images](unit-images.md), only two tests matter here. There
 are 12 successful units when d = 0, eight when d = 1 and u = 0, and five
 when d = u = 1. Multiplication by the inverse unit sends every modular
 triple to another modular triple. A unit succeeds exactly when every

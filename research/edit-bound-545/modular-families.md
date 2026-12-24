@@ -1,9 +1,9 @@
 # Modular sums across all 23 locked families
 
-**EMPIRICALLY VERIFIED** by exact finite computation. The results here
-cover every proper completion of a [listed pattern](../../lean/ClassicalSchur/LockedData545.lean),
-with colours renamed to match its pins. The classification of proper
-545-words outside those patterns remains open.
+The results here cover every proper completion of a
+[listed pattern](../../lean/ClassicalSchur/LockedData545.lean), with colours
+renamed to match its pins. The classification of proper 545-words outside
+those patterns remains open.
 
 Write s for the number of split pairs and b for the number of unordered
 monochromatic modular sums, including doubles, as in the
@@ -11,8 +11,12 @@ monochromatic modular sums, including doubles, as in the
 
 ## What determines the sums?
 
-Between 28 and 55 sites per family determine the **entire set** of sums.
-Each is necessary if the inputs are fixed site colours. For each such site
+**PROVEN (Lean).** Between 28 and 55 sites per family determine the entire
+set of sums. The [catalogue theorems](../../lean/ClassicalSchur/ModularFamilies545.lean)
+prove the sum formula and characterize exactly which input assignments extend.
+
+**EMPIRICALLY VERIFIED.** Each site is necessary if the inputs are fixed site
+colours. For each such site
 there are two proper completions differing only there with different sets
 of sums. This does not bound the cost of an adaptive query strategy.
 
@@ -36,7 +40,7 @@ The [five tests](modular-counterexamples.md#what-can-vary-with-the-same-four-spl
 apply after specifying four particular split pairs. Allowing the splits to
 vary increases the required input to 40 sites in this family.
 
-There are two distinct kinds of freedom. Of 880 inputs across the families,
+**EMPIRICALLY VERIFIED.** Of 880 inputs across the families,
 315 appear in no projected restriction, so their choice can be made
 independently if hidden sites may adjust. The 228 entries in
 `interchangeable` allow any of their listed colours with **every other
@@ -45,7 +49,7 @@ one restriction between inputs.
 
 ## Two sums that survive variation
 
-For each completion, exactly one of the following tests succeeds across
+**PROVEN (Lean).** For each completion, exactly one of the following tests succeeds across
 183 ≤ P ≤ 272 and the two specified alternatives. All arrows reduce the sum
 modulo 546. Each arrow separately requires a monochromatic triple.
 
@@ -55,9 +59,15 @@ modulo 546. Each arrow separately requires a monochromatic triple.
   and J + 364 → J − 182. The two alternatives are 269/196 and 257/238.
 
 Thus every completion has a double and a sum using 364. In 21 families
-the two plain sums are pinned. Pattern 3 has only the double pinned,
-and pattern 4 has no single modular sum common to all completions.
-The short case splits below use the attainable colours in the catalogue.
+the two plain sums are pinned.
+The [route table and its classification theorem](../../lean/ClassicalSchur/ModularRoutes545.lean)
+show that every completion has a route listed in its pattern's row.
+The [route witnesses](../../lean/ClassicalSchur/ModularRouteWitnesses545.lean)
+prove that each listed route occurs and that pattern 4 has no single
+sum common to all completions.
+
+**EMPIRICALLY VERIFIED.** Pattern 3 has only the double common to all
+completions. The case splits below use the attainable colours in the catalogue.
 
 - In pattern 3, site 269 takes 5 or 2. Colour 5 gives the plain 269
   test. Colour 2 forces 196 to be 5 by 73 + 196 = 269, giving 269/196.
@@ -101,6 +111,9 @@ The last two columns give separate maxima, which can occur in different words.
 
 ## Counts and scope
 
+**EMPIRICALLY VERIFIED.** The counts, extrema, and unit spectra below come
+from exact finite computations.
+
 Among 712,826,054,562,792,178,056,737,849,344 completions,
 790,372,540,219,392 satisfy b ≥ 2s. This is about one in 902 trillion
 when each completion has equal weight. It does not describe how a search
@@ -129,6 +142,17 @@ The [checker](modular_families.py) regenerates the catalogue and compares
 it byte for byte. Add `--details scratch/modular-counts` to write counts by
 (s, b) and by set of successful units for each pattern. The `--write`
 option replaces the catalogue. Counts in the JSON require exact integers.
+
+The [Lean certificate generator](emit_modular_lean.py) uses the catalogue
+to emit 23 modules. To compare the generated source with the repository, run
+
+```sh
+uv run --offline --no-project --no-cache python -B research/edit-bound-545/emit_modular_lean.py --check
+```
+
+The `ClassicalSchur.ModularFamilies545AxiomAudit` Lake target checks the
+certificates, including the elimination steps for sites outside the inputs,
+and reports the theorem dependencies on axioms.
 
 - For pinned sites of colour c, exclude c at their sums and positive
   differences and at the integer halves of even pinned sites.
@@ -159,5 +183,5 @@ every coefficient of the distribution of b − 2s. Separate searches checked
 the individual sums, the single-site changes and all 3,634 sets of units
 with their source patterns. The catalogue also reproduced the modular
 sums on all 149,175 words in the two public lists by comparison with
-direct enumeration over split endpoints. These computations have not been formalized
-in Lean and give no classification beyond the 23 patterns.
+direct enumeration over split endpoints. The counting and single-site
+necessity computations remain empirical.

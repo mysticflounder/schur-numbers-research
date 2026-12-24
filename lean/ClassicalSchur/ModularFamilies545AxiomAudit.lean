@@ -1,0 +1,23 @@
+import ClassicalSchur.ModularFamilies545
+import ClassicalSchur.ModularPatternFive545Universal
+import ClassicalSchur.ModularRouteWitnesses545
+
+open ClassicalSchur ClassicalSchur.Locked545
+
+#print axioms ModularModel.catalogue_formula
+#print axioms ModularModel.catalogue_projects
+#print axioms ModularModel.entry_size_data
+#print axioms ModularModel.modularPair_congr_on_visible
+#print axioms ModularRoutes.classify
+#print axioms ModularRoutes.routeTable_parameters
+#print axioms ModularRoutes.routeTable_exact
+#print axioms ModularRoutes.pattern4_no_common_sum
+#print axioms InPatterns.unique_modular_route
+#print axioms ModularSplitBound545.quadratic_bound
+#print axioms ModularSplitBound545.four_le_of_violation
+#print axioms ModularPatternFive.attained_modular_sets_fourteen
+#print axioms ModularPatternFive.universal_formula
+#print axioms ModularPatternFive.signature_card
+#print axioms ModularPatternFive.signaturePool_card
+#print axioms ModularPatternFive.pairSet_mem_pool
+#print axioms ModularPatternFive.signaturePool_attained
