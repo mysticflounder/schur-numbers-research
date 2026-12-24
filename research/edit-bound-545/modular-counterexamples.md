@@ -62,6 +62,65 @@ So 182 always represents a split pair, and its double 364 + 364 wraps to
 At s = 1, 2 and 3 the resulting bounds are 0, 2 and 5, respectively,
 all at most 2s − 1.
 
+## What can vary with the same four splits?
+
+**PROVEN (hand proof).** In a proper completion of pattern 5 with exactly
+the split representatives 18, 61, 182 and 191, five colour tests determine
+the entire set of modular sums. Use the TSV labels. Let a, d, u, v and t
+indicate colour 2 at sites 528, 485, 121, 294 and 467 respectively. Then
+
+> b = 2 + 2a + d(1 + u + v) + adt.
+
+The two permanent sums are 191 + 364 → 9 and 355 + 355 → 164.
+The term 2a gives the two sums of 528 with 182 and 355. The terms d, du
+and dv give the double of 485 and its sums with 182 and 355 respectively.
+The last term gives 485 + 528 → 467.
+
+To check exhaustiveness, use the split argument above. The eight endpoints
+give 16 unordered pairs with sum above 546. Five have conflicting fixed
+colours among the summands and result, namely (191,528), (355,364),
+(364,364), (364,485) and (364,528). The following ordinary sums exclude
+more colours, since both other sites are pinned to the indicated colour.
+
+| Site | Excluded colour | Ordinary sum |
+|---|---|---|
+| 528 | 5 | 10 + 518 = 528 |
+| 528 | 6 | 58 + 470 = 528 |
+| 485 | 1 | 22 + 485 = 507 |
+| 485 | 3 | 274 + 211 = 485 |
+| 485 | 4 | 362 + 123 = 485 |
+
+Thus (61,528) and (528,528) cannot match their colour-5 results 43 and
+510, and (191,485) cannot match its colour-4 result 130. Further, 485
+and 528 can only agree in colour 2. Reading the fixed sites of the eight
+remaining triples gives the tests above. For (a,d) = (0,0), (1,0), (0,1)
+and (1,1), there are at most 1, 1, 4 and 8 sets respectively.
+
+**EMPIRICALLY VERIFIED.** All 14 sets occur. Starting from the pattern 5
+word, independently keep or change each of the following groups. Every
+site starts in colour 2. Change 528 to 3, 485 to 5, and each of the pairs
+(121,425), (294,252), (467,79) together to 3. All 32 choices preserve
+properness, the pins and the four splits. Only keeping all five groups
+in colour 2 gives eight sums.
+
+| Modular sums | Distinct sets of sums | Numbers of units giving a proper image |
+|---:|---:|---|
+| 2 | 1 | 12 |
+| 3 | 1 | 8 |
+| 4 | 3 | 5, 8, 12 |
+| 5 | 2 | 5, 8 |
+| 6 | 3 | 5, 8 |
+| 7 | 3 | 5, 8 |
+| 8 | 1 | 5 |
+
+For [unit images](unit-images.md), only two tests matter here. There
+are 12 successful units when d = 0, eight when d = 1 and u = 0, and five
+when d = u = 1. Multiplication by the inverse unit sends every modular
+triple to another modular triple. A unit succeeds exactly when every
+monochromatic triple still wraps. The checker counts all 144 units for
+each choice. An independent check directly tested ordinary sums on all
+4,608 images.
+
 ## Replay
 
 The search varied the free sites of each pattern and optimised the counts
