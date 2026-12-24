@@ -384,6 +384,11 @@ terminal class is saturated and the other five colours are ordered by label.
 | `Large` | ≥26 terminal sites and ≥25 splits | None | Open |
 | `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours | **PROVEN in Lean.** [Certificate](small-certificate/README.md), 23 December 2026 |
 
+**PROVEN (hand argument).** The [minimum-split projection](minimum-split-projection.md)
+reduces the five-colour complement problem for a fixed terminal set at its
+forced split lower bound to 273 or 274 colour variables. Bounded runs on
+six explicit terminal sets returned UNKNOWN.
+
 **PROVEN in Lean.** When neither 182 nor 364 is terminal, the number of
 splits is at least the number of terminal sites; this strengthens the
 `Large` split bound to 26 in that subcase.
