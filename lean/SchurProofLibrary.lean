@@ -8,6 +8,7 @@ import ClassicalSchur.SevenOtherOrientation
 import ClassicalSchur.AxiomAudit
 import ClassicalSchur.EditBound545AxiomAudit
 import ClassicalSchur.Family545AxiomAudit
+import ClassicalSchur.ModularFamilies545AxiomAudit
 import ClassicalSchur.ObstructionClosure546AxiomAudit
 import ClassicalSchur.Projection182AxiomAudit
 import ClassicalSchur.SourceChanges545AxiomAudit
