@@ -4,6 +4,22 @@ import ClassicalSchur.ModularProjection545
 namespace ClassicalSchur.Locked545.ModularModel
 open ModularProjection545
 
+private theorem checkTrace_append (initial : List Clause) (xs ys : List ProjectionStep) :
+    checkTrace initial (xs ++ ys) =
+      (checkTrace initial xs && checkTrace (traceResult initial xs) ys) := by
+  induction xs generalizing initial with
+  | nil => simp [checkTrace, traceResult]
+  | cons step xs ih =>
+    simp [checkTrace, traceResult, ih, Bool.and_assoc]
+
+theorem checkTrace_of_take_drop (k : Nat) {initial : List Clause}
+    {steps : List ProjectionStep}
+    (hfirst : checkTrace initial (steps.take k) = true)
+    (hrest : checkTrace (traceResult initial (steps.take k)) (steps.drop k) = true) :
+    checkTrace initial steps = true := by
+  rw [← List.take_append_drop k steps, checkTrace_append, hfirst, hrest]
+  rfl
+
 def rowAllowed (m : List Nat) (r : Row) : Bool :=
   (sites r).all fun i => has m i r.2.2
 

@@ -201,15 +201,8 @@ def bans : List Clause := [
     [(389, 3), (397, 3)], [(397, 3), (529, 3)], [(411, 1), (477, 1)], [(411, 1), (484, 1)], [(467, 3), (529, 3)], [(483, 3), (490, 3)],
     [(529, 3), (537, 3)]]
 private def deltas : List Delta := [
-    (17, [[(17, 0), (176, 0)], [(17, 0), (370, 0)]], []), (24, [], []), (31, [], []), (35, [], []), (37, [], []), (42, [], []),
-    (49, [], []), (58, [], []), (60, [], []), (76, [], []), (82, [], []), (83, [], []),
-    (90, [], []), (97, [], []), (104, [[(104, 3), (372, 3)], [(104, 3), (397, 3)]], []), (129, [[(129, 3), (397, 3)]], []), (153, [], []), (154, [], []),
-    (174, [], []), (178, [], []), (180, [], []), (203, [[(203, 1), (269, 1)]], []), (224, [], []), (226, [], []),
-    (227, [], []), (247, [], []), (251, [[(251, 3), (529, 3)]], []), (255, [[(255, 4), (269, 4)], [(255, 4), (271, 4)], [(255, 4), (275, 4)], [(255, 4), (368, 4)], [(255, 4), (393, 4)]], []), (273, [], []), (298, [], []),
-    (299, [], []), (317, [[(222, 3), (317, 3)], [(317, 3), (324, 3)], [(317, 3), (397, 3)]], []), (319, [], []), (320, [], []), (322, [], []), (365, [[(365, 3), (372, 3)], [(365, 3), (397, 3)]], []),
-    (366, [], []), (390, [[(390, 3), (397, 3)]], []), (392, [], []), (449, [], []), (456, [], []), (463, [], []),
-    (464, [], []), (470, [], []), (486, [], []), (488, [], []), (497, [], []), (504, [], []),
-    (509, [], []), (511, [], []), (515, [], []), (522, [], [])]
+    (17, [[(17, 0), (176, 0)], [(17, 0), (370, 0)]], []), (104, [[(104, 3), (372, 3)], [(104, 3), (397, 3)]], []), (129, [[(129, 3), (397, 3)]], []), (203, [[(203, 1), (269, 1)]], []), (251, [[(251, 3), (529, 3)]], []), (255, [[(255, 4), (269, 4)], [(255, 4), (271, 4)], [(255, 4), (275, 4)], [(255, 4), (368, 4)], [(255, 4), (393, 4)]], []),
+    (317, [[(222, 3), (317, 3)], [(317, 3), (324, 3)], [(317, 3), (397, 3)]], []), (365, [[(365, 3), (372, 3)], [(365, 3), (397, 3)]], []), (390, [[(390, 3), (397, 3)]], [])]
 private def steps : List ModularProjection545.ProjectionStep :=
   expandTrace narrow (activeClauses narrow rows) deltas
 
@@ -218,7 +211,16 @@ private theorem narrow_rows : allRowsOK narrow rows = true := by decide +kernel
 private theorem distinct_steps : (steps.map ModularProjection545.ProjectionStep.site).Nodup :=
   by decide +kernel
 private theorem trace_checked :
-    ModularProjection545.checkTrace (activeClauses narrow rows) steps = true := by decide +kernel
+    ModularProjection545.checkTrace (activeClauses narrow rows) steps = true := by
+  apply checkTrace_of_take_drop 2
+  · decide +kernel
+  apply checkTrace_of_take_drop 2
+  · decide +kernel
+  apply checkTrace_of_take_drop 2
+  · decide +kernel
+  apply checkTrace_of_take_drop 2
+  · decide +kernel
+  decide +kernel
 private theorem target_checked : sameClauses
     (ModularProjection545.traceResult (activeClauses narrow rows) steps) bans =
     true := by decide +kernel
