@@ -32,7 +32,32 @@ hypothesis at that bound applies when one of 182 and 364 is terminal.
 All 69 terminal sets in the current witness bank already contain both a
 low even site and a low multiple of 3. The new constraint tests profiles
 outside the bank with the stated low-site and split restrictions.
-`Large` remains open.
+The Lean corollary
+[`nonterminal_thirds_split_of_late`](../../lean/ClassicalSchur/TerminalFoldProjection546.lean)
+forces a nonterminal split on multiples of 3 whenever every terminal
+multiple of 3 below 546 is at least 366. Three such sites would sum to at
+least 1098.
+
+**PROVEN by construction and checked by enumeration.** For every multiple
+m of 3 from 366 through 483 and r in {1,2}, take the terminal set consisting
+of the sites congruent to r modulo 3 below m and the multiples of 3 from
+m through 546. This gives 80 distinct maximal sum-free sets of size 183.
+Two low sites sum to the other nonzero residue class, a low and a high
+site sum above the low range in the low site's residue class, and two
+high sites sum past 546.
+
+Every omitted multiple of 3 below m is a difference of two included
+low sites. An omitted site in residue r above m is the sum of m and
+an included low site. An omitted site of the other nonzero residue
+below m is the difference between m and an included low site. An omitted
+site in that residue above m is a sum of two included low sites, whose
+sums in that residue run from 2r through 2(m − 3 + r).
+
+All 80 sets meet each scaled prefix required by the earlier `NoFive`
+test and contain one of 182 and 364. Each would need an additional
+nonterminal split among multiples of 3. That excludes them at the
+lower bound of 182 splits forced by their terminal sites, conditional
+on `NoFive`. `Large` still allows more splits.
 
 ## Shared constraints on progressions
 

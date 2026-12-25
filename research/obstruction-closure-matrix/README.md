@@ -393,9 +393,10 @@ six explicit terminal sets returned UNKNOWN.
 [folded projection](shared-fold-projection.md) forces a high terminal
 triple summing to 1092 in the even or multiples-of-3 progression if
 there are no low terminal sites or nonterminal splits in that progression.
-The same note records checked shared-core assignments on multiples of 3
-and 6, bounded even-core searches, and folded constraints on two fixed
-terminal sets. `Large` remains open.
+This excludes 80 explicit maximal terminal sets of size 183 at their
+forced split lower bound. The same note records checked shared-core
+assignments on multiples of 3 and 6, bounded even-core searches, and
+folded constraints on two fixed terminal sets. `Large` remains open.
 
 **PROVEN in Lean.** When neither 182 nor 364 is terminal, the number of
 splits is at least the number of terminal sites; this strengthens the

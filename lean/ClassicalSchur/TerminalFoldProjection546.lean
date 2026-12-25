@@ -137,4 +137,30 @@ theorem high_terminal_triple_on_multiples {d n : Nat} {c : Nat → Fin 6}
     by simpa only [w, hnd] using ca,
     by simpa only [w, hnd] using cb, by simpa only [w, hnd] using cz⟩
 
+/-- Late terminal multiples of three force an additional split on that
+progression, conditional on the five-colour bound. -/
+theorem nonterminal_thirds_split_of_late {c : Nat → Fin 6}
+    (hc : Proper 546 c) (hf : NoFive)
+    (hlate : ∀ i, 0 < i → i < 546 → 3 ∣ i → c i = c 546 → 366 ≤ i) :
+    ∃ i, 0 < i ∧ i < 546 ∧ 3 ∣ i ∧ c i ≠ c 546 ∧
+      c (546-i) ≠ c 546 ∧ c i ≠ c (546-i) := by
+  apply Classical.byContradiction
+  intro h
+  obtain ⟨a, b, z, ha, ha', hb, hb', hz, hz', _, he, da, db, dz, ca, cb, cz⟩ :=
+    high_terminal_triple_on_multiples (d := 3) (n := 182)
+      (by decide) (by decide) (by decide) hc hf
+      (by
+        intro i hip hil di ct
+        have := hlate i hip (by omega) di ct
+        omega)
+      (by
+        intro i hip hi di ca cb
+        apply Classical.byContradiction
+        intro hs
+        exact h ⟨i, hip, hi, di, ca, cb, hs⟩)
+  have := hlate a (by omega) ha' da ca
+  have := hlate b (by omega) hb' db cb
+  have := hlate z (by omega) hz' dz cz
+  omega
+
 end ClassicalSchur.TerminalFoldProjection546

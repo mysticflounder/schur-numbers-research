@@ -59,6 +59,37 @@ def read_bank():
     return bank
 
 
+def check_thirds_profiles():
+    """Check the explicit size-183 terminal sets excluded at minimum splits."""
+    sites = set(range(1, M + 1))
+    profiles = set()
+    for start in range(366, 484, 3):
+        for residue in (1, 2):
+            terminal = set(range(residue, start, 3)) | set(range(start, M + 1, 3))
+            sums = {a + b for a in terminal for b in terminal}
+            differences = {a - b for a in terminal for b in terminal if a > b}
+            halves = {a // 2 for a in terminal if a % 2 == 0}
+            label = (start, residue)
+            require(len(terminal) == 183 and M in terminal, f"{label} size or top")
+            require(len(terminal & {182, 364}) == 1, f"{label} centre")
+            require(terminal.isdisjoint(sums), f"{label} monochromatic sum")
+            require(
+                sites <= terminal | sums | differences | halves, f"{label} not maximal"
+            )
+            for d in (1, 2, 3):
+                require(
+                    any(x % d == 0 and x <= d * N for x in terminal),
+                    f"{label} prefix {d}",
+                )
+            thirds = [x for x in terminal if x % 3 == 0 and x < M]
+            require(min(thirds) == start and 3 * min(thirds) > 2 * M, f"{label} triple")
+            profiles.add(frozenset(terminal))
+    require(len(profiles) == 80, "thirds profiles")
+    print(
+        f"{len(profiles)} maximal size-183 sets pass all scaled-prefix hits and lack the triple"
+    )
+
+
 def fold(x):
     return min(x % M, -x % M)
 
@@ -190,5 +221,6 @@ def replay(k, terminal):
 
 if __name__ == "__main__":
     bank = read_bank()
+    check_thirds_profiles()
     for size in STEPS:
         replay(size, bank[size])
