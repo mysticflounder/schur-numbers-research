@@ -84,7 +84,7 @@ jobs:
   build:
     name: Build and print axioms
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       # Several independent modules each load all of Mathlib.
       LEAN_NUM_THREADS: '2'
@@ -106,11 +106,15 @@ jobs:
         run: |
           lake exe cache get
           lake build --log-level=error
+      - name: Build the whole proof library with one worker
+        working-directory: lean
+        env:
+          # Concurrent modular proofs can exhaust the hosted runner's memory.
+          LEAN_NUM_THREADS: '1'
+        run: lake build --log-level=error SchurProofLibrary
       - name: Audit every proof module and name the open S(6) inputs
         working-directory: lean
-        run: |
-          lake build --log-level=error SchurProofLibrary
-          lake env lean comparator/six/Audit.lean
+        run: lake env lean comparator/six/Audit.lean
       - name: Check all 13 obstruction axiom reports in the full project
         working-directory: lean
         run: |
