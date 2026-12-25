@@ -32,4 +32,4 @@ uv run --offline --no-project --no-cache python -B research/obstruction-closure-
 
 **EMPIRICALLY VERIFIED.** After removing ternary supersets of binary bans, the least variable degree ranges from 133 to 136 in these quotients. Applying the locked-family projector directly to any first hidden variable would enumerate at least 133⁵ choices of one incident ban per colour before checking consistency or removing redundancies. This counts intermediate choices in that projector, not the number of clauses necessary to represent the projection.
 
-**HEURISTIC.** A way to reuse the existing projection checker is to select a smaller subproblem common to a family of `Large` candidates. Use only sites that are outside the terminal set throughout that family and identifications forced by its split restrictions. Every candidate gives a colouring of the resulting constraints. A checked refutation there would exclude the whole family of candidates defining the shared constraints.
+The [shared folded projections](shared-fold-projection.md) test subproblems common to several `Large` profiles and record additional constraints on the full quotients for two fixed sets.

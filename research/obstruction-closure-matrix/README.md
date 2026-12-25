@@ -389,6 +389,14 @@ reduces the five-colour complement problem for a fixed terminal set at its
 forced split lower bound to 273 or 274 colour variables. Bounded runs on
 six explicit terminal sets returned UNKNOWN.
 
+**PROVEN in Lean, conditional on `NoFive`.** The
+[folded projection](shared-fold-projection.md) forces a high terminal
+triple summing to 1092 in the even or multiples-of-3 progression if
+there are no low terminal sites or nonterminal splits in that progression.
+The same note records checked shared-core assignments on multiples of 3
+and 6, bounded even-core searches, and folded constraints on two fixed
+terminal sets. `Large` remains open.
+
 **PROVEN in Lean.** When neither 182 nor 364 is terminal, the number of
 splits is at least the number of terminal sites; this strengthens the
 `Large` split bound to 26 in that subcase.

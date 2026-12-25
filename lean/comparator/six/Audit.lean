@@ -92,6 +92,8 @@ run_cmd do
       ``TerminalNoSmall546.schurNumber_six_of_large,
       ``TerminalCenter546.terminal_card_le_splits_of_center,
       ``TerminalCenter546.large_of_center_cases,
+      ``TerminalFoldProjection546.high_terminal_triple,
+      ``TerminalFoldProjection546.high_terminal_triple_on_multiples,
       ``TerminalParity546.cover,
       ``TerminalParity546.saturated_card,
       ``TerminalParity546.saturated_parity_of_card_le_35,
