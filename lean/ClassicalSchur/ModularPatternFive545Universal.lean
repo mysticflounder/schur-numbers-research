@@ -208,6 +208,7 @@ theorem universal_formula {w : ℕ → Fin 6} (hc : Completes cores[4]! w)
       ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
     all_goals simp [ModularPair, signature, testColour, Fin.ext_iff, mem_if_empty,
       h9,h173,h346,h43,h182,h191,h355,h364,h164,h337,h424,h130,h510] at hm ⊢
+    all_goals simp_all
     all_goals omega
   · intro hm
     have hr := signature_subset _ _ _ _ _ hm
@@ -216,7 +217,7 @@ theorem universal_formula {w : ℕ → Fin 6} (hc : Completes cores[4]! w)
       ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
     all_goals simp [ModularPair, signature, testColour, Fin.ext_iff, mem_if_empty,
       h9,h182,h191,h355,h364,h164,h337,h424] at hm ⊢
-    all_goals omega
+    all_goals simp_all
 
 /-- Modular pairs as a finite set, on the canonical range 1 through 545. -/
 noncomputable def pairSet (w : ℕ → Fin 6) : Finset (ℕ × ℕ) := by
