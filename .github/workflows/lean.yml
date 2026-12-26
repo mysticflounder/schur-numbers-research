@@ -106,6 +106,9 @@ jobs:
         run: |
           lake exe cache get
           lake build --log-level=error
+      - name: Build the size-26 terminal certificates
+        working-directory: lean
+        run: lake build --log-level=error ClassicalSchur.TerminalK26Certificates
       - name: Build the whole proof library with one worker
         working-directory: lean
         env:

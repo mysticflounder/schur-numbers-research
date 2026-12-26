@@ -1,0 +1,5 @@
+s=6 checked 874543 excluded before/after joins 865147/8692 retained 704
+s=7 checked 133035 excluded before/after joins 124869/7609 retained 557
+s=8 checked 8015 excluded before/after joins 6239/1610 retained 166
+s=9 checked 539 excluded before/after joins 308/199 retained 32
+s=10 checked 6 excluded before/after joins 2/3 retained 1

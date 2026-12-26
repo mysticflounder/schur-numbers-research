@@ -1,0 +1,10 @@
+stride 2 N 10 profiles 36 maximal 10 exact
+stride 2 N 14 profiles 100 maximal 25 exact
+stride 2 N 18 profiles 225 maximal 80 exact
+stride 2 N 22 profiles 441 maximal 221 exact
+stride 2 N 26 profiles 784 maximal 637 exact
+stride 4 N 10 profiles 81 maximal 10 exact
+stride 4 N 14 profiles 324 maximal 25 exact
+stride 4 N 18 profiles 1296 maximal 80 exact
+stride 4 N 22 profiles 3600 maximal 221 exact
+stride 4 N 26 profiles 10000 maximal 637 exact

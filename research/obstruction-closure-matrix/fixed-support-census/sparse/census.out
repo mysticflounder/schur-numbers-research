@@ -1,0 +1,11 @@
+blockers visited 684640 triples
+direct visited 26831440 triples
+185 identical rows, sha256 8127086f9d925d2243054ab1c090babf7c1367ce18c40ff6979ecd94dadded64
+3 blocked pairs, 134 fail APs, 49 hit APs
+4 blocked pairs, 2 fail APs, 0 hit APs
+49 triples hit all three APs
+45 parametric rows verified. Remaining A | D
+104 182 234 | 78 130 208
+130 156 364 | 26 234 260
+156 182 260 | 26 104 130
+78 182 208 | 130 156 260

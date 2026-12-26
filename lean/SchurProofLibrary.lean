@@ -14,6 +14,7 @@ import ClassicalSchur.Projection182AxiomAudit
 import ClassicalSchur.SourceChanges545AxiomAudit
 import ClassicalSchur.Stronger545AxiomAudit
 import ClassicalSchur.TerminalFoldProjection546
+import ClassicalSchur.TerminalK26Certificates
 import ClassicalSchur.TerminalSmall546Audit
 import ClassicalSchur.TriadRestrictionAxiomAudit
 

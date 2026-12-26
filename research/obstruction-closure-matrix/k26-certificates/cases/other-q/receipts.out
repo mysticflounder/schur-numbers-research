@@ -1,0 +1,24 @@
+q=1 nodes 84 cuts 4 even 0 odd 79 depth 2 extras 104 CPU 0.005892
+verified nodes 84 splits 5 cuts 4 even 0 odd 79 depth 2
+rejected 10 invalid proofs
+q=2 nodes 71 cuts 6 even 1 odd 63 depth 3 extras 176 CPU 0.005324
+verified nodes 71 splits 7 cuts 6 even 1 odd 63 depth 3
+rejected 10 invalid proofs
+q=3 nodes 104 cuts 5 even 0 odd 92 depth 3 extras 299 CPU 0.0062
+verified nodes 104 splits 12 cuts 5 even 0 odd 92 depth 3
+rejected 10 invalid proofs
+q=4 nodes 250 cuts 15 even 11 odd 206 depth 5 extras 680 CPU 0.00996
+verified nodes 250 splits 33 cuts 15 even 11 odd 206 depth 5
+rejected 10 invalid proofs
+q=5 nodes 481 cuts 19 even 20 odd 400 depth 6 extras 1363 CPU 0.016144
+verified nodes 481 splits 61 cuts 19 even 20 odd 400 depth 6
+rejected 10 invalid proofs
+q=6 nodes 1858 cuts 44 even 83 odd 1507 depth 10 extras 5670 CPU 0.05181
+verified nodes 1858 splits 268 cuts 44 even 83 odd 1507 depth 10
+rejected 10 invalid proofs
+q=7 nodes 18912 cuts 239 even 2719 odd 12489 depth 19 extras 86695 CPU 0.542532
+verified nodes 18912 splits 3704 cuts 239 even 2719 odd 12489 depth 19
+rejected 10 invalid proofs
+q=13 nodes 17134 cuts 220 even 3202 odd 10671 depth 15 extras 77097 CPU 0.497874
+verified nodes 17134 splits 3261 cuts 220 even 3202 odd 10671 depth 15
+rejected 10 invalid proofs

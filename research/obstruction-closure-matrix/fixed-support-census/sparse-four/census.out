@@ -1,0 +1,14 @@
+visited 144949460 distinct terminal quadruples
+without AP 1164503 sets
+  P=2: 954603 sets; s=6: 1513990 supports with A
+  P=3: 198706 sets; s=7: 241746 supports with A
+  P=4: 10327 sets; s=8: 14262 supports with A
+  P=5: 851 sets; s=9: 956 supports with A
+  P=6: 15 sets; s=10: 22 supports with A
+  P=7: 1 sets; s=11: 1 supports with A
+with AP 691458 sets
+  P=2: 575942 sets; s=6: 874543 supports with A
+  P=3: 109178 sets; s=7: 133035 supports with A
+  P=4: 5825 sets; s=8: 8015 supports with A
+  P=5: 507 sets; s=9: 539 supports with A
+  P=6: 6 sets; s=10: 6 supports with A

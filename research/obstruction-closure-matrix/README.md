@@ -1,6 +1,6 @@
 # S(6) obstruction closure matrix
 
-Last reconciled 23 December 2026 Pacific. [Proof overview](../universal-obstruction/README.md)
+Last reconciled 25 December 2026 Pacific. [Proof overview](../universal-obstruction/README.md)
 
 This snapshot records the project’s proof status and computational counts.
 The numbered tasks and theorem names identify work in the full proof
@@ -78,6 +78,16 @@ of high sites by 16 at size 26 and 13 at size 25, without `NoFive`. The Lean
 declarations passed single-file checks, the integrated library build, an
 independent standard-axiom check, and the comparator axiom audit. The
 general finite-set proof is a hand proof. This does not close `Large`.
+
+**PROVEN in Lean.** For any inclusion-maximal sum-free subset of [1,546]
+of size 26 containing 546, at most 14 members lie in [274,545] and at
+least 11 lie in [1,272]. The [size-26 certificate suite](k26-certificates/README.md)
+uses this bound to cover the case by 2,000 indexed parity profiles and
+includes ten profile exclusions. Each profile records the number of
+high sites and the numbers of odd low and high sites. The coverage theorem
+applies to proper words with saturated terminal colour. These results use
+neither `NoFive` nor a Ramsey bound. The full size-26 exclusion and the
+larger terminal sizes remain open.
 
 **PROVEN in Lean.** An [interval-cover bound](interval-collision-25.md)
 applies to a maximal sum-free set containing 546 when its nonempty high set
@@ -383,6 +393,19 @@ terminal class is saturated and the other five colours are ordered by label.
 |---|---|---|---|
 | `Large` | ≥26 terminal sites and ≥25 splits | None | Open |
 | `Small` | 25 terminal sites and ≥24 splits | Every proper word through 546 has 25 terminal sites and each below 546 is blocked in all five other colours | **PROVEN in Lean.** [Certificate](small-certificate/README.md), 23 December 2026 |
+
+**EMPIRICALLY VERIFIED, conditional on the finite checks and paper argument.**
+The [rotation reduction](fixed-support-census/rotations/README.md) takes a
+proper word with at most six splits to a representative with at least 75
+terminal sites, including 546, retaining its original terminal sites and
+split labels. It does not require a five-colour or Ramsey input.
+
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160.** The
+[fixed-support census](fixed-support-census/README.md) leaves 1,075 candidate
+rows with four earlier terminal sites after terminal-only insertions at
+fixed split support. The counts for six through nine splits are 597, 394,
+76 and 8. At least ten splits force a representative with at least five
+earlier terminal sites. The retained rows satisfy necessary tests.
 
 **PROVEN (hand argument).** The [minimum-split projection](minimum-split-projection.md)
 reduces the five-colour complement problem for a fixed terminal set at its

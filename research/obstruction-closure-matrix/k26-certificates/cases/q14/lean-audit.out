@@ -1,0 +1,26 @@
+lake-build: security warning: checking/building Lean can execute project and dependency code with inherited file, network, and environment access.
+lake-build: this wrapper provides no security isolation; see --help for recommendations.
+lake-build: build log: /Users/adam/projects/math-projects/schur-numbers/lean/.lake/lake-build-logs/20099-1798088813078801000.log
+lake-build: prefetching mathlib cache: lake exe cache get
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9211 file(s)
+lake-build: building — use the wait time for independent reading, search, or planning outside the running source graph.
+ℹ [18795/18874] Replayed ClassicalSchur.Terminal710Bound
+info: ClassicalSchur/Terminal710Bound.lean:166:0: 'ClassicalSchur.Terminal710.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18839/18874] Replayed ClassicalSchur.ColouringRules
+warning: ClassicalSchur/ColouringRules.lean:673:28: `csSup_empty` has been deprecated: Use `sSup_empty` instead
+
+Hint: Replace the deprecated name:
+  c̵sSup_empty
+warning: ClassicalSchur/ColouringRules.lean:705:23: `csSup_empty` has been deprecated: Use `sSup_empty` instead
+
+Hint: Replace the deprecated name:
+  c̵sSup_empty
+ℹ [18873/18874] Built ClassicalSchur.TerminalK26Q14Audit (4.7s)
+info: ClassicalSchur/TerminalK26Q14Audit.lean:3:0: 'ClassicalSchur.TerminalK26Q14.noCovered106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26Q14Audit.lean:4:0: 'ClassicalSchur.TerminalK26Q14.noMaximal106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26Q14Audit.lean:5:0: 'ClassicalSchur.TerminalK26Q14.noOrdered106' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18874 jobs).
+lake-build: lake build exited 0

@@ -1,0 +1,22 @@
+✔ [18637/18672] Built ClassicalSchur.TerminalK26OtherQ13Data (1.2s)
+✔ [18639/18672] Built ClassicalSchur.TerminalK26OtherQ7Data (1.4s)
+✔ [18641/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.S004 (2.1s)
+✔ [18643/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.S001 (6.6s)
+✔ [18645/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.S002 (6.8s)
+✔ [18646/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.S003 (7.1s)
+✔ [18647/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.S000 (6.3s)
+✔ [18648/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.S004 (5.3s)
+✔ [18649/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.S003 (7.8s)
+✔ [18655/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.Shards (304ms)
+✔ [18657/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.S002 (8.4s)
+✔ [18659/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.S001 (7.8s)
+✔ [18661/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.S000 (5.9s)
+✔ [18663/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.Shards (323ms)
+✔ [18665/18672] Built ClassicalSchur.TerminalK26OtherQ13Tree.All (4.5s)
+✔ [18667/18672] Built ClassicalSchur.TerminalK26OtherQ7Tree.All (4.6s)
+ℹ [18669/18672] Built ClassicalSchur.TerminalK26OtherQ13 (7.7s)
+info: ClassicalSchur/TerminalK26OtherQ13.lean:103:0: 'ClassicalSchur.TerminalK26OtherQ13.noCoveredQ13' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18671/18672] Built ClassicalSchur.TerminalK26OtherQ7 (7.3s)
+info: ClassicalSchur/TerminalK26OtherQ7.lean:103:0: 'ClassicalSchur.TerminalK26OtherQ7.noCoveredQ7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18672 jobs).
+lake-build: lake build exited 0

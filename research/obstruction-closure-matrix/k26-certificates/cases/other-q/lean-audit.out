@@ -1,0 +1,14 @@
+info: ClassicalSchur/TerminalK26OtherQ3.lean:115:0: 'ClassicalSchur.TerminalK26OtherQ3.noCoveredQ3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26OtherQ4.lean:115:0: 'ClassicalSchur.TerminalK26OtherQ4.noCoveredQ4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26OtherQ5.lean:115:0: 'ClassicalSchur.TerminalK26OtherQ5.noCoveredQ5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26OtherQ6.lean:115:0: 'ClassicalSchur.TerminalK26OtherQ6.noCoveredQ6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26OtherQ1.lean:115:0: 'ClassicalSchur.TerminalK26OtherQ1.noCoveredQ1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/TerminalK26OtherQ2.lean:115:0: 'ClassicalSchur.TerminalK26OtherQ2.noCoveredQ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18648 jobs).
+lake-build: lake build exited 0
+ℹ [18669/18672] Built ClassicalSchur.TerminalK26OtherQ13 (7.7s)
+info: ClassicalSchur/TerminalK26OtherQ13.lean:103:0: 'ClassicalSchur.TerminalK26OtherQ13.noCoveredQ13' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18671/18672] Built ClassicalSchur.TerminalK26OtherQ7 (7.3s)
+info: ClassicalSchur/TerminalK26OtherQ7.lean:103:0: 'ClassicalSchur.TerminalK26OtherQ7.noCoveredQ7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18672 jobs).
+lake-build: lake build exited 0

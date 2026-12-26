@@ -1,0 +1,30 @@
+trixie
+13.8
+g++ (Debian 14.2.0-19) 14.2.0
+rotations=3429 density=3/11
+size=4 pinned=0 nodes=695519 exceptions=0
+size=5 pinned=0 nodes=44612597 exceptions=12332
+size=6 pinned=182 nodes=47003835 exceptions=511261
+Last-distance replay
+size=4 prefixes=3190027 candidates=927 exceptions=0
+size=5 prefixes=207013217 candidates=634986 exceptions=12332
+size=6 prefixes=194881535 candidates=7756883 exceptions=511261
+Comparison
+       0 duplicated
+  523593 exceptions.sorted
+  523593 total
+8f5236252a43852ccfcc6784f90c9ffe85a5b10a7a22b0cf5b10c6ad2624b570  exceptions.sorted
+8f5236252a43852ccfcc6784f90c9ffe85a5b10a7a22b0cf5b10c6ad2624b570  last.sorted
+Direct insertions
+k=5 distance_rows=12332 candidate_seeds=12332 invalid=0 witnessed=12332 min_added=69
+k=6 distance_rows=511261 candidate_seeds=542361 invalid=607 witnessed=541754 min_added=68
+round=0 witnessed=553936
+round=1 witnessed=130
+round=2 witnessed=1
+round=3 witnessed=2
+round=4 witnessed=2
+round=9 witnessed=1
+round=11 witnessed=1
+round=12 witnessed=1
+round=15 witnessed=2
+supplemental=10 target=75 failed=0

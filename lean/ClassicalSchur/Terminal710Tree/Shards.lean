@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 Adam McKenna. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE-APACHE.
+-/
+import ClassicalSchur.Terminal710Tree.S000
+import ClassicalSchur.Terminal710Tree.S001
+import ClassicalSchur.Terminal710Tree.S002
+import ClassicalSchur.Terminal710Tree.S003
+import ClassicalSchur.Terminal710Tree.S004
+import ClassicalSchur.Terminal710Tree.S005
+import ClassicalSchur.Terminal710Tree.S006
+import ClassicalSchur.Terminal710Tree.S007
+import ClassicalSchur.Terminal710Tree.S008
+import ClassicalSchur.Terminal710Tree.S009
+import ClassicalSchur.Terminal710Tree.S010
+import ClassicalSchur.Terminal710Tree.S011
+import ClassicalSchur.Terminal710Tree.S012
+import ClassicalSchur.Terminal710Tree.S013
+import ClassicalSchur.Terminal710Tree.S014
+import ClassicalSchur.Terminal710Tree.S015
+import ClassicalSchur.Terminal710Tree.S016
+import ClassicalSchur.Terminal710Tree.S017
+import ClassicalSchur.Terminal710Tree.S018
+import ClassicalSchur.Terminal710Tree.S019
+import ClassicalSchur.Terminal710Tree.S020
+import ClassicalSchur.Terminal710Tree.S021
+import ClassicalSchur.Terminal710Tree.S022
+import ClassicalSchur.Terminal710Tree.S023
+import ClassicalSchur.Terminal710Tree.S024
+import ClassicalSchur.Terminal710Tree.S025
+import ClassicalSchur.Terminal710Tree.S026
+import ClassicalSchur.Terminal710Tree.S027
+import ClassicalSchur.Terminal710Tree.S028
+import ClassicalSchur.Terminal710Tree.S029
+import ClassicalSchur.Terminal710Tree.S030
+import ClassicalSchur.Terminal710Tree.S031
+import ClassicalSchur.Terminal710Tree.S032
+import ClassicalSchur.Terminal710Tree.S033
+import ClassicalSchur.Terminal710Tree.S034
+import ClassicalSchur.Terminal710Tree.S035
+import ClassicalSchur.Terminal710Tree.S036
+import ClassicalSchur.Terminal710Tree.S037
+import ClassicalSchur.Terminal710Tree.S038
+import ClassicalSchur.Terminal710Tree.S039
+import ClassicalSchur.Terminal710Tree.S040
+import ClassicalSchur.Terminal710Tree.S041
+import ClassicalSchur.Terminal710Tree.S042
+import ClassicalSchur.Terminal710Tree.S043
+import ClassicalSchur.Terminal710Tree.S044

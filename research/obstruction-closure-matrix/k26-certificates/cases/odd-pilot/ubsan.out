@@ -1,0 +1,6 @@
+control 10 maximal 10 exact
+control 14 maximal 25 exact
+control 18 maximal 80 exact
+control 22 maximal 221 exact
+control 26 maximal 637 exact
+nodes 3966685 survivors 0 cpu 14.219

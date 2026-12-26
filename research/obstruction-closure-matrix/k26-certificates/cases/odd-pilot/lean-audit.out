@@ -1,0 +1,8 @@
+info: ClassicalSchur/Terminal710Audit.lean:4:0: 'ClassicalSchur.Terminal710.noCovered710' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/Terminal710Audit.lean:5:0: 'ClassicalSchur.Terminal710.noMaximal710' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/Terminal710Audit.lean:6:0: 'ClassicalSchur.Terminal710.noOrdered710' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ClassicalSchur/Terminal710Audit.lean:7:0: 'ClassicalSchur.TerminalOdd710ModFour.earlier_multiple_of_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [20955/20957] Built ClassicalSchur (5.6s)
+Build completed successfully (20957 jobs).

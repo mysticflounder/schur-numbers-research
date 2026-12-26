@@ -1,0 +1,15 @@
+lake-build: security warning: checking/building Lean can execute project and dependency code with inherited file, network, and environment access.
+lake-build: this wrapper provides no security isolation; see --help for recommendations.
+lake-build: build log: /Users/adam/projects/math-projects/schur-numbers/lean/.lake/lake-build-logs/97895-1798088190797689000.log
+lake-build: prefetching mathlib cache: lake exe cache get
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9211 file(s)
+lake-build: building — use the wait time for independent reading, search, or planning outside the running source graph.
+✔ [1508/1942] Built ClassicalSchur.TerminalK26Q14Check (341ms)
+✔ [18455/18460] Built ClassicalSchur.TerminalK26Q14Run (4.8s)
+✔ [18457/18460] Built ClassicalSchur.TerminalK26Q14Data (22s)
+✔ [18459/18460] Built ClassicalSchur.TerminalK26Q14Prices (24s)
+Build completed successfully (18460 jobs).
+lake-build: lake build exited 0
