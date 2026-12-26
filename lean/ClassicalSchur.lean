@@ -5,6 +5,8 @@ import ClassicalSchur.OrdinaryShift
 import ClassicalSchur.StrictTranslate42
 import ClassicalSchur.Gap39ResidueBound
 import ClassicalSchur.LockedCore
+import ClassicalSchur.PropagatedExample
+import ClassicalSchur.DistinctComponents545
 import ClassicalSchur.ProjectedWindow49Geometry
 import ClassicalSchur.Retained78Arithmetic
 import ClassicalSchur.CleanRowBounds
@@ -52,6 +54,8 @@ import ClassicalSchur.TriadRestriction
 import ClassicalSchur.MatchedSupport545
 import ClassicalSchur.LockedDistance545
 import ClassicalSchur.UnitImages545
+import ClassicalSchur.SingleMask545
+import ClassicalSchur.Opening01202
 import ClassicalSchur.EarlyPins545
 import ClassicalSchur.UnitFeasibility545
 import ClassicalSchur.UnitOrbit545

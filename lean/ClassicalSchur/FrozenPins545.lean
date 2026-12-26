@@ -270,14 +270,20 @@ def sourceBlocked (K : List ℕ) (d : Fin 6) (i : ℕ) : Bool :=
   let m := pinMasks (pack K) d.val
   blockedAt m.1 m.2 i
 
+/-- The packed blocking test supplies a witness among the original pins. -/
+theorem sourceBlocked_blocks {K : List ℕ} {w : ℕ → Fin 6} {d : Fin 6} {i : ℕ}
+    (hk : K ∈ cores) (hw : Completes K w) (hi : 1 ≤ i) (hi' : i ≤ 545)
+    (hb : sourceBlocked K d i = true) : LockedCore.Blocks 545 (fixedPins K) w i d := by
+  obtain ⟨hf, hr⟩ := pinMasks_sound hk hw d
+  exact blockedAt_sound hi hi' hf hr hb
+
 theorem unblocked_of_colour {K : List ℕ} {w : ℕ → Fin 6} {d : Fin 6} {i : ℕ}
     (hk : K ∈ cores) (hw : Completes K w) (hp : SchurColoring 545 w)
     (hi : 1 ≤ i) (hi' : i ≤ 545) (hd : w i = d) : sourceBlocked K d i = false := by
   subst d
-  obtain ⟨hf, hr⟩ := pinMasks_sound hk hw (w i)
   apply Bool.eq_false_iff.mpr
   intro hb
-  have h := blockedAt_sound hi hi' hf hr hb
+  have h := sourceBlocked_blocks hk hw hi hi' hb
   obtain ⟨j, hj, _⟩ := h.other_edit hp
   exact (Finset.mem_filter.mp hj).2 rfl
 

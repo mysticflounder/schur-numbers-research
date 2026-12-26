@@ -228,6 +228,34 @@ private theorem checkPins_pin {u m ρ i k c : Nat} {K : List Nat}
           rw [show i + (k + 1) = (i + 1) + k by omega]
           exact ih h.2 (by simpa using hk)
 
+/-- A checked permutation and a scan of any target mask give an actual
+completion in the target's labels. -/
+theorem checkPins_sound {u m ρ : Nat} {K : List Nat} {w : Nat → Fin 6}
+    (hm : Known m w) (hperm : checkPermDigits ((List.range 6).map (permDigit ρ)) = true)
+    (hpins : checkPins u m ρ 1 K = true) :
+    ∃ π : Equiv.Perm (Fin 6), Completes K (π ∘ unitImage u w) := by
+  obtain ⟨hnodup, hbounds⟩ := checkPermDigits_sound hperm
+  have hbound (c : Fin 6) : permDigit ρ c.val < 6 :=
+    hbounds _ (List.mem_map.mpr ⟨c.val, List.mem_range.mpr c.isLt, rfl⟩)
+  let f : Fin 6 → Fin 6 := fun c => ⟨permDigit ρ c.val, hbound c⟩
+  have hf : Function.Injective f := by
+    intro c d hcd
+    have hvalues : permDigit ρ c.val = permDigit ρ d.val := congrArg Fin.val hcd
+    have hc : c.val < ((List.range 6).map (permDigit ρ)).length := by
+      simpa only [List.length_map, List.length_range] using c.isLt
+    have hd : d.val < ((List.range 6).map (permDigit ρ)).length := by
+      simpa only [List.length_map, List.length_range] using d.isLt
+    exact Fin.ext ((hnodup.getElem_inj_iff (hi := hc) (hj := hd)).mp (by simpa using hvalues))
+  let π := Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf)
+  refine ⟨π.symm, ?_⟩
+  intro i c hi _ hk hc
+  have hbit := checkPins_pin hpins hk hc
+  rw [show 1 + (i - 1) = i by omega] at hbit
+  have hw := hm _ _ (hbound ⟨c, hc⟩) hbit
+  have hvalue : unitImage u w i = π ⟨c, hc⟩ := Fin.ext hw
+  change (π.symm (unitImage u w i)).val = c
+  rw [hvalue, π.symm_apply_apply]
+
 theorem checkTarget_sound {u m j ρ : Nat} {w : Nat → Fin 6}
     (hm : Known m w) (ht : checkTarget u m j ρ = true) :
     InPatterns (unitImage u w) := by
@@ -237,27 +265,7 @@ theorem checkTarget_sound {u m j ρ : Nat} {w : Nat → Fin 6}
   next K hK =>
     simp only [Bool.and_eq_true] at ht
     obtain ⟨hperm, hpins⟩ := ht
-    obtain ⟨hnodup, hbounds⟩ := checkPermDigits_sound hperm
-    have hbound (c : Fin 6) : permDigit ρ c.val < 6 :=
-      hbounds _ (List.mem_map.mpr ⟨c.val, List.mem_range.mpr c.isLt, rfl⟩)
-    let f : Fin 6 → Fin 6 := fun c => ⟨permDigit ρ c.val, hbound c⟩
-    have hf : Function.Injective f := by
-      intro c d hcd
-      have hvalues : permDigit ρ c.val = permDigit ρ d.val := congrArg Fin.val hcd
-      have hc : c.val < ((List.range 6).map (permDigit ρ)).length := by
-        simpa only [List.length_map, List.length_range] using c.isLt
-      have hd : d.val < ((List.range 6).map (permDigit ρ)).length := by
-        simpa only [List.length_map, List.length_range] using d.isLt
-      exact Fin.ext ((hnodup.getElem_inj_iff (hi := hc) (hj := hd)).mp (by simpa using hvalues))
-    let π := Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf)
-    refine ⟨K, List.mem_of_getElem? hK, π.symm, ?_⟩
-    intro i c hi _ hk hc
-    have hbit := checkPins_pin hpins hk hc
-    rw [show 1 + (i - 1) = i by omega] at hbit
-    have hw := hm _ _ (hbound ⟨c, hc⟩) hbit
-    have hvalue : unitImage u w i = π ⟨c, hc⟩ := Fin.ext hw
-    change (π.symm (unitImage u w i)).val = c
-    rw [hvalue, π.symm_apply_apply]
+    exact ⟨K, List.mem_of_getElem? hK, checkPins_sound hm hperm hpins⟩
 
 theorem clash_false {u m a b d : Nat} {w : Nat → Fin 6}
     (hm : Known m w) (hp : SchurColoring 545 (unitImage u w))
