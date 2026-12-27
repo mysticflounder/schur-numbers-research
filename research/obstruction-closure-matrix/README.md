@@ -176,6 +176,14 @@ A [checked relaxation](relaxed-common-core.md) satisfies every low-to-high
 constraint through 109 but violates low-only triples, so it is not a proper
 common-core colouring.
 
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160 for the exclusions.**
+The [Rule 90 census](../rule90-546/README.md) gives 143 maximal sum-free
+sets containing 546 for unary seeds and power-of-two spacing. Dilations
+exclude 57 complements. Both solvers returned UNKNOWN on the other 86.
+A single non-five-colourable subset could exclude at most 34 of those 86
+by containment. The unique candidate group of 34 shares 375 sites whose
+five-colourability remains open. The census does not cover all of `Large`.
+
 **PROVEN, conditional on small Schur bounds through S(4) ≤ 44.** A
 [ten-run restriction](ten-run-obstruction.md) applies to every 219-site
 terminal-free interval when the first 50 sites avoid the terminal colour.
