@@ -48,6 +48,11 @@ nine-pair tests carry over even when neither word is proper.
 use 28 to 55 sites per family, with an exact test for when those site
 assignments extend to proper completions.
 
+**PROVEN (Lean).** A [split record](split-endpoints.md) determines the
+locked pattern of a proper completion. At most six modular sums disappear
+when the record stays fixed, and six can disappear. For arbitrary proper
+545-words the colours at the high endpoints give a separate bound.
+
 **EMPIRICALLY VERIFIED.** Exactly [eleven patterns](modular-counterexamples.md)
 admit proper completions exceeding 2s − 1 modular sums for s split pairs.
 
