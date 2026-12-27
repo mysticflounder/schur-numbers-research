@@ -111,6 +111,9 @@ The last two columns give separate maxima, which can occur in different words.
 
 ## Counts and scope
 
+The [split endpoint comparison](split-endpoints.md) examines what can
+change when the split labels and their endpoint colours are fixed.
+
 **EMPIRICALLY VERIFIED.** The counts, extrema, and unit spectra below come
 from exact finite computations.
 
