@@ -182,7 +182,8 @@ sets containing 546 for unary seeds and power-of-two spacing. Dilations
 exclude 57 complements. Both solvers returned UNKNOWN on the other 86.
 A single non-five-colourable subset could exclude at most 34 of those 86
 by containment. The unique candidate group of 34 shares 375 sites whose
-five-colourability remains open. The census does not cover all of `Large`.
+five-colourability remains open. [Eight single-site deletions](../rule90-546/intersection.md)
+each leave a five-colourable set of 374 sites. The census does not cover all of `Large`.
 
 **PROVEN, conditional on small Schur bounds through S(4) ≤ 44.** A
 [ten-run restriction](ten-run-obstruction.md) applies to every 219-site

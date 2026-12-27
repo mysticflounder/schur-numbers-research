@@ -95,7 +95,7 @@ def coverage(words):
     residues = dict(
         line.split() for line in (HERE / "residues.txt").read_text().splitlines()
     )
-    assert set(map(int, residues)) == {129, 137, 139, 147, 148, 149, 155, 161}
+    assert set(map(int, residues)) == {129, 137, 139, 145, 147, 148, 149, 155, 161}
     for key, word in residues.items():
         m = int(key)
         assert len(word) == m - 1 and set(word) <= set("01234")
@@ -108,7 +108,7 @@ def coverage(words):
         )
     for m, x in [(148, 296), (149, 149), (161, 322)]:
         assert set(range(m, N + 1, m)) <= base | {x}
-    print("All eight modular witnesses pass.")
+    print("All nine modular witnesses pass.")
     count_extensions(base)
     print(
         "Intersections with K:",

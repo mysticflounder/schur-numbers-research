@@ -56,7 +56,8 @@ non-five-colourable subset H excludes case i by containment when H ⊆ Cᵢ.
 * At most **34** of these complements could contain the same H. The
   only possible group of 34 is IDs 6–39. Their intersection has 375 sites.
   CaDiCaL returned UNKNOWN on that intersection at 300,000 conflicts.
-  Existence of such an H remains open.
+  Existence of such an H remains open. [Eight single-site deletions](intersection.md)
+  admit five-colourings. Any such H must include all eight sites.
 * At least **eight distinct subsets** would be needed to exclude all 86
   by containment. Among IDs 23, 43, 53, 72, 90, 127, 128 and 139, each
   of the 28 pairwise intersections has a checked five-colouring.
@@ -148,7 +149,7 @@ constraints are outside this argument.
 The set B = {148,161,298,444,447,483,546} is sum-free. Adding any
 member of K creates a double. Three of the rows in [residues.txt](residues.txt)
 give the five-colourings used here, listed in order from 1 to m−1.
-All eight witnesses were obtained by normalizing existing five-colour words
+All nine witnesses were obtained by normalizing existing five-colour words
 under multiplication by units and permutation of colours. The verifier
 checks every same-colour ordered pair modulo m, doubles included.
 
@@ -195,6 +196,7 @@ cd research/rule90-546
 out=../../scratch/rule90-replay
 uv run --no-project python verify.py
 uv run --no-project python shared.py
+uv run --no-project python intersection.py
 uv run --no-project python enumerate_sets.py 546 "$out/sets.tsv"
 cmp sets.tsv "$out/sets.tsv"
 uv run --no-project python screen.py sets.tsv --solver cadical --conflicts 30000 --output "$out/cadical.tsv"
