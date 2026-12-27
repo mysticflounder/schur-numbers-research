@@ -182,8 +182,19 @@ sets containing 546 for unary seeds and power-of-two spacing. Dilations
 exclude 57 complements. Both solvers returned UNKNOWN on the other 86.
 A single non-five-colourable subset could exclude at most 34 of those 86
 by containment. The unique candidate group of 34 shares 375 sites whose
-five-colourability remains open. [Eight single-site deletions](../rule90-546/intersection.md)
-each leave a five-colourable set of 374 sites. The census does not cover all of `Large`.
+five-colourability remains open. The census does not cover all of `Large`.
+
+**PROVEN in Lean.** For the [375-site intersection](../rule90-546/intersection.md),
+[eight single-site deletions](../../lean/ClassicalSchur/Rule90Deletions.lean)
+each leave a five-colourable set of 374 sites. Every full solution on the
+intersection would differ from the displayed word at
+[at least 46 sites](../../lean/ClassicalSchur/Rule90Distance.lean).
+The [interval threshold](../../lean/ClassicalSchur/Rule90Map.lean) for
+maps preserving individual Schur supports is 544.
+
+**PROVEN in Lean, conditional on S(4) ≤ 44.** Any two colours cover at
+most 95 of the [103 signed sites](../../lean/ClassicalSchur/Rule90Signed.lean)
+in a proper five-colouring of this intersection.
 
 **PROVEN, conditional on small Schur bounds through S(4) ≤ 44.** A
 [ten-run restriction](ten-run-obstruction.md) applies to every 219-site

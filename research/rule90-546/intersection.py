@@ -1,6 +1,7 @@
 """Check the near-colouring, its repair bound and the signed progression test."""
 
 import csv
+import re
 from collections import Counter
 from itertools import combinations_with_replacement, product
 from pathlib import Path
@@ -48,6 +49,27 @@ def check_word(sites):
         )
     print("Verified 26,656 triples and both 374-site colourings. Violations:", bad)
     return word, edges, bad
+
+
+def check_lean_data(word):
+    """Tie the embedded Lean numerals to the independently checked text files."""
+    lean = HERE.parents[1] / "lean" / "ClassicalSchur"
+    source = (lean / "Rule90Base.lean").read_text()
+    match = re.search(r"def nearPacked : ℕ := (0x[0-9a-fA-F]+)", source)
+    assert match and int(match[1], 16) == sum(
+        int(c) << (3 * x) for x, c in word.items()
+    )
+    source = (lean / "Rule90DeletionModular.lean").read_text()
+    rows = re.findall(r'private def masks(\d+) := tile (\d+)\s+"([0-4]+)"', source)
+    assert len(rows) == 6
+    assert {int(x) for x, _, _ in rows} == {137, 145, 161, 278, 294, 310}
+    residues = dict(
+        line.split() for line in (HERE / "residues.txt").read_text().splitlines()
+    )
+    for x, m, digits in rows:
+        assert digits == residues[m]
+        assert [i for i in word if i % int(m) == 0] == [int(x)]
+    print("Lean inputs match the 375-digit word and all six residue words.")
 
 
 def modular_deletions(sites):
@@ -165,6 +187,7 @@ if __name__ == "__main__":
         raise RuntimeError("Run with assertions enabled.")
     points = domain()
     colours, triples, violations = check_word(points)
+    check_lean_data(colours)
     modular_deletions(points)
     signed = [abs(8 * i + 1) for i in range(-68, 35)]
     assert len(set(signed)) == 103 and set(signed) <= set(points)

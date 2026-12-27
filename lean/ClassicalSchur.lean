@@ -125,3 +125,4 @@ import ClassicalSchur.PathCoverCount
 import ClassicalSchur.ColoringModelObstructions
 import ClassicalSchur.FutureBlockers
 import ClassicalSchur.TelemetryBlockers
+import ClassicalSchur.Rule90

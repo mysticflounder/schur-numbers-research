@@ -16,6 +16,12 @@ run_cmd do
     ``BlueprintS6.noFive, ``BlueprintS6.ramseyFour60,
     ``BlueprintS6.no_exactlyFive, ``BlueprintS6.no_sixTo272]
   for n in #[``unique_row, ``unique_first546_row, ``proper_first546,
+      ``Rule90.intersection_eq, ``Rule90.restrict_to_intersection,
+      ``Rule90.card_D, ``Rule90.unordered_sum_count, ``Rule90.near_violations, ``Rule90.deletion_card,
+      ``Rule90.deletion_colourable, ``Rule90.requiredSites_of_noFive,
+      ``Rule90.distance_ge, ``Rule90.renamed_distance_ge, ``Rule90.retained_distance_ge,
+      ``Rule90.interval_dilation, ``Rule90.supportMap_threshold,
+      ``Rule90.signedRow_card, ``Rule90.signedRow_subset, ``Rule90.signedRow_pair_le,
       ``no_proper_long_word_of_row_exclusions, ``no_atMostThree, ``no_outside18,
       ``no_outside18_of_noFive, ``remaining_rows_of_noFive,
       ``BlueprintS6.five_le_mixedLabels_of_listed,
