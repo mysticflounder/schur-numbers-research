@@ -23,6 +23,17 @@ The Schur constraints determine which choices can occur together.
 The [distance argument below](#what-distance-means) explains when
 counting labelled choices gives the desired partition counts directly.
 
+**PROVEN in Lean.** The general counting arguments are formalized in
+[LocalCountingRadius](../../lean/ClassicalSchur/LocalCountingRadius.lean),
+[LocalCountingProduct](../../lean/ClassicalSchur/LocalCountingProduct.lean),
+[LocalCountingBlockers](../../lean/ClassicalSchur/LocalCountingBlockers.lean)
+and [LocalCountingComponents](../../lean/ClassicalSchur/LocalCountingComponents.lean).
+These results establish the mathematical identities and the blocker bound.
+The Python counter and its recursive implementation are separate from the
+Lean proofs. The blocker theorem takes an explicit disjoint packing.
+The [audit](../../docs/skeptic-local-counting-2026-12-27.md) records
+the scope of each result.
+
 For example, how many proper six-colour partitions of $[1,545]$ differ
 from [this reference](product.txt) in at most two positions? The first three
 terms give the answer.

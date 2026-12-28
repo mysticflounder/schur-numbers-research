@@ -3,6 +3,10 @@ import SchurSixSolution
 import ClassicalSchur
 import ClassicalSchur.ChargeColourLoss
 import ClassicalSchur.IndependentSwaps
+import ClassicalSchur.LocalCountingRadius
+import ClassicalSchur.LocalCountingProduct
+import ClassicalSchur.LocalCountingBlockers
+import ClassicalSchur.LocalCountingComponents
 import ClassicalSchur.Product2517Certificate
 import ClassicalSchur.SevenOtherOrientation
 import ClassicalSchur.AxiomAudit
