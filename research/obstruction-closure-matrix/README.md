@@ -186,11 +186,21 @@ five-colourability remains open. The census does not cover all of `Large`.
 
 **PROVEN in Lean.** For the [375-site intersection](../rule90-546/intersection.md),
 [eight single-site deletions](../../lean/ClassicalSchur/Rule90Deletions.lean)
-each leave a five-colourable set of 374 sites. Every full solution on the
-intersection would differ from the displayed word at
-[at least 46 sites](../../lean/ClassicalSchur/Rule90Distance.lean).
+each leave a five-colourable set of 374 sites. A non-five-colourable
+subset must also meet [seven pairs](../../lean/ClassicalSchur/Rule90Pairs.lean).
+The [joint extension criterion](../rule90-546/joint.md) isolates the
+choices at 8 and 16. Their two colours cover at most 83 of the 103
+signed sites. Every solution would differ at 46 or more sites from
+each of [two](../../lean/ClassicalSchur/Rule90Distance.lean)
+[near-colourings](../../lean/ClassicalSchur/Rule90Second.lean).
 The [interval threshold](../../lean/ClassicalSchur/Rule90Map.lean) for
 maps preserving individual Schur supports is 544.
+
+**PROVEN by checked SAT, outside Lean.** On d·[1,136], at most 50 of
+the 68 even-indexed sites use the colours at 2d and 4d in a proper
+five-colouring. **EMPIRICALLY VERIFIED.** The
+[restriction](../rule90-546/joint.md) applies to 50 of the 86 UNKNOWN
+complements. Their exclusion remains open.
 
 **PROVEN in Lean, conditional on S(4) ≤ 44.** Any two colours cover at
 most 95 of the [103 signed sites](../../lean/ClassicalSchur/Rule90Signed.lean)

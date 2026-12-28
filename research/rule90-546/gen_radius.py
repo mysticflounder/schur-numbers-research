@@ -1,16 +1,19 @@
-"""Generate the Lean certificate excluding repairs of the 375-site word.
+"""Generate the Lean certificate excluding repairs of either 375-site word.
 
 Run from the repository root with
 uv run --no-project python research/rule90-546/gen_radius.py
+Append --second to regenerate the certificate for near-24140.txt.
 """
 
 from argparse import ArgumentParser
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 
 from intersection import check_word, domain
 
 TARGET = Path(__file__).resolve().parents[2] / "lean/ClassicalSchur/Rule90Tree.lean"
+SECOND_SHA256 = "474d70d56712f64cdccc2825963f947b56b48c6e9302c95ac8b74320bde16dfa"
 MIN_DISTANCE = 46
 COLOURS = range(5)
 BASE = 1 << 20
@@ -142,13 +145,34 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=TARGET)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--second", action="store_true", help="Use near-24140.txt")
     args = parser.parse_args()
     text, edges, bad = check_word(domain())
+    target, name, source = TARGET, "repairTree", ""
+    if args.second:
+        target, name = TARGET.with_name("Rule90SecondTree.lean"), "secondTree"
+        digits = Path(__file__).with_name("near-24140.txt").read_text().strip()
+        text = dict(zip(domain(), digits, strict=True))
+        raw = "".join(text.get(i, "-") for i in range(1, 545))
+        assert (
+            set(digits) == set("01234")
+            and sha256(raw.encode()).hexdigest() == SECOND_SHA256
+        )
+        assert [(x, y, z) for x, y, z in edges if text[x] == text[y] == text[z]] == bad
+        packed = sum(int(c) << (3 * x) for x, c in text.items())
+        source = f"""/-- Site x starts at bit 3x. Digits come from `research/rule90-546/near-24140.txt`
+in increasing order on D, with zeros off D. -/
+def secondPacked : ℕ := {packed:#x}
+
+def second (x : ℕ) : Fin 5 :=
+  ⟨((secondPacked >>> (3*x)) % 8) % 5, Nat.mod_lt _ (by decide)⟩
+
+"""
     word = {x: int(c) for x, c in text.items()}
     tree = build(word, edges, bad)
     print(replay(tree, word))
-    args.output.write_text(f"""/-
+    (args.output or target).write_text(f"""/-
 Copyright (c) 2026 Adam McKenna. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam McKenna
@@ -159,9 +183,9 @@ import ClassicalSchur.Rule90Radius
 
 namespace ClassicalSchur.Rule90
 
-set_option maxRecDepth 8192 in
+{source}set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
-def repairTree : Cert :=
+def {name} : Cert :=
   {render(tree)}
 
 end ClassicalSchur.Rule90

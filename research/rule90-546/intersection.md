@@ -126,3 +126,9 @@ from the repository root. The verifier needs no solver or private data.
 To reproduce the Lean tree, run
 `uv run --no-project python research/rule90-546/gen_radius.py`.
 The Lean build reads the checked-in tree directly.
+
+## Joint extension at 8 and 16
+
+See [the two-site analysis](joint.md) for the extension criterion, the
+second near-colouring, seven additional deletion pairs and bounds on
+how often the two colours can occur together.

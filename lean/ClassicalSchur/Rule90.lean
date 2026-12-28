@@ -6,7 +6,11 @@ Authors: Adam McKenna
 import ClassicalSchur.Rule90Count
 import ClassicalSchur.Rule90Deletions
 import ClassicalSchur.Rule90Distance
+import ClassicalSchur.Rule90Joint
 import ClassicalSchur.Rule90Map
+import ClassicalSchur.Rule90Pairs
+import ClassicalSchur.Rule90Pins
+import ClassicalSchur.Rule90Second
 import ClassicalSchur.Rule90Signed
 
 /-! The 34 Rule 90 complements in `research/rule90-546/intersection.md`.
