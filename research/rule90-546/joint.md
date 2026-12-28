@@ -76,8 +76,13 @@ to site numbers. The digits in each file use increasing order of sites.
 | First with sites 137 and 145 changed to 2 | ∅ | ∅ |
 | [Three choices](three8.txt), stored on E | {0,1,4} | ∅ |
 
-The two full near-colourings differ in at least 101 positions under all
-120 colour permutations, with equality for a suitable permutation.
+**PROVEN in Lean.** For the three-choice word, properness on E, the
+exact available colours at 8, and the absence of a choice at 16 are
+checked in [MinedFinite](../../lean/ClassicalSchur/MinedFinite.lean).
+
+**PROVEN in Lean.** The two full near-colourings differ in at least 101
+positions under all 120 colour permutations, with equality for a suitable
+[permutation](../../lean/ClassicalSchur/MinedFinite.lean).
 
 **PROVEN in Lean.** Both have just the two monochromatic sums
 8 + 8 = 16 and 8 + 16 = 24. Every proper colouring of D differs in
@@ -88,7 +93,7 @@ as the first, with 513 nodes and 17,140 packed triples.
 
 ## If both original colours change
 
-**PROVEN by finite witness checks.** For a fixed labelling, if both 8
+**PROVEN in Lean.** For a fixed labelling, if both 8
 and 16 change from their original common colour, the distances increase
 to at least **52** from the first word and **58** from the second.
 For each target colour the table counts the fewest old sites in that
@@ -108,7 +113,9 @@ least one change. The two target colours differ, so the two families of
 blockers are disjoint across colours as well. Minimizing their total over
 distinct targets avoiding the original colour gives 50 and 56 changes on E.
 Add the two changed holes. The calculation leaves open how to recolour
-the displaced sites.
+the displaced sites. The
+[Lean proof](../../lean/ClassicalSchur/MinedRule90Distance.lean) checks
+all 20 blocker packings and the disjointness argument.
 
 ## Seven more necessary conditions on a smaller obstruction
 

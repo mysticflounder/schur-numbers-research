@@ -193,6 +193,8 @@ choices at 8 and 16. Their two colours cover at most 83 of the 103
 signed sites. Every solution would differ at 46 or more sites from
 each of [two](../../lean/ClassicalSchur/Rule90Distance.lean)
 [near-colourings](../../lean/ClassicalSchur/Rule90Second.lean).
+If both sites 8 and 16 change, the respective fixed-label distances
+are at least [52 and 58](../../lean/ClassicalSchur/MinedRule90Distance.lean).
 The [interval threshold](../../lean/ClassicalSchur/Rule90Map.lean) for
 maps preserving individual Schur supports is 544.
 

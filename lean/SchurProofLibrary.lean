@@ -7,6 +7,12 @@ import ClassicalSchur.LocalCountingRadius
 import ClassicalSchur.LocalCountingProduct
 import ClassicalSchur.LocalCountingBlockers
 import ClassicalSchur.LocalCountingComponents
+import ClassicalSchur.MinedBatch1
+import ClassicalSchur.MinedBounds
+import ClassicalSchur.MinedFamilies
+import ClassicalSchur.MinedFinite
+import ClassicalSchur.MinedProgressions
+import ClassicalSchur.MinedRule90Distance
 import ClassicalSchur.Product2517Certificate
 import ClassicalSchur.SevenOtherOrientation
 import ClassicalSchur.AxiomAudit
