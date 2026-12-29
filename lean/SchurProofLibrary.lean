@@ -26,6 +26,7 @@ import ClassicalSchur.SplitRecord545AxiomAudit
 import ClassicalSchur.Stronger545AxiomAudit
 import ClassicalSchur.TerminalFoldProjection546
 import ClassicalSchur.TerminalK26Certificates
+import ClassicalSchur.TerminalK26ProfilesAudit
 import ClassicalSchur.TerminalSmall546Audit
 import ClassicalSchur.TriadRestrictionAxiomAudit
 
