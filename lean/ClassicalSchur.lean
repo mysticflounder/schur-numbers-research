@@ -126,3 +126,5 @@ import ClassicalSchur.ColoringModelObstructions
 import ClassicalSchur.FutureBlockers
 import ClassicalSchur.TelemetryBlockers
 import ClassicalSchur.Rule90
+import ClassicalSchur.TerminalK26Profiles
+import ClassicalSchur.PinRepair

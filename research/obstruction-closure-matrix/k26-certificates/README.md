@@ -51,6 +51,11 @@ universal premise. The coverage range has 2,000 profile indices, including
 q=0; q=0, q=8…12, and other parity pairs at the covered q values remain
 outside this bundle’s exclusion set.
 
+A count of the possible reasons for each site, together with an exclusion of sets with
+exactly 19 odd members, leaves **1,098** of the profile indices. See
+[the list of 1,098 profiles](profiles/README.md) and
+[`Capacity26.maximal1098`](../../../lean/ClassicalSchur/TerminalK26Profiles.lean).
+
 ## Replaying the arithmetic checks
 
 From the repository root, create an ignored scratch directory and replay the
