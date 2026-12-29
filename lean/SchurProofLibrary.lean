@@ -29,6 +29,7 @@ import ClassicalSchur.TerminalK26Certificates
 import ClassicalSchur.TerminalK26ProfilesAudit
 import ClassicalSchur.TerminalSmall546Audit
 import ClassicalSchur.TerminalThree546Audit
+import ClassicalSchur.TerminalExchange546Audit
 import ClassicalSchur.TriadRestrictionAxiomAudit
 
 /-!

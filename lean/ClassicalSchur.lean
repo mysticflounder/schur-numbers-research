@@ -118,6 +118,7 @@ import ClassicalSchur.TerminalHighCap546
 import ClassicalSchur.TerminalDenseCap546
 import ClassicalSchur.TerminalNoSmall546
 import ClassicalSchur.TerminalThree546
+import ClassicalSchur.TerminalExchangeWords546
 import ClassicalSchur.SparsePins29
 import ClassicalSchur.DFSTPort.TerminalBridge
 

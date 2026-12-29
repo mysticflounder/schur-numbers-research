@@ -104,6 +104,10 @@ sites still needs to be excluded.
 at once. So if no proper word has more than 26 terminal sites, every
 proper word has 25 or 26, and at least 24 split pairs.
 
+**PROVEN in Lean.** If the largest number of terminal sites in a proper word through 546
+is 27, 28, 29, 30, 31 or 32, some word attaining it has at least 18, 16, 14, 12, 9 or 2 terminal
+sites that are blocked in all five other classes, [also after exchanges](small-certificate/exchange/README.md).
+
 ## A high terminal site
 
 **PROVEN in Lean.** In any proper word through 546 whose terminal colour
