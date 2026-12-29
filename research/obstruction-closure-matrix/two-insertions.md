@@ -100,6 +100,10 @@ complement keeping the terminal class fixed. The size-25 alternative is
 [excluded in Lean](small-certificate/README.md). The alternative with at least 26 terminal
 sites still needs to be excluded.
 
+**PROVEN in Lean.** A class of 24 sites admits [three insertions](small-certificate/three/README.md)
+at once. So if no proper word has more than 26 terminal sites, every
+proper word has 25 or 26, and at least 24 split pairs.
+
 ## A high terminal site
 
 **PROVEN in Lean.** In any proper word through 546 whose terminal colour
