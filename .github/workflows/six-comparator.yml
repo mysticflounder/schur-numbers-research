@@ -4,14 +4,16 @@ on:
   push:
     branches: [main]
     paths:
-      - 'lean/**'
-      - '.github/workflows/six-comparator.yml'
-      - '.github/scripts/install-lean.sh'
+      - "**/*.lean"
+      - "**/lean-toolchain"
+      - "**/lakefile.toml"
+      - "**/lake-manifest.json"
   pull_request:
     paths:
-      - 'lean/**'
-      - '.github/workflows/six-comparator.yml'
-      - '.github/scripts/install-lean.sh'
+      - "**/*.lean"
+      - "**/lean-toolchain"
+      - "**/lakefile.toml"
+      - "**/lake-manifest.json"
   workflow_dispatch:
     inputs:
       require_closed:
