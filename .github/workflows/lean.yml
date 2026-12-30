@@ -3,7 +3,17 @@ name: Lean
 on:
   push:
     branches: [main]
+    paths:
+      - "**/*.lean"
+      - "**/lean-toolchain"
+      - "**/lakefile.toml"
+      - "**/lake-manifest.json"
   pull_request:
+    paths:
+      - "**/*.lean"
+      - "**/lean-toolchain"
+      - "**/lakefile.toml"
+      - "**/lake-manifest.json"
   workflow_dispatch:
 
 permissions:
