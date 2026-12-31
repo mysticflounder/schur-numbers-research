@@ -16,7 +16,7 @@ the existence of a colouring through 546 or closes `Large`.
   and 8 for six through nine splits. Under the same premise, a word with at
   least ten splits has a fixed-support representative with at least five
   terminal sites below 546. The [three mark exclusions](sparse-four/marks/README.md)
-  additionally assume R₅(3) ≤ 307.
+  also use the [Lean bound R₅(3) ≤ 307](../../../lean-bounds/SchurBounds/TriangleRamseyFour62.lean).
 * [Rotation growth](rotations/README.md): **EMPIRICALLY VERIFIED, conditional
   on the documented finite checks and their paper argument.** A word with at
   most six splits admits a terminal-only extension with at least 75 terminal

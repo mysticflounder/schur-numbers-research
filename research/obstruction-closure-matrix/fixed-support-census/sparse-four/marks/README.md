@@ -2,10 +2,11 @@
 
 21 December 2026
 
-**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160 and R₅(3) ≤ 307.**
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160.**
 Three of the 76 rows with eight splits in the [four-site cover](../README.md)
 are excluded. This leaves 73 rows on 66 distinct supports in that part
-of the cover. The additional Ramsey premise applies only to this note.
+of the cover. The [Ramsey proof](../../../../../lean-bounds/SchurBounds/TriangleRamseyFour62.lean)
+supplies R₅(3) ≤ 307 for the argument below.
 
 | A | D | g | Mark residues |
 | --- | --- | ---: | --- |
@@ -13,7 +14,7 @@ of the cover. The additional Ramsey premise applies only to this note.
 | 78, 104, 247, 260 | 26, 39, 52, 182 | 13 | 0,2,4,6 modulo 7 |
 | 104, 234, 260, 416 | 26, 52, 182, 208 | 26 | 0,1,5,6 modulo 7 |
 
-**PROVEN by direct argument, conditional on R₅(3) ≤ 307.** Take all
+**PROVEN by direct argument.** Take all
 marks i in [0,546/g) in the stated residue classes. The vertices
 r + gi with 0 ≤ r < g give 312 distinct residues modulo 546. Each
 split label is divisible by g. All edges between different copies r

@@ -21,7 +21,7 @@ The main declarations are in `ClassicalSchur.Rule90`.
 | Eight deletions and necessary sites | [deletion_colourable, requiredSites_of_noFive](../../lean/ClassicalSchur/Rule90Deletions.lean) |
 | Distance including colour permutations | [distance_ge, renamed_distance_ge](../../lean/ClassicalSchur/Rule90Distance.lean) |
 | Changes on the retained sites | [retained_distance_ge](../../lean/ClassicalSchur/Rule90.lean) |
-| Two colours on the signed row, given `NoFour45` | [signedRow_pair_le](../../lean/ClassicalSchur/Rule90Signed.lean) |
+| Two colours on the signed row | [signedRow_pair_le_95](../../lean-bounds/SchurBounds/Applications.lean) |
 | Sharp positive-integer target threshold | [supportMap_threshold](../../lean/ClassicalSchur/Rule90Map.lean) |
 
 ## Eight single-site deletions
@@ -79,9 +79,10 @@ The Lean kernel evaluates the certificate against the packed word.
 
 ## A restriction on the odd sites
 
-**PROVEN in Lean, conditional on S(4) ≤ 44.** On the 103 sites
-|8i+1| with −68 ≤ i ≤ 34, any two colours together occupy at most 95 sites
-in every proper five-colouring of D.
+**PROVEN in Lean.** On the 103 sites
+|8i+1| with −68 ≤ i ≤ 34, any two distinct colours together occupy at most 95 sites
+in every proper five-colouring of D. The [compact S(4) proof](../../lean-bounds/SchurBounds/SchurFourCompact.lean)
+supplies the `NoFour45` input to [signedRow_pair_le](../../lean/ClassicalSchur/Rule90Signed.lean).
 
 Choose a pair of colours. On 8·[1,45], merge that pair and divide sites
 by 8. The four-colour bound forces a monochromatic sum x+y=z in the

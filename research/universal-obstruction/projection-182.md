@@ -70,9 +70,10 @@ either sign has either of their colours. The [lift-palette rules](../../lean/Cla
 describe these restrictions. A bound on |X| concerns one pair of classes
 and one translation. It is not a bound on H.
 
-**EMPIRICALLY VERIFIED, conditional on S(4) ≤ 44, the projection, the
+**EMPIRICALLY VERIFIED, conditional on the projection, the
 diagonal rule and the finite checks.** The minimum in this branch is
-H ≥ 9 without a split budget.
+H ≥ 9 without a split budget. The [compact proof](../../lean-bounds/SchurBounds/SchurFourCompact.lean)
+supplies the four-colour input.
 
 * The preliminary noncentral calculation gives H ≥ 7. At H = 7 the
   uniform intersection search covered 11,444,878 mask representatives

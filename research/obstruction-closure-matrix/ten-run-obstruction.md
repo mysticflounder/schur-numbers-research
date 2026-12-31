@@ -1,14 +1,15 @@
 # A ten-run restriction for a terminal-free interval
 
-**PROVEN, conditional on the classical bounds S(1) ≤ 1, S(2) ≤ 4,
-S(3) ≤ 13 and S(4) ≤ 44.** Suppose a proper
+**PROVEN by direct argument.** Suppose a proper
 six-colouring through 546 has a first-50 prefix using only five nonterminal
 colours, and an interval of 219 consecutive sites also avoids the terminal
 colour. Then that interval has at least ten monochromatic runs. Here a run is
 a maximal consecutive block of one colour within the interval.
 
-The bound S(4) ≤ 44 is not proved in this public Lean project. This result
-does not exclude such an interval or close `Large` or S(6).
+**PROVEN in Lean.** The [small Schur bounds](../../lean-bounds/SchurBounds/Applications.lean)
+`ClassicalSchur.small_schur_upper_bounds` give S(1) ≤ 1, S(2) ≤ 4,
+S(3) ≤ 13 and S(4) ≤ 44. The run argument below is a hand proof.
+It leaves the existence of such an interval and the `Large` case open.
 
 ## First occurrences and run lengths
 

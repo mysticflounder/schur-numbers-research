@@ -1,0 +1,10 @@
+name = "SchurBounds"
+defaultTargets = ["SchurBounds"]
+allowNonModules = true
+
+[[require]]
+name = "SchurSix538"
+path = "../lean"
+
+[[lean_lib]]
+name = "SchurBounds"

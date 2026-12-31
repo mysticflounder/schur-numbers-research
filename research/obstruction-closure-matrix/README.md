@@ -1,6 +1,7 @@
 # S(6) obstruction closure matrix
 
-Last reconciled 25 December 2026 Pacific. [Proof overview](../universal-obstruction/README.md)
+Last full reconciliation 25 December 2026 Pacific. Schur and Ramsey bounds
+updated 31 December 2026. [Proof overview](../universal-obstruction/README.md)
 
 This snapshot records the project’s proof status and computational counts.
 The numbered tasks and theorem names identify work in the full proof
@@ -8,7 +9,14 @@ development. Only some of those proofs and computations are included
 in this repository.
 
 **CONJECTURED.** S(6) = 545 for ordinary Schur colourings, including
-doubled summands. The lower bound is checked. The upper bound is open.
+doubled summands. The lower bound is checked. Excluding all proper
+colourings through 546 remains open.
+
+**PROVEN in Lean.** The [bounds package](../../lean-bounds/README.md)
+proves S(4) = 44, R₄(3) ≤ 62 and R₅(3) ≤ 307. These results supply the
+corresponding inputs wherever they appear below. The package gives
+S(5) ≤ 301 and S(6) ≤ 1,836. The blueprint still needs the stronger
+S(5) ≤ 160 and R₄(3) ≤ 60 inputs and both split exclusions.
 
 **PROVEN in Lean.** The [terminal saturation argument](terminal-saturation.md)
 turns any proper six-colouring through 546 into one with at least 25
@@ -204,15 +212,15 @@ five-colouring. **EMPIRICALLY VERIFIED.** The
 [restriction](../rule90-546/joint.md) applies to 50 of the 86 UNKNOWN
 complements. Their exclusion remains open.
 
-**PROVEN in Lean, conditional on S(4) ≤ 44.** Any two colours cover at
-most 95 of the [103 signed sites](../../lean/ClassicalSchur/Rule90Signed.lean)
+**PROVEN in Lean.** Any two distinct colours cover at
+most 95 of the [103 signed sites](../../lean-bounds/SchurBounds/Applications.lean)
 in a proper five-colouring of this intersection.
 
-**PROVEN, conditional on small Schur bounds through S(4) ≤ 44.** A
+**PROVEN by direct argument.** A
 [ten-run restriction](ten-run-obstruction.md) applies to every 219-site
 terminal-free interval when the first 50 sites avoid the terminal colour.
-It does not exclude such an interval or close `Large`; S(4) ≤ 44 is not
-proved in this public Lean project.
+Lean supplies the four small Schur bounds used in the argument.
+The existence of such an interval and the exclusion of `Large` remain open.
 
 **PROVEN in Lean, conditional on `NoFive`.** The
 [colour-class size cap](dense-terminal-cap.md) bounds each of the six colour
@@ -306,12 +314,14 @@ The other inputs are `initial13`, `exactlyFive` and `sixTo272`.
 This implication has no Ramsey premise. It is one of twelve
 [Comparator targets](../../lean/comparator/six/closure.json).
 
-**PROVEN (Lean), conditional on S(5) ≤ 160, R₄(3) ≤ 62 and the six
+**PROVEN (Lean), conditional on S(5) ≤ 160 and the six
 specialized row exclusions.** Once those exclusions are supplied,
 [`schurNumber_six_of_rows`](../../lean/ClassicalSchur/SixClosure.lean)
 uses 62 only to handle the `sevenPair` group via
 [`no_sevenPair_of_bounds`](../../lean/ClassicalSchur/SixClosure.lean).
 Its only bound inputs are `NoFive` and `TriangleRamsey 4 62`.
+The [four-colour theorem](../../lean-bounds/SchurBounds/TriangleRamseyFour62.lean)
+supplies the second input.
 The blueprint derives R₅(3) ≤ 307 from R₄(3) ≤ 60 for the remaining
 `exactlyFive` and `sixTo272` row interfaces. The listed rows
 `signature905` and `otherSignatures` are now excluded under `NoFive` alone.
@@ -399,7 +409,7 @@ every proper six-colouring through 546 has at least five split pairs.
 | Exactly 4, (56,182,231,238) | **PROVEN in Lean, conditional on S(5) ≤ 160.** [Pullbacks 23 and 29](../../lean/ClassicalSchur/SevenLastEndpoints.lean) force the high colours to agree. The [counting proof](../../lean/ClassicalSchur/SevenLastCapacity.lean) then [excludes every subset](../../lean/ClassicalSchur/SevenLastExclusion.lean) of this support. | Discharge S(5) ≤ 160. |
 | Exactly 4, (65,182,234,247) | **PROVEN in Lean, conditional on S(5) ≤ 160.** [`Signature905Exclusion.no_signature905_of_noFive`](../../lean/ClassicalSchur/Signature905Exclusion.lean) and [`BlueprintS6.no_signature905_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean) exclude this support without a Ramsey bound. | Discharge S(5) ≤ 160. |
 | Exactly 4, (26,182,195,208) | **PROVEN in Lean, conditional on S(5) ≤ 160.** [`OtherSignaturesExclusion.no_otherSignatures_of_noFive`](../../lean/ClassicalSchur/OtherSignaturesExclusion.lean) and [`BlueprintS6.no_otherSignatures_of_noFive`](../../lean/ClassicalSchur/FourSplitClosure.lean) exclude this support without a Ramsey bound. | Discharge S(5) ≤ 160. |
-| Exactly 5 | **EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307 and the internal finite reductions.** A later bounded-grid check retains **1,019 representative terminal vectors on 866 supports**, without external R₄. All 1,019 [map to excluded graph cases](../five-split-bridge/README.md); the separate all-placement route above uses the weaker S(5) ≤ 161 input. | Open in the internal Lean development; certify the graph exclusions and their coverage. |
+| Exactly 5 | **EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160 and the internal finite reductions.** A later bounded-grid check retains **1,019 representative terminal vectors on 866 supports**, without external R₄. All 1,019 [map to excluded graph cases](../five-split-bridge/README.md). The separate all-placement route above uses the weaker S(5) ≤ 161 input. | Open in the internal Lean development. Certify the graph exclusions and their coverage. |
 | 6–272 splits | Open | The [projection bounds](../universal-obstruction/projection-182.md) constrain both choices of the special colours. Neither branch has a complete exclusion. |
 
 ## Terminal saturation and ordered representatives
@@ -541,7 +551,7 @@ finite census.** Exactly five even deficient sign pairs force at least
 deficiencies and at least 18 noncentral ones. The internal check excludes
 all 12,498 recorded assignments at odd budget 13.
 
-**EMPIRICALLY VERIFIED, conditional on S(4) ≤ 44, the four-majority
+**EMPIRICALLY VERIFIED, conditional on the four-majority
 projection, the diagonal rule and finite checks.** When one of 182 and
 364 has colour L, at least nine noncentral deficiencies are necessary.
 The uniform intersection test excludes seven and the fourth-class
@@ -610,7 +620,7 @@ rules from properness. Step 91 always counts. Every other exceptional
 edge has an available deficient label. The [abstract graph rules](../../lean/ClassicalSchur/ElevenExceptionalEdges.lean)
 permit equality.
 
-**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307 and
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160 and
 the joint and blocker checks.** For four splits the edge test
 excludes (26,156,182,208), (52,130,182,234) and (78,104,182,260)
 among the initial thirteen without using R₄.
@@ -639,7 +649,7 @@ gives at least 12 splits plus the number of distinct colours before x.
 
 ## Five-split coverage
 
-**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160
 and the internal finite reductions.** After later terminal, propagation,
 paired-repair and bounded-grid tests, the wider run retains 2,727
 endpoint partitions on 1,019 representative terminal vectors across 866
@@ -707,7 +717,7 @@ exclusions, subject to the shared reductions and mark data noted above.
 reduction.** A second enumeration
 agreed on the full profile sets for all 20 inputs. Certification remains open.
 
-**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160, R₅(3) ≤ 307,
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160,
 R₄(3) ≤ 60 and the finite reductions above.** The last two supports
 lie on the multiples of 13. A signature describes which triples in
 a row of 42 sites are forbidden monochromatic triangles under the
@@ -789,10 +799,9 @@ are also in the public library.
 
 * S(5) ≤ 160 remains an explicit premise. The Lean inventory distinguishes
   builds under the pinned project toolchain from standalone checks.
-* **PROVEN.** [Golomb and Baumert, §6](https://doi.org/10.1145/321296.321300)
-  established S(4) = 44. A separate Lean formalization has been independently
-  audited outside this repository. The calculation above keeps S(4) ≤ 44
-  explicit.
+* **PROVEN in Lean.** [Golomb and Baumert, §6](https://doi.org/10.1145/321296.321300)
+  established S(4) = 44. The [compact proof](../../lean-bounds/SchurBounds/SchurFourCompact.lean)
+  checks both the colouring through 44 and the exclusion at 45.
 * The [Tatarević preprint](https://arxiv.org/abs/2610.36648v2)
   and [accompanying repository](https://github.com/milostatarevic/r3333-upper-bound)
   report R₄(3) ≤ 60. The computation has not been independently

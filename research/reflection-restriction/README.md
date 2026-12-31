@@ -1,9 +1,10 @@
 # Reflection restriction for a hypothetical 546-colouring
 
-**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160 and R₅(3) ≤ 307.**
+**EMPIRICALLY VERIFIED, conditional on S(5) ≤ 160.**
 Every proper six-colouring through 546 has a split reflection pair outside
 the multiples of 39: some x not divisible by 39 satisfies w(x) ≠ w(546−x).
-The Ramsey assumption can be weakened to R₅(3) ≤ 312. This conclusion
+The [Ramsey proof](../../lean-bounds/SchurBounds/TriangleRamseyFour62.lean)
+supplies R₅(3) ≤ 307. The argument only needs R₅(3) ≤ 312. This conclusion
 does not imply a split outside the multiples of 13.
 
 The argument reduces the reflected case to finite tests on the fourteen

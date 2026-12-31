@@ -4,6 +4,15 @@
 
 This repository contains research materials and Lean formalizations concerning classical Schur colorings. A Schur coloring assigns colors to positive integers without a monochromatic solution to x + y = z, including solutions with x = y.
 
+## Schur and triangle Ramsey bounds
+
+**PROVEN in Lean.** The [bounds package](lean-bounds/README.md) includes
+S(4) = 44, S(5) ≤ 301, upper bounds for S(6) through S(14), and multicolour triangle
+Ramsey bounds for four through nine colours. It proves R₄(3) ≤ 62 and
+derives R₆(3) ≤ 1,838 and S(6) ≤ 1,836. The
+[catalog theorems](lean-bounds/SchurBounds/Catalog.lean) use the
+statement conventions of Leaps in Bounds.
+
 ## One-step extensions
 
 The `ClassicalSchur.OneStepExtension` Lean module provides criteria for extending a proper coloring through `n` to `n + 1` while preserving the existing colors. It describes both directions of the test using complementary pairs, including the midpoint when the new endpoint is even. It also includes specializations for six-color extensions from 545 to 546.
@@ -16,8 +25,8 @@ The extension formalization was prompted by Onur Eşer's discussion of extendibl
 
 The [S(6) closure matrix](research/obstruction-closure-matrix/README.md)
 lists the cases a hypothetical proper colouring through 546 would have
-to satisfy and identifies the remaining proof obligations. The upper
-bound is open.
+to satisfy and identifies the remaining proof obligations. Excluding
+all proper colourings through 546 remains open.
 
 **PROVEN in Lean.** The [terminal saturation argument](research/obstruction-closure-matrix/terminal-saturation.md)
 turns any proper six-colouring through 546 into one with at least 25
@@ -131,6 +140,9 @@ lake build
 
 The project uses Lean `v4.37.0` and Mathlib pinned at commit `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. The manifest records the full dependency versions. The GitHub Actions workflow builds the development and checks the axioms used by the one-step extension theorems.
 
+The [bounds package](lean-bounds/README.md#build-and-audit) has its own
+build and axiom check. Run these separately to verify the larger case proofs.
+
 ## License
 
-The files in `lean/ClassicalSchur/` come from Adam McKenna's `schur-numbers` project and are available under the [Apache License 2.0](LICENSE-APACHE). The original repository material is available under [CC BY 4.0](LICENSE). References retain their own applicable terms.
+The files in `lean/ClassicalSchur/` and `lean-bounds/` are available under the [Apache License 2.0](LICENSE-APACHE). See the [bounds package credits](lean-bounds/README.md#sources-and-licence) for provenance. The original repository material is available under [CC BY 4.0](LICENSE). References retain their own applicable terms.
